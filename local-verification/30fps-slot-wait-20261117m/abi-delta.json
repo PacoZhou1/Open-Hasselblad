@@ -1,0 +1,10 @@
+{
+  "UND": 110,
+  "added": [],
+  "removed": [],
+  "import_names_bindings_versions_unchanged": true,
+  "DT_NEEDED_unchanged": true,
+  "exports_unchanged": true,
+  "baseline_L_receipt_sha256": "77ca64b36366dcf46db8b57912f883462f1b88ec7ad962780b5165c38847ea83",
+  "no_full_firmware_closure_repeated": true
+}

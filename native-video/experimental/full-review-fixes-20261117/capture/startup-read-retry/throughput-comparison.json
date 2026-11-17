@@ -1,0 +1,107 @@
+{
+  "layer": "read-only independent parse of device metadata; no new device calls",
+  "rows": [
+    {
+      "clip": "132032",
+      "histogram": 1,
+      "source": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/local-verification/full-review-20261117-123814/device/candidate17g/X2V_PRR_20261117_132032.video.json",
+      "sha256": "f49cb6b4bc2ac92dcee00a4454f25a85bd0142b541a7ad5ae8775bd474f53ed3",
+      "frames": 363,
+      "seen": 365,
+      "duration": 12.1,
+      "elapsed": 12.311,
+      "source_span_us": 12166950,
+      "accepted_source_span_fps": 29.752731785698142,
+      "bytes": 771656629,
+      "bytes_per_frame": 2125775.8374655647,
+      "nominal_duration_bytes_per_second": 63773275.12396695,
+      "dropped": 2,
+      "lost": 0,
+      "error": 0,
+      "wb": [
+        2.7007,
+        1.7773
+      ],
+      "gain_first": 1.44873,
+      "gain_last": 1.44873,
+      "max_ms": {
+        "copy": 51,
+        "pre": 49,
+        "sub": 64,
+        "harv": 23,
+        "write": 20
+      },
+      "queue_max": 4270742,
+      "rawgap": {
+        "raw_gap_before_id": 689,
+        "raw_gap_after_id": 691,
+        "raw_gap_before_us": 4568848550,
+        "raw_gap_after_us": 4568915216
+      },
+      "prepare": {
+        "prepare_ae_valid": 1,
+        "prepare_ae_video_iso": 70,
+        "prepare_ae_still_iso": 100,
+        "prepare_ae_shutter_bits": 1008981771,
+        "prepare_failure_code": 11,
+        "prepare_failure_stage": 2,
+        "prepare_failure_frame_id": 778,
+        "prepare_failure_source_us": 4571815283
+      }
+    },
+    {
+      "clip": "132052",
+      "histogram": 0,
+      "source": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/local-verification/full-review-20261117-123814/device/candidate17g/X2V_PRR_20261117_132052.video.json",
+      "sha256": "34d6afe3ed5e967f6e16ca0050c2025848c4e71fde75010c53b1d4558e678993",
+      "frames": 354,
+      "seen": 354,
+      "duration": 11.8,
+      "elapsed": 11.833,
+      "source_span_us": 11766933,
+      "accepted_source_span_fps": 29.99932097854216,
+      "bytes": 778585687,
+      "bytes_per_frame": 2199394.596045198,
+      "nominal_duration_bytes_per_second": 65981837.88135593,
+      "dropped": 0,
+      "lost": 0,
+      "error": 0,
+      "wb": [
+        2.7041,
+        1.7766
+      ],
+      "gain_first": 1.44873,
+      "gain_last": 1.71582,
+      "max_ms": {
+        "copy": 55,
+        "pre": 53,
+        "sub": 37,
+        "harv": 15,
+        "write": 21
+      },
+      "queue_max": 2270843,
+      "rawgap": {
+        "raw_gap_before_id": 0,
+        "raw_gap_after_id": 0,
+        "raw_gap_before_us": 0,
+        "raw_gap_after_us": 0
+      },
+      "prepare": {
+        "prepare_ae_valid": 0,
+        "prepare_ae_video_iso": 0,
+        "prepare_ae_still_iso": 0,
+        "prepare_ae_shutter_bits": 0,
+        "prepare_failure_code": 0,
+        "prepare_failure_stage": 0,
+        "prepare_failure_frame_id": 0,
+        "prepare_failure_source_us": 0
+      }
+    }
+  ],
+  "histoff_bytes_per_frame_change_percent": 3.4631477732574245,
+  "first_raw_gap_us": 66666,
+  "prepare_after_rawgap_seconds": 2.900067,
+  "prepare_ae_shutter_seconds": 0.010000000707805157,
+  "interpretation": "two fault boundaries observed; one short histogram pair supports load association, not unique causality or stable 30fps proof",
+  "camera_operations": false
+}

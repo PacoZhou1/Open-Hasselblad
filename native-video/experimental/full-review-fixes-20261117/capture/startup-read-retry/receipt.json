@@ -1,0 +1,29 @@
+{
+  "source": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/releases/x2v-20261117g-full-review-candidate/files/system/etc/x2v/x2v_af_intent_init_20261117f.sh",
+  "source_sha256": "2729ee4d61410c95958ccf017d3cf9babfae6bf3dd8787c667c9a8e3e18e98bd",
+  "candidate": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/full-review-fixes-20261117/capture/startup-read-retry/af_intent_init_retry.sh",
+  "candidate_sha256": "c6f5b96be9b54ca97f9deab37df3b9e9199857893806e50f2c062f0d60e37944",
+  "installed": false,
+  "camera_operations": false,
+  "max_attempts": 3,
+  "wall_budget_centiseconds": 500,
+  "per_query_timeout_seconds_max": 2,
+  "stop_set_before_valid_AF_read": false,
+  "shell_syntax_exitcode": 0,
+  "patch_sha256": "4397b43ab3781976c60016bd4753df9630449810ac3cf41e7e7a4e90be384b1b",
+  "host_helper_passed": 23,
+  "host_pref_scope_passed": 3,
+  "host_failed": 0,
+  "host_runner_exitcodes": [
+    0,
+    0
+  ],
+  "patch_application_exitcode": 0,
+  "patch_result_matches_candidate": true,
+  "diff_check_exitcode": 1,
+  "diff_check_output": "",
+  "enum_whitelist_added": false,
+  "owner_failures_diagnosed": true,
+  "owner_failure_retry": false,
+  "freeze17g_modified": false
+}

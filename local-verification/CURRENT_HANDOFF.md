@@ -1,3 +1,13 @@
+# 当前检查点：20261117q（2026-11-18，优先于下方历史）
+
+q已永久安装，并完成一次原厂正常重启自动加载与重启后30fps短录验收。30fps四段681/907/170/141帧合计1899帧，本轮无源缺口、弃帧或写入错误；24/25fps短录、回放暂停、原厂菜单及照片返回通过。直方图保持开启。
+
+相机最终为q照片取景/source0，保留25fps/A档偏好和5分钟上限，gyro导出0/视频防抖1/直方图1，Low/errorfalse/system只读/保活健康。无活动测试；继续设备操作前重新核对所有权及实时状态。
+
+用户本轮授权保存本地Git并推送GitHub。版本记录见 `CHANGELOG.md`、`releases/x2v-20261117q-dynamicrows/RELEASE_NOTES.zh-CN.md` 与 `CURRENT_STATUS.md`；最终现场证据为 `local-verification/30fps-dynamic-rows-20261117q/device/permanent/final-accepted-after-normal-restart.json`。原始失败与纠错记录保留，不能把旧收据的prepared/未重启字段当作现状。物理断电与长录/全场景回归仍有待完成；外部固件/IQ与干净克隆重建限制见SOURCE_AND_PREREQUISITES。
+
+---
+
 ## 2026-10-16 对焦点修复正式版
 
 恢复点 c67f3c8d 已推送 origin/main。后续界面修复已持久安装，正式包 releases/x2v-20261016-af-focuspoint。实机触屏 A→B→A 原生坐标变化正常，AF RunningCont；用户实机确认“成功了 我试了试”。event0 方向键自动注入未移动焦点，不能算自动摇杆测试通过。新版本未额外重启/录制验证。四个改动 QML 与装机文件逐字节一致、active_error=false、保活开启。连续 AF 保留，未修改传感器/ISP/录制二进制。

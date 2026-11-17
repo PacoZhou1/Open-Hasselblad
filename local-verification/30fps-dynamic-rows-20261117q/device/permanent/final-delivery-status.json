@@ -1,0 +1,162 @@
+{
+  "status": "PASS PUBLISHED; reboot NOT RUN",
+  "published_at": 1794931263.132798,
+  "boot_selector": "/system/etc/x2v/x2v_product_boot_20261117q.sh",
+  "boot_sha256": "5961e287647da32e0dd13a41056d15764182073fdfdc00d9e062d47679031347",
+  "current_runtime": "sh /blackbox/x2v-dynamicrows-20261117q/supervisor_q.sh",
+  "GUI_loader": "/system/lib64/libx2v_gui_motion_20261117h.so",
+  "rates": {
+    "24": {
+      "status": "PASS",
+      "clip": "/mnt/media_rw/ssd/X2V_RAW/X2V_PRR_20261117_233936.mov",
+      "sourcePID": 10296,
+      "frames": 106,
+      "seconds": 4.457,
+      "drop": 0,
+      "lost": 0,
+      "source_gaps": 0,
+      "all_buckets_zero_drop_gap": true,
+      "native_map": "libx2v_vot24_histogram_20261117i.so",
+      "histogram_delta": {
+        "hist_captured": 21,
+        "hist_reduced": 21,
+        "hist_published": 21,
+        "hist_busy_skips": 0,
+        "hist_invalid": 0,
+        "hist_stale": 0
+      },
+      "histogram_GUI_owned": true,
+      "MOV_samples": 106,
+      "MOV_timescale": 24000,
+      "MOV_delta": 1000,
+      "observed_source_density": 23.999544694352085
+    },
+    "25": {
+      "status": "PASS",
+      "clip": "/mnt/media_rw/ssd/X2V_RAW/X2V_PRR_20261117_234020.mov",
+      "sourcePID": 13496,
+      "frames": 118,
+      "seconds": 4.759,
+      "drop": 0,
+      "lost": 0,
+      "source_gaps": 0,
+      "all_buckets_zero_drop_gap": true,
+      "native_map": "libx2v_vot25_histogram_20261117i.so",
+      "histogram_delta": {
+        "hist_captured": 21,
+        "hist_reduced": 21,
+        "hist_published": 21,
+        "hist_busy_skips": 0,
+        "hist_invalid": 0,
+        "hist_stale": 0
+      },
+      "histogram_GUI_owned": true,
+      "MOV_samples": 118,
+      "MOV_timescale": 25000,
+      "MOV_delta": 1000,
+      "observed_source_density": 24.999465823379843
+    },
+    "30": {
+      "status": "PASS",
+      "clip": "/mnt/media_rw/ssd/X2V_RAW/X2V_PRR_20261117_234105.mov",
+      "sourcePID": 16294,
+      "frames": 170,
+      "seconds": 5.683,
+      "drop": 0,
+      "lost": 0,
+      "source_gaps": 0,
+      "all_buckets_zero_drop_gap": true,
+      "native_map": "libx2v_vot30_dynamicrows_20261117q.so",
+      "histogram_delta": {
+        "hist_captured": 26,
+        "hist_reduced": 26,
+        "hist_published": 26,
+        "hist_busy_skips": 0,
+        "hist_invalid": 0,
+        "hist_stale": 0
+      },
+      "histogram_GUI_owned": true,
+      "MOV_samples": 170,
+      "MOV_timescale": 30000,
+      "MOV_delta": 1000,
+      "observed_source_density": 29.999288182570343
+    }
+  },
+  "UI": {
+    "status": "PASS",
+    "input": "official inject-keypress Play/Enter/Menu/HalfPress; no physical finger claim",
+    "open_route": "official_Enter_key",
+    "key_open_rc": "rc=0",
+    "playing_position_samples": [
+      1.2667,
+      1.3667,
+      1.4667
+    ],
+    "actual_decode_screenshot": "ui-continuation/playing.png",
+    "pause_phase": "paused",
+    "return": {
+      "stock": "liveview",
+      "mode": "photo",
+      "gallery": false,
+      "playing": false,
+      "modeSwitchActive": false
+    },
+    "menu_screenshot": "ui-continuation/main-menu.png",
+    "menu_return_key": "HALF_RC:0"
+  },
+  "first_failures_preserved": [
+    {
+      "file": "stage-report.json",
+      "classification": "transport wait timeout; actual stage later finished PASS; no initial rerun"
+    },
+    {
+      "file": "qa-report.json",
+      "classification": "HARNESS unsupported Select key; corrected classification-correction-ui.json; original recordings PASS"
+    },
+    {
+      "file": "ui-continuation/ui-report.json",
+      "classification": "HARNESS gui mailbox home overwritten by immediate snapshot; later properly spaced home/photo reached idle/galleryfalse; no source rerecord or code change"
+    },
+    {
+      "classification": "Menu return assumed liveview after second Menu but native cycle reached main_menu; actual main_menu screenshot preserved, supported HalfPress returned liveview; no product fault"
+    }
+  ],
+  "final": {
+    "state": {
+      "schema": 1,
+      "backend_ready": false,
+      "gui_ready": true,
+      "command_id": "1794930918451956951",
+      "job_kind": "",
+      "photo_ready": true,
+      "raw_total": 0,
+      "source_pid": 0,
+      "profile_id": "raw_3920_2946_25",
+      "codec": "prores_raw",
+      "phase": "idle",
+      "detail": "",
+      "fresh": true,
+      "uptime": 29444,
+      "mode": "photo",
+      "session": "down",
+      "seconds": 0,
+      "frames": 0,
+      "preview_gen": 0,
+      "duration_limit_seconds": 300,
+      "temperature_status": "low",
+      "supervisor_pid": 1377
+    },
+    "health": "active_error = false\nscreen_idle_timeout = 0\nsystem_state = E_SystemState_Active(1)\ntemperature_status = E_TemperatureStatus_Low(1)",
+    "system_ro": true,
+    "available_bytes": 172032,
+    "owner": "DEVELOPMENT activefalse",
+    "keepawake": "host2146/watchdog25748 continuing; no debug global wakelock acquired",
+    "stock_native_wakes_observed": "camera_lens camera_main camera_ml powerctrl storage_vold",
+    "connection": "released"
+  },
+  "files_deployed": 5,
+  "g30_retired_backup": "/blackbox/x2v-permanent-20261117q/backups/libx2v_vot30_writerfix_20261117g.so",
+  "i24_changed": false,
+  "reboot": "NOT RUN; root separate authorization required",
+  "remaining": "One normal reboot only after root authorization; validate new bootID and actual q boot chain separately"
+}

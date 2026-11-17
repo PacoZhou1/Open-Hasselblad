@@ -1,0 +1,103 @@
+{
+  "version": "20261113g-vot-rates",
+  "temporary_only": true,
+  "permanent_boot_changed": false,
+  "session_name": "x2v_video_session_rates_20261113g.sh",
+  "supervisor_source": "/Users/paco/Documents/ChatGPT/哈苏/native-video/experimental/vot-rates-20261113g/supervisor-temporary.sh",
+  "supervisor_device": "/blackbox/x2v-vot-rates-20261113g/supervisor-temporary.sh",
+  "gui": "unchanged E GUI/loader",
+  "files": [
+    {
+      "source": "/Users/paco/Documents/ChatGPT/哈苏/native-video/experimental/vot-rates-20261113g/25/libx2v_vot25_20261113g.so",
+      "device_path": "/system/lib64/libx2v_vot25_20261113g.so",
+      "sha256": "6ec5154f25da058d31baa713b281e6cc49be7cba5d8e9aa91343af38fc69b21f",
+      "mode": "644"
+    },
+    {
+      "source": "/Users/paco/Documents/ChatGPT/哈苏/native-video/experimental/vot-rates-20261113g/25/imx861bqr_hb722.sp",
+      "device_path": "/blackbox/x2v-vot-rates-20261113g/25/imx861bqr_hb722.sp",
+      "sha256": "631afbb11aba2252a638b7411cca59646221e1e86501da5bcfabdbb638f78dd8",
+      "mode": "644"
+    },
+    {
+      "source": "/Users/paco/Documents/ChatGPT/哈苏/native-video/experimental/vot-rates-20261113g/25/imx861bqr_hb722.conf",
+      "device_path": "/blackbox/x2v-vot-rates-20261113g/25/imx861bqr_hb722.conf",
+      "sha256": "464ad230cf6e197e303a125656521e065bbfe40f3520e0d41e639530174e4434",
+      "mode": "644"
+    },
+    {
+      "source": "/Users/paco/Documents/ChatGPT/哈苏/native-video/experimental/vot-rates-20261113g/30/libx2v_vot30_20261113g.so",
+      "device_path": "/system/lib64/libx2v_vot30_20261113g.so",
+      "sha256": "dd15ab34661608a1f08ed4814e5fb80c73abdecbda4097abac6d31d3473beb10",
+      "mode": "644"
+    },
+    {
+      "source": "/Users/paco/Documents/ChatGPT/哈苏/native-video/experimental/vot-rates-20261113g/30/imx861bqr_hb722.sp",
+      "device_path": "/blackbox/x2v-vot-rates-20261113g/30/imx861bqr_hb722.sp",
+      "sha256": "631afbb11aba2252a638b7411cca59646221e1e86501da5bcfabdbb638f78dd8",
+      "mode": "644"
+    },
+    {
+      "source": "/Users/paco/Documents/ChatGPT/哈苏/native-video/experimental/vot-rates-20261113g/30/imx861bqr_hb722.conf",
+      "device_path": "/blackbox/x2v-vot-rates-20261113g/30/imx861bqr_hb722.conf",
+      "sha256": "b6ccda058a0d8f31dfde9db3d6ae2c6610f766d17f677ace1f9c74b7cbfb5992",
+      "mode": "644"
+    },
+    {
+      "source": "/Users/paco/Documents/ChatGPT/哈苏/native-video/experimental/vot-rates-20261113g/libx2v_mfguard_rates_20261113g.so",
+      "device_path": "/system/lib64/libx2v_mfguard_rates_20261113g.so",
+      "sha256": "2becae4b647765209f97cd7cc64fee7bb83cfb1def5d848cb783b9d72327e25c",
+      "mode": "644"
+    },
+    {
+      "source": "/Users/paco/Documents/ChatGPT/哈苏/local-verification/pref-quiet-read-20261113f/pref_daemon.sh",
+      "device_path": "/system/etc/x2v/x2v_vot_preference_daemon_20261113f.sh",
+      "sha256": "2ae7cc3c2f7d152b72ffe0cafcf21df968e7e95b6939f39f7bf90c0e3abab910",
+      "mode": "755"
+    },
+    {
+      "source": "/Users/paco/Documents/ChatGPT/哈苏/native-video/experimental/vot-rates-20261113g/x2v_video_session_rates_20261113g.sh",
+      "device_path": "/system/etc/x2v/x2v_video_session_rates_20261113g.sh",
+      "sha256": "e893a0a4e7570bfbb0b5d022275fed03d4d303d717783c2a7a1fa24f9a935d0b",
+      "mode": "755"
+    },
+    {
+      "source": "/Users/paco/Documents/ChatGPT/哈苏/native-video/experimental/vot-rates-20261113g/supervisor-temporary.sh",
+      "device_path": "/blackbox/x2v-vot-rates-20261113g/supervisor-temporary.sh",
+      "sha256": "4022d11f1da1b55e87eb7f2625c42b58aaa6a58d90933d034f733ad07a4bb0a3",
+      "mode": "755"
+    }
+  ],
+  "selector_checks": [
+    {
+      "fps": 24,
+      "graph": "mode21-c24",
+      "adapter": "mode21-c-24fps",
+      "lib": "/system/lib64/libx2v_vot24_aecache_20261113c.so",
+      "conf": "/blackbox/x2v-touch-tracking-20261113-aecache-c-trial/imx861bqr_hb722.conf",
+      "passed": true
+    },
+    {
+      "fps": 25,
+      "graph": "mode21-c25",
+      "adapter": "mode21-c-25fps",
+      "lib": "/system/lib64/libx2v_vot25_20261113g.so",
+      "conf": "/blackbox/x2v-vot-rates-20261113g/25/imx861bqr_hb722.conf",
+      "passed": true
+    },
+    {
+      "fps": 30,
+      "graph": "mode21-d30",
+      "adapter": "mode21-d-30fps",
+      "lib": "/system/lib64/libx2v_vot30_20261113g.so",
+      "conf": "/blackbox/x2v-vot-rates-20261113g/30/imx861bqr_hb722.conf",
+      "passed": true
+    }
+  ],
+  "library_receipt": "/Users/paco/Documents/ChatGPT/哈苏/native-video/experimental/vot-rates-20261113g/receipt.json",
+  "camera_executed": false,
+  "recording_parent_unchanged": true,
+  "ML_requested_fps": "same as parent, requires real delivery measurement",
+  "exposure_cache": "native getter caller only, same E cache ABI",
+  "preference_daemon": "quiet-read F, same ownership/generation semantics"
+}

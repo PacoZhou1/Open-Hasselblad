@@ -1,0 +1,46 @@
+{
+  "status": "FROZEN_HOST_ONLY",
+  "baseline": "temporary 17f / GUI 17q / VOT observer 11g",
+  "camera_or_usb_used": false,
+  "artifacts": {
+    "main.qml": {
+      "sha256": "5bd6d6c4a98dc52cc73d4751997bc8a9ac6e1c761f46f8f91987e1c12e0a054f",
+      "bytes": 68764
+    },
+    "VideoTouchTracking.qml": {
+      "sha256": "d56f4a1ad08ab763e4f1b5c6ea5f44c30b628137e747c09edf4e6004c13ae01e",
+      "bytes": 18836
+    },
+    "TouchTrackingController.js": {
+      "sha256": "a50d46477f8bf110283946266c73b6b0c3d20b8bfda75b0f0d923e57bb8c0a4d",
+      "bytes": 17116
+    },
+    "main-votdiag.qml": {
+      "sha256": "2872fe5ec7a35d46640e60d4891e6edf99e423fac8bc6c838bcfbdcf7aa156a0",
+      "bytes": 70358
+    },
+    "votdiag.patch": {
+      "sha256": "51adfe3f5f5ffbe0b76efa0188a64d02efd44927cd2a1d1220ae9f1be4393f01",
+      "bytes": 5163
+    },
+    "vot_native_observer_review.c": {
+      "sha256": "2676a24abb4ce25a578ded596f76493f2b81d814378ecc25841a5b851a0fef90",
+      "bytes": 19298
+    },
+    "vot_packet.h": {
+      "sha256": "f19d373c8b228310f5b4c43ee6867aba98408fbc2e2b5ef987d4df427e19ffc8",
+      "bytes": 2789
+    },
+    "versions.map": {
+      "sha256": "938980c49db9870a2573e638a4247da11f2159426889e1509b15bf44de4c36cc",
+      "bytes": 192
+    },
+    "libx2v_vot_observer_afreview_20261117.so": {
+      "sha256": "f278df23f03175a1a72175dfda490b3c683c5ef8f293c409470f3405b1057665",
+      "bytes": 16160
+    }
+  },
+  "host_results": "/Users/paco/Documents/ChatGPT/哈苏/local-verification/full-review-20261117-123814/af-review/host-results.json",
+  "device_qa_status": "NOT RUN for this candidate",
+  "build_receipt": "/Users/paco/Documents/ChatGPT/哈苏/native-video/experimental/full-review-fixes-20261117/af/observer-build.json"
+}

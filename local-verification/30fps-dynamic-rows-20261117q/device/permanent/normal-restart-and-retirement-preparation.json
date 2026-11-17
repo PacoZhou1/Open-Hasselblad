@@ -1,0 +1,44 @@
+{
+  "status": "OFFLINE PREPARATION; await rootreviewedrelease/stage and separate rebootgo-ahead",
+  "no_device_operations": true,
+  "normal_restart": {
+    "exact_list_command": "odindb-send -s system -m reboot_system -l -i",
+    "expected_listing": "Method: reboot_system()",
+    "exact_one_request": "timeout 5 odindb-send -s system -m reboot_system",
+    "existing_wrapper": "local-verification/vot-rates-20261116/reboot-16a-request.py",
+    "historical_adaptation_exclusions": [
+      "Do notretaincodex-rates-install owner",
+      "Do notretain16a published/selector assertions",
+      "Do notretainoldhardcodedbootID",
+      "Do notexecutedirectoldwrapper"
+    ],
+    "preconditions": [
+      "Rootrelease installed/readback accepted; selectedboot+supervisor/session/libpaths matchfrozenmanifest.",
+      "Currentgyroowner/soleoperator, actualphoto/source0/down/nojob, profile25; normalGUIphoto state noactivemask.",
+      "NativeActive, batteryNormal, Low/Moderate,reboot_system_activefalse.",
+      "Storagecounter0/formatfalse/removefalse/export_storage_to_pcfalse; no activeerror; systemro; VOTprefledgerabsent.",
+      "FreshbootIDbaselinecaptured, notold16aID; rebootmethodlisting exactmatch."
+    ],
+    "once_semantics": "Savehostrequest_dispatched=true beforecalling. Okordisconnect recorded, never sendagain as retry.",
+    "after_restart": [
+      "BootIDmustchange/uptimereset andactualqbootchainreadback; ordinaryrestart isnotbatteryremoval/coldpowercycle evidence.",
+      "TemporaryADBmayneedre-enable via knownruntimeconstant; nativekeepawakewatchdogPIDmustberearmed/reverified fornewboot withcurrentowner, noglobalwake.",
+      "USB40/Unknownstartup requiresactualPhocusselection ifprompt; do notcount it ashealthy. Postrestarthealth/readbackisaseparateevidencegate."
+    ],
+    "historical_evidence": [
+      "local-verification/gyro-export-20261117b/normal-restart.json",
+      "local-verification/gyro-export-20261117b/post-restart-verified.json"
+    ]
+  },
+  "retire_g30_plan": {
+    "path": "/system/lib64/libx2v_vot30_writerfix_20261117g.so",
+    "bytes": 186272,
+    "sha256": "356e55c96a75223d31bd18210b563dfbebe0162273e8fc10b9062f5e61e1f2e2",
+    "blocks4096": 46,
+    "host_backup_source": "releases/x2v-20261117g-full-review-candidate/files/system/lib64/libx2v_vot30_writerfix_20261117g.so",
+    "read_only_reference_evidence": "17b30 branchusesmotion17a30, newQ30testedbranchusesQdynamicrows; g30onlyinactiveg/i30trial",
+    "stage_required": "Beforeanydeletion verifyactualnativeSHA/bytes, no currentmaps/permanentbootreference, dualbackup+hash. Do notdeleteprefixgobserverorotheroldfiles.",
+    "rollback": "Currentstable17b isfallback. Do notreuseoldinstall17i FALLBACK17g whileg30retired. Restoreg30backupbeforeanyfutureoldg/i30trial."
+  },
+  "postdeploy_scope": "Rootproposed24/25/30each3s+hist/currentmaps andnormalphoto Menu/Playback; no secondlongmatrix. No suchteststartedfromthispreparation."
+}

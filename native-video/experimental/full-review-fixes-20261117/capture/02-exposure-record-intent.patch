@@ -1,0 +1,102 @@
+--- releases/x2v-20261117f-startup-fixes/files/blackbox/x2v-native-20261011/gui-tracking-20261117q/main.qml
++++ native-video/experimental/full-review-fixes-20261117/capture/gui/main.qml
+@@ -292,7 +292,7 @@
+         selectedProfileId: "raw_3920_2946_24"
+         backendProfileId: rec.backendReady ? rec.profileId : ""
+         backendReady: rec.backendReady
+-        busy: rec.busy
++        busy: rec.busy || root.pendingRecordAfterExposure !== null || bodyKeys.startCommandPending
+         onIntentSelected: (id) => root.requestProfile(id)
+         onDurationSelected: (seconds) => root.writeCmd("duration_" + seconds)
+     }
+@@ -301,6 +301,7 @@
+     function requestProfile(id) {
+         var p = profileSelection.find(id);
+         if (!p) return;
++        root.cancelPendingExposureRecord("profile");
+         profileAskedAt = Date.now();
+         root.writeCmd("profile_" + p.id);
+     }
+@@ -366,11 +367,17 @@
+         property string previewError: ""
+         readonly property string formatLabel: profileSelection.selected.format + " " + profileSelection.selected.width + "×" + profileSelection.selected.height
+         function setVideoMode(value) {
++            if (!value) root.cancelPendingExposureRecord("mode");
+             var id=root.writeCmd(value ? "video_on" : "video_off");
+             modeTransition.begin(value ? "video" : "photo",id);
+         }
+         function start() { return root.requestRecordingStart(); }
+-        function stop() { root.pendingRecordAfterExposure = null; root.writeCmd("stop"); return true; }
++        function stop() {
++            var waiting = root.pendingRecordAfterExposure !== null;
++            root.cancelPendingExposureRecord("stop");
++            if (!waiting) root.writeCmd("stop");
++            return true;
++        }
+         function refreshCatalog() { root.loadCatalog(); }
+     }
+ 
+@@ -413,12 +420,22 @@
+     }
+     property int cmdCount: 0
+     property var pendingRecordAfterExposure: null
++    property int recordIntentEpoch: 0
++    function cancelPendingExposureRecord(reason) {
++        recordIntentEpoch++;
++        if (root.pendingRecordAfterExposure === null) return;
++        root.pendingRecordAfterExposure = null;
++        bodyKeys.cancelPendingStart();
++        root.uiLog("record_exposure_cancelled", {result: reason});
++    }
+     function requestRecordingStart() {
+-        if (!recorder.videoMode || !rec.backendReady || modeTransition.active || root.publishedSourcePid <= 0)
++        if (!recorder.videoMode || !rec.backendReady || modeTransition.active || root.publishedSourcePid <= 0 ||
++                profileSelection.selectedProfileId !== rec.profileId)
+             return false;
+         var vm = liveviewLoader.item ? liveviewLoader.item.viewModel : null;
+         if (vm && vm.videoExposureChangePending) {
+-            root.pendingRecordAfterExposure = {pid: root.publishedSourcePid};
++            root.pendingRecordAfterExposure = {pid: root.publishedSourcePid,
++                profile: rec.profileId, epoch: root.recordIntentEpoch};
+             root.uiLog("record_wait_exposure", {pid: root.publishedSourcePid});
+             return true;
+         }
+@@ -431,12 +448,13 @@
+         root.pendingRecordAfterExposure = null;
+         if (!pending) return;
+         if (result === "done" && pending.pid === root.publishedSourcePid &&
++                pending.epoch === root.recordIntentEpoch && pending.profile === rec.profileId &&
++                pending.profile === profileSelection.selectedProfileId &&
+                 recorder.videoMode && rec.backendReady && !modeTransition.active &&
+                 ["idle", "saved", "error"].indexOf(rec.phase) >= 0) {
+             root.writeCmd("start");
+         } else {
+-            bodyKeys.startCommandPending = false;
+-            bodyKeys.hardwareStopPending = false;
++            bodyKeys.cancelPendingStart();
+             root.uiLog("record_exposure_cancelled", {result: result});
+         }
+     }
+@@ -1032,7 +1050,7 @@
+     property int publishedSourcePid: 0
+     property double publishedRawFrames: 0
+     onPublishedSourcePidChanged: {
+-        root.pendingRecordAfterExposure = null;
++        root.cancelPendingExposureRecord("source");
+         resetShutterCounter();
+         votState=({});votQuietToken="";votPendingFrame=null;
+         if (publishedSourcePid>0) votRecoveryHold=false;
+--- releases/x2v-20261117f-startup-fixes/files/blackbox/x2v-native-20261011/gui-tracking-20261117q/BodyKeys.qml
++++ native-video/experimental/full-review-fixes-20261117/capture/gui/BodyKeys.qml
+@@ -120,6 +120,11 @@
+         }
+         return true;
+     }
++    function cancelPendingStart() {
++        startCommandPending = false;
++        hardwareStopPending = false;
++        commandDeadline.stop();
++    }
+     function stopRecording() { recorder.stop(); }
+     function semanticPlay() { playRequested(); return true; }
+ 

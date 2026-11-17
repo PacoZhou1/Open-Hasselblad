@@ -1,0 +1,76 @@
+--- a/main.qml
++++ b/main.qml
+@@ -921,7 +921,7 @@
+                     cmd=cmd.slice(7);
+                 }
+                 if (/^diagsnapshot[0-9]+$/.test(cmd)) root.writeTelemetry(true);
+-                else if (/^votdiag[0-9]+$/.test(cmd)) root.startVotDiagnostics();
++                else if (/^votdiag[0-9]+$/.test(cmd)) root.startVotDiagnostics(cmd);
+                 else if (cmd==="votcancel" || /^vottap[0-9]+-[0-9]+$/.test(cmd)) root.votMailboxCommand(cmd);
+                 else if (cmd === "gallery") { root.openGallery(); shotDelay.name = "prr-gui-gallery"; shotDelay.restart(); }
+                 else if (cmd === "play") { root.playClip(); shotDelay.interval = 1800; shotDelay.name = "prr-gui-player"; shotDelay.restart(); }
+@@ -1053,28 +1053,47 @@
+     // Explicit, bounded diagnostic capture. One export avoids requiring the
+     // factory service during video and avoids continuous writes to flash.
+     property double votDiagnosticUntil: 0
++    property string votDiagnosticToken: ""
++    property double votDiagnosticStarted: 0
+     property var votDiagnosticSamples: []
+     property var votDiagnosticEvents: []
+     property bool votAutoDiagnosticCapture: false
+-    function startVotDiagnostics() {
++    function startVotDiagnostics(token) {
++        votDiagnosticToken=String(token||"");votDiagnosticStarted=Date.now();
+         votDiagnosticSamples=[];
+         votDiagnosticEvents=uiEvents.slice(-10);
+-        votDiagnosticUntil=Date.now()+6000;
++        votDiagnosticUntil=votDiagnosticStarted+6000;
++        // Publish a bounded read-only receipt so the operator can wait until
++        // this command was consumed before replacing the mailbox with a tap.
++        root.telemetryUntil=Math.max(root.telemetryUntil,votDiagnosticUntil+500);
++        root.writeTelemetry(true);
+     }
+     function sampleVotDiagnostics() {
+         if (!votDiagnosticUntil) return;
+         var tracker=liveviewLoader.item ? liveviewLoader.item.touchTracking : null;
+         var vm=liveviewLoader.item ? liveviewLoader.item.viewModel : null;
++        var camera=FocusProxy.Camera;
++        // null means unavailable to this Qt proxy, distinct from native false.
++        function afFlag(value) { return typeof value === "boolean" ? value : null; }
+         votDiagnosticSamples.push({t:Date.now(),native:votState,
+-            sourcePid:publishedSourcePid,context:lastAfContext,
+-            stock:stockState(),inSession:vm ? vm.inSession : false,
+-            afStatus:vm ? vm.afStatus : -1,focusPoint:Number(FocusProxy.Camera.focus_point),
++            sourcePid:publishedSourcePid,rawFrameCount:publishedRawFrames,
++            context:lastAfContext,contextWritten:afContextWritten,
++            stock:stockState(),inSession:vm ? vm.inSession : null,
++            afStatus:vm ? vm.afStatus : -1,focusMode:camera.focus_mode,
++            focusPoint:Number(camera.focus_point),touchTracking:afFlag(camera.touch_tracking),
++            arbitraryTracking:afFlag(camera.arbitrary_tracking),
++            active:{findFocus:afFlag(camera.find_focus_active),
++                    findFocusExtended:afFlag(camera.find_focus_extended_active),
++                    startSession:afFlag(camera.start_session_active),
++                    stopSession:afFlag(camera.stop_session_active)},
++            prefId:tracker ? tracker.prefId : null,prefBody:tracker ? tracker.prefBody : null,
++            prefWritten:tracker ? tracker.prefWritten : null,settingsOwned:tracker ? tracker.settingsOwned : null,
+             lease:tracker ? tracker.lease : null,
+             previewVisible:tracker ? tracker.previewVisible : false,
+             displayRegion:tracker ? tracker.displayRegion : null});
+         if (Date.now()<votDiagnosticUntil && votDiagnosticSamples.length<140) return;
+         votDiagnosticUntil=0;
+-        var report={capturedAt:Date.now(),samples:votDiagnosticSamples,events:votDiagnosticEvents};
++        var report={token:votDiagnosticToken,startedAt:votDiagnosticStarted,capturedAt:Date.now(),samples:votDiagnosticSamples,events:votDiagnosticEvents};
+         FileRequests.write("vot-diagnostic", "file:///blackbox/x2v-native-20261011/vot-diagnostics.json", JSON.stringify(report));
+         votDiagnosticSamples=[];votDiagnosticEvents=[];
+     }
+@@ -1202,7 +1221,9 @@
+         writeAfContext();
+         if (force!==true && Date.now()>=root.telemetryUntil) return;
+         var fv = liveviewLoader.item ? liveviewLoader.item.viewModel : null;
+-        var s = {diagnosticsActive:Date.now()<root.telemetryUntil,fileRequests:FileRequests.stats(),focusPoint: FocusProxy.Camera.focus_point,
++        var s = {diagnosticsActive:Date.now()<root.telemetryUntil,votDiagnosticToken:root.votDiagnosticToken,
++                 votDiagnosticStarted:root.votDiagnosticStarted,votDiagnosticUntil:root.votDiagnosticUntil,
++                 fileRequests:FileRequests.stats(),focusPoint: FocusProxy.Camera.focus_point,
+                  expMode: fv ? fv.expMode : -1, exposurePending: fv ? fv.videoExposureChangePending : false,
+                  focusSession: fv ? fv.inSession : false,
+                  focusCanChange: fv ? fv.canChangeFocusPoint : false,

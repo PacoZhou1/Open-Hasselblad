@@ -1,0 +1,21 @@
+{
+  "status": "PASS",
+  "tests": [
+    "stage/publish only on q/unpublish/b-handoff/restore",
+    "missing_i24: preserved 17b selector and old g30",
+    "low_space: preserved 17b selector and old g30",
+    "old_mapped: preserved 17b selector and old g30",
+    "fail_q_write: preserved 17b selector and old g30",
+    "bad_q_script: preserved 17b selector and old g30"
+  ],
+  "cases": 6,
+  "runner": "mksh + isolated filesystem + mocked statfs/mount/restorecon/pidof",
+  "scripts_sha256": {
+    "common.sh": "736584be0006efeec08d2d3179bdf39d977047c9e94d107b73c03971352c6cbe",
+    "publish.sh": "50429f91353a7f97de9b712e22bdd8803700be8edc56767e9e448cb5458b701a",
+    "rollback.sh": "6a9edd8083b4f5359169c9d14b2c7371d6df88f4827199601995312bd9583c17",
+    "stage.sh": "17bdf10807f6ce1a754ea8a91d7ff1d6a2e129123fb8d22e4638e495c691968a"
+  },
+  "device_tested": false,
+  "exitcode": 0
+}

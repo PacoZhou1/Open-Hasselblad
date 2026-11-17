@@ -1,0 +1,477 @@
+--- native-video/experimental/gyro-ibis-20261117/24/resident.c
++++ native-video/experimental/full-review-fixes-20261117/capture/24/resident.c
+@@ -39,6 +39,7 @@
+ #include <sys/syscall.h>
+ #include <time.h>
+ #include <unistd.h>
++#include "writer_failure.h"
+ 
+ #define RESIDENT_TOKEN "GROUP13_MODE21C24_PRR_RESIDENT_V1"
+ #define LIVE_DIR "/tmp/x2v-live"
+@@ -511,13 +512,13 @@
+ static pthread_mutex_t fused_mu = PTHREAD_MUTEX_INITIALIZER;
+ static int prepare_native(void *frame, int k)
+ {
+-    if (pthread_mutex_trylock(&fused_mu)) return EAGAIN;
++    if (pthread_mutex_trylock(&fused_mu)) { x2v_prepare_note(EAGAIN,1,u32(frame,0xb4),u64(frame,0x30)); return EAGAIN; }
+     int fs = -1;
+     pthread_mutex_lock(&enc.mu);
+     for (int i=0; i<enc.cfg.frame_slots; ++i)
+         if (!enc.fr[i].busy) { fs=i; enc.fr[i].busy=1; break; }
+     pthread_mutex_unlock(&enc.mu);
+-    if (fs < 0) { pthread_mutex_unlock(&fused_mu); return EAGAIN; }
++    if (fs < 0) { x2v_prepare_note(EAGAIN,2,u32(frame,0xb4),u64(frame,0x30)); pthread_mutex_unlock(&fused_mu); return EAGAIN; }
+     void *handle = (void *)(uintptr_t)u64(frame, 0x20), *src = NULL;
+     uint32_t bytes = 0;
+     int rc = handle ? duss_hal_mem_get_size(handle, &bytes) : EINVAL;
+@@ -538,6 +539,7 @@
+     }
+     if (mapped) { int e = duss_hal_mem_unmap(handle); if (!rc) rc=e; }
+     if (rc) {
++        x2v_prepare_note(rc,3,u32(frame,0xb4),u64(frame,0x30));
+         pthread_mutex_lock(&enc.mu);
+         enc.fr[fs].busy=0;
+         pthread_cond_broadcast(&enc.cv);
+@@ -825,7 +827,7 @@
+         size_t o = (size_t)(from % RING_BYTES), n = to - from < RING_BYTES - o ? (size_t)(to - from) : RING_BYTES - o;
+         ssize_t w = pwrite(fd, S.ring + o, n, (off_t)from);
+         if (w < 0 && errno == EINTR) continue;
+-        if (w <= 0) return -1;
++        if (w <= 0) { if (!w) errno = EIO; return -1; }
+         from += (uint64_t)w;
+     }
+     return 0;
+@@ -862,12 +864,15 @@
+ 
+         uint64_t t = now_ns();
+         int e = ring_write(fd, from, to), err = e ? errno : 0;
+-        if (e && direct && !ring_write(ofd, from, to)) {
+-            fprintf(stderr, "X2V_RESIDENT direct_write_failed errno=%d; ordinary writes from %llu\n", err,
+-                    (unsigned long long)from);
+-            e = 0;
+-            direct = -1;
+-        }
++        if (e && direct) {
++            if (!ring_write(ofd, from, to)) {
++                fprintf(stderr, "X2V_RESIDENT direct_write_failed errno=%d; ordinary writes from %llu\n", err,
++                        (unsigned long long)from);
++                e = 0;
++                direct = -1;
++            } else err = errno;
++        }
++        if (e) x2v_writer_note(err);
+         note_ms(&S.write_ms_max, t);
+ 
+         pthread_mutex_lock(&S.mu);
+@@ -1107,6 +1112,7 @@
+ 
+ static void reset_counters(void)
+ {
++    x2v_writer_reset();
+     memset(&clip_camera,0,sizeof clip_camera);
+     atomic_store(&S.gain_first, 1.0f); atomic_store(&S.gain_last, 1.0f); atomic_store(&S.gain_missing, 0);
+     atomic_store(&S.seen, 0); atomic_store(&S.copied, 0); atomic_store(&S.dropped, 0);
+@@ -1400,11 +1406,13 @@
+     }
+     double secs = (double)(now_ns() - S.clip_begin_ns) / 1e9;
+     pthread_mutex_lock(&S.mu);
+-    int e = drained() ? 0 : ETIMEDOUT;
++    int e = x2v_writer_failure();
++    if (!e && !drained()) e = ETIMEDOUT;
+     uint64_t from = S.ring_out, to = S.ring_in;
+     int direct = S.direct;
+     if (!e) {
+         int failed = from < to && ring_write(S.mov.fd, from, to);
++        if (failed) { x2v_writer_note(errno); e = x2v_writer_failure(); }
+         S.ring_out = to;
+         retire_frames(to, failed);
+     }
+@@ -1419,7 +1427,8 @@
+     if (S.dfd >= 0) close(S.dfd);
+     S.dfd = -1;
+     prr_mov_set_camera_meta(&S.mov,&clip_camera);
+-    if (prr_mov_close(&S.mov) && !e) e = EIO;
++    if (e) x2v_prr_abort_index(&S.mov);
++    else if (prr_mov_close(&S.mov)) e = EIO;
+     if (!e && syscall(SYS_renameat2, S.dirfd, "clip.partial.mov", S.dirfd, "clip.mov", 1u)) e = errno;
+     uint32_t written = atomic_load(&S.written);
+     int motion_error=x2v_motion_end(written);
+@@ -1431,11 +1440,11 @@
+         "{\"schema\":1,\"format\":\"ProRes RAW\",\"fourcc\":\"aprn\",\"width\":%d,\"height\":%d,\"fps\":24,"
+         "\"frames\":%u,\"dropped\":%u,\"lost\":%u,\"seen\":%u,\"bytes\":%llu,\"seconds\":%.3f,"
+         "\"duration\":%.3f,\"source_span_raw\":%llu,\"queue_max\":%llu,\"write_ms_max\":%u,\"direct\":%d,"
+-        "\"wb\":[%.4f,%.4f],\"gain_first\":%.6f,\"gain_last\":%.6f,\"gain_missing_frames\":%u,%s,\"motion_error\":%d,\"error\":%d}\n",
++        "\"wb\":[%.4f,%.4f],\"gain_first\":%.6f,\"gain_last\":%.6f,\"gain_missing_frames\":%u,\"prepare_failure_code\":%d,\"prepare_failure_stage\":%u,\"prepare_failure_frame_id\":%u,\"prepare_failure_source_us\":%llu,%s,\"motion_error\":%d,\"error\":%d}\n",
+         PRR_W, PRR_H, written, atomic_load(&S.dropped), atomic_load(&S.lost), atomic_load(&S.seen),
+         (unsigned long long)atomic_load(&S.bytes), secs, written / 24.0,
+         (unsigned long long)(atomic_load(&S.last_ts) - atomic_load(&S.first_ts)), (unsigned long long)S.qbytes_max,
+-        atomic_load(&S.write_ms_max), direct, clip_meta.wb_red, clip_meta.wb_blue, atomic_load(&S.gain_first), atomic_load(&S.gain_last), atomic_load(&S.gain_missing), stall_json(st, sizeof st), motion_error, e);
++        atomic_load(&S.write_ms_max), direct, clip_meta.wb_red, clip_meta.wb_blue, atomic_load(&S.gain_first), atomic_load(&S.gain_last), atomic_load(&S.gain_missing), atomic_load(&x2v_prepare_error),atomic_load(&x2v_prepare_stage),atomic_load(&x2v_prepare_frame),(unsigned long long)atomic_load(&x2v_prepare_source_us), stall_json(st, sizeof st), motion_error, e);
+     tools_trace_save();
+     finish_clip(j, n, written, atomic_load(&S.dropped), secs, e);
+     fprintf(stderr, "X2V_RESIDENT clip_end frames=%u dropped=%u lost=%u seconds=%.2f error=%d %s\n",
+@@ -1590,6 +1599,12 @@
+                 write_status(ack);
+             }
+         }
++        /* Only the controller ends a clip; the writer must never reenter its
++         * own drain/mutex path. Keep the first I/O error for the failed take. */
++        if (atomic_load(&S.state) == ST_RECORDING && S.mode == MODE_PRR && x2v_writer_failure()) {
++            fprintf(stderr,"X2V_RESIDENT writer_autostop error=%d\n",x2v_writer_failure());
++            end_clip(ack);
++        }
+         uint64_t t = now_ns();
+         if (t >= next_status) { write_status(ack); next_status = t + 100000000ull; }
+         usleep(20000);
+--- native-video/experimental/gyro-ibis-20261117/25/resident.c
++++ native-video/experimental/full-review-fixes-20261117/capture/25/resident.c
+@@ -39,6 +39,7 @@
+ #include <sys/syscall.h>
+ #include <time.h>
+ #include <unistd.h>
++#include "writer_failure.h"
+ 
+ #define RESIDENT_TOKEN "GROUP13_MODE21C25_PRR_AF_V1"
+ #define LIVE_DIR "/tmp/x2v-live"
+@@ -510,13 +511,13 @@
+ static pthread_mutex_t fused_mu = PTHREAD_MUTEX_INITIALIZER;
+ static int prepare_native(void *frame, int k)
+ {
+-    if (pthread_mutex_trylock(&fused_mu)) return EAGAIN;
++    if (pthread_mutex_trylock(&fused_mu)) { x2v_prepare_note(EAGAIN,1,u32(frame,0xb4),u64(frame,0x30)); return EAGAIN; }
+     int fs = -1;
+     pthread_mutex_lock(&enc.mu);
+     for (int i=0; i<enc.cfg.frame_slots; ++i)
+         if (!enc.fr[i].busy) { fs=i; enc.fr[i].busy=1; break; }
+     pthread_mutex_unlock(&enc.mu);
+-    if (fs < 0) { pthread_mutex_unlock(&fused_mu); return EAGAIN; }
++    if (fs < 0) { x2v_prepare_note(EAGAIN,2,u32(frame,0xb4),u64(frame,0x30)); pthread_mutex_unlock(&fused_mu); return EAGAIN; }
+     void *handle = (void *)(uintptr_t)u64(frame, 0x20), *src = NULL;
+     uint32_t bytes = 0;
+     int rc = handle ? duss_hal_mem_get_size(handle, &bytes) : EINVAL;
+@@ -537,6 +538,7 @@
+     }
+     if (mapped) { int e = duss_hal_mem_unmap(handle); if (!rc) rc=e; }
+     if (rc) {
++        x2v_prepare_note(rc,3,u32(frame,0xb4),u64(frame,0x30));
+         pthread_mutex_lock(&enc.mu);
+         enc.fr[fs].busy=0;
+         pthread_cond_broadcast(&enc.cv);
+@@ -824,7 +826,7 @@
+         size_t o = (size_t)(from % RING_BYTES), n = to - from < RING_BYTES - o ? (size_t)(to - from) : RING_BYTES - o;
+         ssize_t w = pwrite(fd, S.ring + o, n, (off_t)from);
+         if (w < 0 && errno == EINTR) continue;
+-        if (w <= 0) return -1;
++        if (w <= 0) { if (!w) errno = EIO; return -1; }
+         from += (uint64_t)w;
+     }
+     return 0;
+@@ -861,12 +863,15 @@
+ 
+         uint64_t t = now_ns();
+         int e = ring_write(fd, from, to), err = e ? errno : 0;
+-        if (e && direct && !ring_write(ofd, from, to)) {
+-            fprintf(stderr, "X2V_RESIDENT direct_write_failed errno=%d; ordinary writes from %llu\n", err,
+-                    (unsigned long long)from);
+-            e = 0;
+-            direct = -1;
+-        }
++        if (e && direct) {
++            if (!ring_write(ofd, from, to)) {
++                fprintf(stderr, "X2V_RESIDENT direct_write_failed errno=%d; ordinary writes from %llu\n", err,
++                        (unsigned long long)from);
++                e = 0;
++                direct = -1;
++            } else err = errno;
++        }
++        if (e) x2v_writer_note(err);
+         note_ms(&S.write_ms_max, t);
+ 
+         pthread_mutex_lock(&S.mu);
+@@ -1106,6 +1111,7 @@
+ 
+ static void reset_counters(void)
+ {
++    x2v_writer_reset();
+     memset(&clip_camera,0,sizeof clip_camera);
+     atomic_store(&S.gain_first, 1.0f); atomic_store(&S.gain_last, 1.0f); atomic_store(&S.gain_missing, 0);
+     atomic_store(&S.seen, 0); atomic_store(&S.copied, 0); atomic_store(&S.dropped, 0);
+@@ -1399,11 +1405,13 @@
+     }
+     double secs = (double)(now_ns() - S.clip_begin_ns) / 1e9;
+     pthread_mutex_lock(&S.mu);
+-    int e = drained() ? 0 : ETIMEDOUT;
++    int e = x2v_writer_failure();
++    if (!e && !drained()) e = ETIMEDOUT;
+     uint64_t from = S.ring_out, to = S.ring_in;
+     int direct = S.direct;
+     if (!e) {
+         int failed = from < to && ring_write(S.mov.fd, from, to);
++        if (failed) { x2v_writer_note(errno); e = x2v_writer_failure(); }
+         S.ring_out = to;
+         retire_frames(to, failed);
+     }
+@@ -1418,7 +1426,8 @@
+     if (S.dfd >= 0) close(S.dfd);
+     S.dfd = -1;
+     prr_mov_set_camera_meta(&S.mov,&clip_camera);
+-    if (prr_mov_close(&S.mov) && !e) e = EIO;
++    if (e) x2v_prr_abort_index(&S.mov);
++    else if (prr_mov_close(&S.mov)) e = EIO;
+     if (!e && syscall(SYS_renameat2, S.dirfd, "clip.partial.mov", S.dirfd, "clip.mov", 1u)) e = errno;
+     uint32_t written = atomic_load(&S.written);
+     int motion_error=x2v_motion_end(written);
+@@ -1430,11 +1439,11 @@
+         "{\"schema\":1,\"format\":\"ProRes RAW\",\"fourcc\":\"aprn\",\"width\":%d,\"height\":%d,\"fps\":25,"
+         "\"frames\":%u,\"dropped\":%u,\"lost\":%u,\"seen\":%u,\"bytes\":%llu,\"seconds\":%.3f,"
+         "\"duration\":%.3f,\"source_span_raw\":%llu,\"queue_max\":%llu,\"write_ms_max\":%u,\"direct\":%d,"
+-        "\"wb\":[%.4f,%.4f],\"gain_first\":%.6f,\"gain_last\":%.6f,\"gain_missing_frames\":%u,%s,\"motion_error\":%d,\"error\":%d}\n",
++        "\"wb\":[%.4f,%.4f],\"gain_first\":%.6f,\"gain_last\":%.6f,\"gain_missing_frames\":%u,\"prepare_failure_code\":%d,\"prepare_failure_stage\":%u,\"prepare_failure_frame_id\":%u,\"prepare_failure_source_us\":%llu,%s,\"motion_error\":%d,\"error\":%d}\n",
+         PRR_W, PRR_H, written, atomic_load(&S.dropped), atomic_load(&S.lost), atomic_load(&S.seen),
+         (unsigned long long)atomic_load(&S.bytes), secs, written / 25.0,
+         (unsigned long long)(atomic_load(&S.last_ts) - atomic_load(&S.first_ts)), (unsigned long long)S.qbytes_max,
+-        atomic_load(&S.write_ms_max), direct, clip_meta.wb_red, clip_meta.wb_blue, atomic_load(&S.gain_first), atomic_load(&S.gain_last), atomic_load(&S.gain_missing), stall_json(st, sizeof st), motion_error, e);
++        atomic_load(&S.write_ms_max), direct, clip_meta.wb_red, clip_meta.wb_blue, atomic_load(&S.gain_first), atomic_load(&S.gain_last), atomic_load(&S.gain_missing), atomic_load(&x2v_prepare_error),atomic_load(&x2v_prepare_stage),atomic_load(&x2v_prepare_frame),(unsigned long long)atomic_load(&x2v_prepare_source_us), stall_json(st, sizeof st), motion_error, e);
+     tools_trace_save();
+     finish_clip(j, n, written, atomic_load(&S.dropped), secs, e);
+     fprintf(stderr, "X2V_RESIDENT clip_end frames=%u dropped=%u lost=%u seconds=%.2f error=%d %s\n",
+@@ -1589,6 +1598,12 @@
+                 write_status(ack);
+             }
+         }
++        /* Only the controller ends a clip; the writer must never reenter its
++         * own drain/mutex path. Keep the first I/O error for the failed take. */
++        if (atomic_load(&S.state) == ST_RECORDING && S.mode == MODE_PRR && x2v_writer_failure()) {
++            fprintf(stderr,"X2V_RESIDENT writer_autostop error=%d\n",x2v_writer_failure());
++            end_clip(ack);
++        }
+         uint64_t t = now_ns();
+         if (t >= next_status) { write_status(ack); next_status = t + 100000000ull; }
+         usleep(20000);
+--- native-video/experimental/gyro-ibis-20261117/30/resident.c
++++ native-video/experimental/full-review-fixes-20261117/capture/30/resident.c
+@@ -39,6 +39,7 @@
+ #include <sys/syscall.h>
+ #include <time.h>
+ #include <unistd.h>
++#include "writer_failure.h"
+ 
+ #define RESIDENT_TOKEN "GROUP13_MODE21D30_PRR_AF_V1"
+ #define LIVE_DIR "/tmp/x2v-live"
+@@ -510,13 +511,13 @@
+ static pthread_mutex_t fused_mu = PTHREAD_MUTEX_INITIALIZER;
+ static int prepare_native(void *frame, int k)
+ {
+-    if (pthread_mutex_trylock(&fused_mu)) return EAGAIN;
++    if (pthread_mutex_trylock(&fused_mu)) { x2v_prepare_note(EAGAIN,1,u32(frame,0xb4),u64(frame,0x30)); return EAGAIN; }
+     int fs = -1;
+     pthread_mutex_lock(&enc.mu);
+     for (int i=0; i<enc.cfg.frame_slots; ++i)
+         if (!enc.fr[i].busy) { fs=i; enc.fr[i].busy=1; break; }
+     pthread_mutex_unlock(&enc.mu);
+-    if (fs < 0) { pthread_mutex_unlock(&fused_mu); return EAGAIN; }
++    if (fs < 0) { x2v_prepare_note(EAGAIN,2,u32(frame,0xb4),u64(frame,0x30)); pthread_mutex_unlock(&fused_mu); return EAGAIN; }
+     void *handle = (void *)(uintptr_t)u64(frame, 0x20), *src = NULL;
+     uint32_t bytes = 0;
+     int rc = handle ? duss_hal_mem_get_size(handle, &bytes) : EINVAL;
+@@ -537,6 +538,7 @@
+     }
+     if (mapped) { int e = duss_hal_mem_unmap(handle); if (!rc) rc=e; }
+     if (rc) {
++        x2v_prepare_note(rc,3,u32(frame,0xb4),u64(frame,0x30));
+         pthread_mutex_lock(&enc.mu);
+         enc.fr[fs].busy=0;
+         pthread_cond_broadcast(&enc.cv);
+@@ -824,7 +826,7 @@
+         size_t o = (size_t)(from % RING_BYTES), n = to - from < RING_BYTES - o ? (size_t)(to - from) : RING_BYTES - o;
+         ssize_t w = pwrite(fd, S.ring + o, n, (off_t)from);
+         if (w < 0 && errno == EINTR) continue;
+-        if (w <= 0) return -1;
++        if (w <= 0) { if (!w) errno = EIO; return -1; }
+         from += (uint64_t)w;
+     }
+     return 0;
+@@ -861,12 +863,15 @@
+ 
+         uint64_t t = now_ns();
+         int e = ring_write(fd, from, to), err = e ? errno : 0;
+-        if (e && direct && !ring_write(ofd, from, to)) {
+-            fprintf(stderr, "X2V_RESIDENT direct_write_failed errno=%d; ordinary writes from %llu\n", err,
+-                    (unsigned long long)from);
+-            e = 0;
+-            direct = -1;
+-        }
++        if (e && direct) {
++            if (!ring_write(ofd, from, to)) {
++                fprintf(stderr, "X2V_RESIDENT direct_write_failed errno=%d; ordinary writes from %llu\n", err,
++                        (unsigned long long)from);
++                e = 0;
++                direct = -1;
++            } else err = errno;
++        }
++        if (e) x2v_writer_note(err);
+         note_ms(&S.write_ms_max, t);
+ 
+         pthread_mutex_lock(&S.mu);
+@@ -1106,6 +1111,7 @@
+ 
+ static void reset_counters(void)
+ {
++    x2v_writer_reset();
+     memset(&clip_camera,0,sizeof clip_camera);
+     atomic_store(&S.gain_first, 1.0f); atomic_store(&S.gain_last, 1.0f); atomic_store(&S.gain_missing, 0);
+     atomic_store(&S.seen, 0); atomic_store(&S.copied, 0); atomic_store(&S.dropped, 0);
+@@ -1399,11 +1405,13 @@
+     }
+     double secs = (double)(now_ns() - S.clip_begin_ns) / 1e9;
+     pthread_mutex_lock(&S.mu);
+-    int e = drained() ? 0 : ETIMEDOUT;
++    int e = x2v_writer_failure();
++    if (!e && !drained()) e = ETIMEDOUT;
+     uint64_t from = S.ring_out, to = S.ring_in;
+     int direct = S.direct;
+     if (!e) {
+         int failed = from < to && ring_write(S.mov.fd, from, to);
++        if (failed) { x2v_writer_note(errno); e = x2v_writer_failure(); }
+         S.ring_out = to;
+         retire_frames(to, failed);
+     }
+@@ -1418,7 +1426,8 @@
+     if (S.dfd >= 0) close(S.dfd);
+     S.dfd = -1;
+     prr_mov_set_camera_meta(&S.mov,&clip_camera);
+-    if (prr_mov_close(&S.mov) && !e) e = EIO;
++    if (e) x2v_prr_abort_index(&S.mov);
++    else if (prr_mov_close(&S.mov)) e = EIO;
+     if (!e && syscall(SYS_renameat2, S.dirfd, "clip.partial.mov", S.dirfd, "clip.mov", 1u)) e = errno;
+     uint32_t written = atomic_load(&S.written);
+     int motion_error=x2v_motion_end(written);
+@@ -1430,11 +1439,11 @@
+         "{\"schema\":1,\"format\":\"ProRes RAW\",\"fourcc\":\"aprn\",\"width\":%d,\"height\":%d,\"fps\":30,"
+         "\"frames\":%u,\"dropped\":%u,\"lost\":%u,\"seen\":%u,\"bytes\":%llu,\"seconds\":%.3f,"
+         "\"duration\":%.3f,\"source_span_raw\":%llu,\"queue_max\":%llu,\"write_ms_max\":%u,\"direct\":%d,"
+-        "\"wb\":[%.4f,%.4f],\"gain_first\":%.6f,\"gain_last\":%.6f,\"gain_missing_frames\":%u,%s,\"motion_error\":%d,\"error\":%d}\n",
++        "\"wb\":[%.4f,%.4f],\"gain_first\":%.6f,\"gain_last\":%.6f,\"gain_missing_frames\":%u,\"prepare_failure_code\":%d,\"prepare_failure_stage\":%u,\"prepare_failure_frame_id\":%u,\"prepare_failure_source_us\":%llu,%s,\"motion_error\":%d,\"error\":%d}\n",
+         PRR_W, PRR_H, written, atomic_load(&S.dropped), atomic_load(&S.lost), atomic_load(&S.seen),
+         (unsigned long long)atomic_load(&S.bytes), secs, written / 30.0,
+         (unsigned long long)(atomic_load(&S.last_ts) - atomic_load(&S.first_ts)), (unsigned long long)S.qbytes_max,
+-        atomic_load(&S.write_ms_max), direct, clip_meta.wb_red, clip_meta.wb_blue, atomic_load(&S.gain_first), atomic_load(&S.gain_last), atomic_load(&S.gain_missing), stall_json(st, sizeof st), motion_error, e);
++        atomic_load(&S.write_ms_max), direct, clip_meta.wb_red, clip_meta.wb_blue, atomic_load(&S.gain_first), atomic_load(&S.gain_last), atomic_load(&S.gain_missing), atomic_load(&x2v_prepare_error),atomic_load(&x2v_prepare_stage),atomic_load(&x2v_prepare_frame),(unsigned long long)atomic_load(&x2v_prepare_source_us), stall_json(st, sizeof st), motion_error, e);
+     tools_trace_save();
+     finish_clip(j, n, written, atomic_load(&S.dropped), secs, e);
+     fprintf(stderr, "X2V_RESIDENT clip_end frames=%u dropped=%u lost=%u seconds=%.2f error=%d %s\n",
+@@ -1589,6 +1598,12 @@
+                 write_status(ack);
+             }
+         }
++        /* Only the controller ends a clip; the writer must never reenter its
++         * own drain/mutex path. Keep the first I/O error for the failed take. */
++        if (atomic_load(&S.state) == ST_RECORDING && S.mode == MODE_PRR && x2v_writer_failure()) {
++            fprintf(stderr,"X2V_RESIDENT writer_autostop error=%d\n",x2v_writer_failure());
++            end_clip(ack);
++        }
+         uint64_t t = now_ns();
+         if (t >= next_status) { write_status(ack); next_status = t + 100000000ull; }
+         usleep(20000);
+--- releases/x2v-20261117f-startup-fixes/files/system/etc/x2v/x2v_video_supervisor_20261117f.sh
++++ native-video/experimental/full-review-fixes-20261117/capture/supervisor.sh
+@@ -427,6 +427,15 @@
+     if [ "$SF" != "$GEN_V" ]; then GEN_V=$SF; GEN_T=$NOW; return 0; fi
+     [ $((NOW - GEN_T)) -ge 6 ] && session_lost "preview_stall gen=$GEN_V"
+ }
++# The resident may stop itself after a terminal write error. Release only
++# this supervisor's recording token and never call a failed partial "saved".
++watch_recording_error() {
++    [ "$S_SES" = up ] && [ "$S_ST" = error ] && [ -z "$JOB" ] && [ "$WAKE_WANT" = 1 ] || return 0
++    sf error
++    LAST=error; DETAIL="录像写入失败（${SF:-unknown}），未保存为完整视频"
++    log "recording_error error=${SF:-unknown}"
++    wake 0
++}
+ watch_storage() {
+     [ "$S_SES" = up ] && [ "$S_ST" = recording ] && [ -z "$JOB" ] || return 0
+     free_mb
+@@ -671,6 +680,7 @@
+     watch_session
+     watch_duration
+     watch_storage
++    watch_recording_error
+     command_in
+     converge
+     wake_step
+--- /dev/null
++++ capture/writer_failure.h
+@@ -0,0 +1,25 @@
++#ifndef X2V_WRITER_FAILURE_H
++#define X2V_WRITER_FAILURE_H
++#include <stdatomic.h>
++#include <errno.h>
++#include "capture_fault_diag.h"
++/* One clip, one terminal writer error. A successful O_DIRECT fallback is not an error. */
++static _Atomic int x2v_writer_error;
++static _Atomic int x2v_prepare_error;
++static _Atomic uint32_t x2v_prepare_stage,x2v_prepare_frame;
++static _Atomic uint64_t x2v_prepare_source_us;
++static inline void x2v_prepare_note(int error,uint32_t stage,uint32_t frame,uint64_t source_us){
++ int zero=0;if(atomic_compare_exchange_strong(&x2v_prepare_error,&zero,error?error:EIO)){
++  atomic_store(&x2v_prepare_stage,stage);atomic_store(&x2v_prepare_frame,frame);atomic_store(&x2v_prepare_source_us,source_us);x2v_diag_prepare_ae();
++ }
++}
++static inline void x2v_writer_reset(void){atomic_store_explicit(&x2v_writer_error,0,memory_order_release);atomic_store(&x2v_prepare_error,0);atomic_store(&x2v_prepare_stage,0);atomic_store(&x2v_prepare_frame,0);atomic_store(&x2v_prepare_source_us,0);x2v_diag_reset();}
++static inline void x2v_writer_note(int error){int zero=0;atomic_compare_exchange_strong_explicit(&x2v_writer_error,&zero,error?error:EIO,memory_order_acq_rel,memory_order_acquire);}
++static inline int x2v_writer_failure(void){return atomic_load_explicit(&x2v_writer_error,memory_order_acquire);}
++/* A failed partial keeps its bytes for diagnosis, without adding a success index. */
++static inline void x2v_prr_abort_index(struct prr_mov *m){
++ if(m->fd>=0)close(m->fd);m->fd=-1;
++ free(m->sizes);free(m->offsets);free(m->durations);free(m->keys);
++ m->sizes=NULL;m->offsets=NULL;m->durations=NULL;m->keys=NULL;
++}
++#endif
+--- /dev/null
++++ capture/capture_fault_diag.h
+@@ -0,0 +1,45 @@
++#ifndef X2V_CAPTURE_FAULT_DIAG_H
++#define X2V_CAPTURE_FAULT_DIAG_H
++#include <stdint.h>
++#include <stdatomic.h>
++#ifndef X2V_CAPTURE_FAULT_DIAGNOSTICS
++#define X2V_CAPTURE_FAULT_DIAGNOSTICS 0
++#endif
++extern int x2v_prr_cached_ae(uint32_t out[3]) __attribute__((weak));
++static _Atomic uint64_t x2v_raw_previous_word,x2v_raw_before_us,x2v_raw_after_us;
++static _Atomic uint32_t x2v_raw_before_id,x2v_raw_after_id;
++static _Atomic int x2v_raw_gap_seen,x2v_prepare_ae_valid;
++static uint32_t x2v_prepare_ae[3];
++static inline void x2v_diag_reset(void){
++ atomic_store(&x2v_raw_previous_word,0);atomic_store(&x2v_raw_gap_seen,0);
++ atomic_store(&x2v_raw_before_us,0);atomic_store(&x2v_raw_after_us,0);
++ atomic_store(&x2v_raw_before_id,0);atomic_store(&x2v_raw_after_id,0);
++ atomic_store(&x2v_prepare_ae_valid,0);x2v_prepare_ae[0]=x2v_prepare_ae[1]=x2v_prepare_ae[2]=0;
++}
++static inline void x2v_diag_prepare_ae(void){
++#if X2V_CAPTURE_FAULT_DIAGNOSTICS
++ uint32_t words[3];if(x2v_prr_cached_ae&&!x2v_prr_cached_ae(words)){
++  for(unsigned i=0;i<3;i++)x2v_prepare_ae[i]=words[i];atomic_store(&x2v_prepare_ae_valid,1);
++ }
++#endif
++}
++static inline void x2v_diag_raw(uint32_t sequence,uint64_t source_us,unsigned fps){
++#if X2V_CAPTURE_FAULT_DIAGNOSTICS
++ uint64_t word=((uint64_t)sequence<<32)|(uint32_t)source_us;
++ uint64_t prev=atomic_exchange_explicit(&x2v_raw_previous_word,word,memory_order_relaxed);
++ if(!prev||!fps)return;
++ uint32_t before=(uint32_t)(prev>>32),delta_us=(uint32_t)source_us-(uint32_t)prev;
++ /* One atomic tuple preserves ID/time pairing even with concurrent callers.
++  * Modular us delta reconstructs the previous full timestamp across 2^32 us. */
++ int32_t signed_delta=(int32_t)delta_us;
++ if(sequence-before!=1u||signed_delta<=0||(uint32_t)signed_delta>1500000u/fps){
++  int zero=0;if(atomic_compare_exchange_strong(&x2v_raw_gap_seen,&zero,1)){
++   atomic_store(&x2v_raw_before_id,before);atomic_store(&x2v_raw_after_id,sequence);
++   atomic_store(&x2v_raw_before_us,(uint64_t)((int64_t)source_us-signed_delta));atomic_store(&x2v_raw_after_us,source_us);
++  }
++ }
++#else
++ (void)sequence;(void)source_us;(void)fps;
++#endif
++}
++#endif

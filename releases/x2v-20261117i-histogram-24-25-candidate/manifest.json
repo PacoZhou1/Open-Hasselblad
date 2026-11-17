@@ -1,0 +1,28 @@
+{
+  "version": "20261117i-histogram-candidate",
+  "variant": "24-25",
+  "files": {
+    "/system/lib64/libx2v_vot24_histogram_20261117i.so": {
+      "bytes": 197152,
+      "sha256": "0485436f1dc43037225929565586452ee15f0c43b7dd4790c71d793f565ec32e"
+    },
+    "/system/lib64/libx2v_vot25_histogram_20261117i.so": {
+      "bytes": 197136,
+      "sha256": "1fad1fe9ab4a32b44f9e92be52f5a99edb8a111b6d73432197c5c2672e576053"
+    },
+    "/system/etc/x2v/x2v_video_session_20261117i.sh": {
+      "bytes": 29360,
+      "sha256": "676dbffd39ba1a1a882cedd24e2491d63a2e190ba73be544f309cbefd5c5451c"
+    },
+    "/system/etc/x2v/x2v_video_supervisor_20261117i.sh": {
+      "bytes": 32782,
+      "sha256": "52392214b91c93f478c8fbaeab9f9588ec874aa3893daf425a7c55193716edb2"
+    }
+  },
+  "sources": {
+    "/system/lib64/libx2v_vot24_histogram_20261117i.so": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/releases/x2v-20261117i-histogram-candidate/files/system/lib64/libx2v_vot24_histogram_20261117i.so",
+    "/system/lib64/libx2v_vot25_histogram_20261117i.so": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/releases/x2v-20261117i-histogram-candidate/files/system/lib64/libx2v_vot25_histogram_20261117i.so",
+    "/system/etc/x2v/x2v_video_session_20261117i.sh": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/releases/x2v-20261117i-histogram-candidate/files/system/etc/x2v/x2v_video_session_20261117i.sh",
+    "/system/etc/x2v/x2v_video_supervisor_20261117i.sh": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/releases/x2v-20261117i-histogram-candidate/files/system/etc/x2v/x2v_video_supervisor_20261117i.sh"
+  }
+}

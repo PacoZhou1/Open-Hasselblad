@@ -1,0 +1,51 @@
+{
+  "commands": [
+    [
+      "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/.venv/bin/python",
+      "-m",
+      "ziglang",
+      "cc",
+      "-target",
+      "aarch64-linux-gnu",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fPIC",
+      "-O2",
+      "-fno-stack-protector",
+      "-mno-outline-atomics",
+      "-DX2V_CAPTURE_MODULE=1",
+      "-c",
+      "-I",
+      "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/local-verification/af-loss-mf-20261111/ae-cache",
+      "-I",
+      "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/x2v-bugfix-20261110",
+      "-I",
+      "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/exposure-ui-20261116b",
+      "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/gyro-export-20261117b/motion_capture.c",
+      "-o",
+      "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/gyro-export-20261117b/motion_capture.o"
+    ],
+    [
+      "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/.venv/bin/python",
+      "-m",
+      "ziglang",
+      "cc",
+      "-target",
+      "aarch64-linux-gnu",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--strip-all",
+      "-Wl,--allow-shlib-undefined",
+      "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/gyro-ibis-20261117/motion_probe.o",
+      "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/gyro-export-20261117b/motion_capture.o",
+      "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/gyro-ibis-20261117/motion_export.o",
+      "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/resources/extracted/X2DII_100C_v1_3_16_2(1)_extracted/system/lib64/libc.so",
+      "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/resources/extracted/X2DII_100C_v1_3_16_2(1)_extracted/system/lib64/libdl.so",
+      "-o",
+      "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/gyro-export-20261117b/libx2v_motion_capture_20261117b.so"
+    ]
+  ],
+  "release": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/releases/x2v-20261117b-gyro-export"
+}

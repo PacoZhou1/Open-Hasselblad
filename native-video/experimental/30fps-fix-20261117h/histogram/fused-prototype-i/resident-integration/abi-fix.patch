@@ -1,0 +1,15 @@
+--- 17h/fused_runtime.inc
++++ 17i/fused_runtime.inc
+@@ -13,7 +13,11 @@
+  const char*want_graph=TOOLS_FPS==30?"mode21-d30":TOOLS_FPS==25?"mode21-c25":"mode21-c24";
+  const char*want_adapter=TOOLS_FPS==30?"mode21-d-30fps":TOOLS_FPS==25?"mode21-c-25fps":"mode21-c-24fps";
+  if(!g||strcmp(g,want_graph)||!a||strcmp(a,want_adapter))return EPERM;
+- long owner=0;FILE*f=fopen(LIVE_DIR "/service.pid","r");if(!f)return EPERM;int got=fscanf(f,"%ld",&owner);fclose(f);if(got!=1||owner!=(long)getpid())return EPERM;
++ char owner_text[64],*end=NULL;FILE*f=fopen(LIVE_DIR "/service.pid","r");if(!f)return EPERM;
++ int got=fgets(owner_text,sizeof owner_text,f)!=NULL;fclose(f);if(!got)return EPERM;
++ errno=0;long owner=strtol(owner_text,&end,10);if(errno||end==owner_text||owner<=0)return EPERM;
++ while(*end==' '||*end=='\t'||*end=='\r'||*end=='\n')end++;
++ if(*end||owner!=(long)getpid())return EPERM;
+  atomic_store(&fused_hist_active,1);return 0;
+ }
+ static struct x2v_hist_packet*fused_hist_begin(void*frame,uint64_t sample_ns){

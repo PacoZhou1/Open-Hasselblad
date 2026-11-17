@@ -1,0 +1,60 @@
+{
+  "version": "20261117i-histogram-candidate",
+  "files": {
+    "/system/lib64/libx2v_vot24_histogram_20261117i.so": {
+      "bytes": 197152,
+      "sha256": "0485436f1dc43037225929565586452ee15f0c43b7dd4790c71d793f565ec32e"
+    },
+    "/system/lib64/libx2v_vot25_histogram_20261117i.so": {
+      "bytes": 197136,
+      "sha256": "1fad1fe9ab4a32b44f9e92be52f5a99edb8a111b6d73432197c5c2672e576053"
+    },
+    "/system/etc/x2v/x2v_video_session_20261117i.sh": {
+      "bytes": 29360,
+      "sha256": "676dbffd39ba1a1a882cedd24e2491d63a2e190ba73be544f309cbefd5c5451c"
+    },
+    "/system/etc/x2v/x2v_video_supervisor_20261117i.sh": {
+      "bytes": 32782,
+      "sha256": "52392214b91c93f478c8fbaeab9f9588ec874aa3893daf425a7c55193716edb2"
+    }
+  },
+  "manifest_sha256": "f191a336e9b30680b35d7f780b4041e99df99e4a615dc4f738327380b5e5017c",
+  "supervisor": "/system/etc/x2v/x2v_video_supervisor_20261117i.sh",
+  "session": "/system/etc/x2v/x2v_video_session_20261117i.sh",
+  "resident_paths": {
+    "24": "/system/lib64/libx2v_vot24_histogram_20261117i.so",
+    "25": "/system/lib64/libx2v_vot25_histogram_20261117i.so",
+    "30": "/system/lib64/libx2v_vot30_writerfix_20261117g.so"
+  },
+  "gui_directory": "/blackbox/x2v-native-20261011/gui-tracking-20261117s",
+  "reused_gui_loader": "/system/lib64/libx2v_gui_motion_20261117h.so",
+  "requires_base_manifest_sha256": "e9859362dc319244ee1ff5ef03acd67285fdee278709f22946c0eb65936571d3",
+  "unchanged_dependencies": "Already installed and verified 17h GUI/loader plus 17g source dependencies",
+  "capture_receipt": "native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/resident-integration/candidate-receipt.json",
+  "changed_payload": [
+    "/system/lib64/libx2v_vot24_histogram_20261117i.so",
+    "/system/lib64/libx2v_vot25_histogram_20261117i.so",
+    "/system/etc/x2v/x2v_video_session_20261117i.sh",
+    "/system/etc/x2v/x2v_video_supervisor_20261117i.sh"
+  ],
+  "boot_included": false,
+  "boot_published": false,
+  "installed": false,
+  "camera_operations": false,
+  "production_ready": false,
+  "native_initialization_fix": false,
+  "30fps_cadence_verified": false,
+  "allowed_device_trials": [
+    24,
+    25
+  ],
+  "known_unresolved": [
+    "30fps native cold initialization SIGSEGV",
+    "Actual fused histogram recording verification pending",
+    "30fps histogram resident is unchanged17g in this device variant"
+  ],
+  "fallback_supervisor": "/system/etc/x2v/x2v_video_supervisor_20261117g.sh",
+  "variant": "24-25",
+  "parent_manifest_sha256": "db39a7ab5e7c7209f3fe2b76ddcc6c45147d21cbfc6d2e59b1ec99a383b6ca15",
+  "reason": "Only 24/25 are authorized for this test; retain complete existing 17g30 dependency and avoid unnecessary system allocation"
+}

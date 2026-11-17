@@ -1,0 +1,10 @@
+{
+  "time": 1794930898.100331,
+  "original_artifacts_preserved": true,
+  "original_assertion": "runner_rc42 after inject-keypress -k Select did not reach playing",
+  "corrected_classification": "HARNESS INVALID INPUT; Playback product fault not established",
+  "evidence": "Root inspected the original local ARM inject-keypress supported-key strings: Select absent; Enter and JstkCenter present. Original gallery/playing telemetry stayed idle with no observed controller open.",
+  "recordings": "Three original recorded clips remain independently PASS",
+  "required_UI": "Original Playback decoding/interaction NOT RUN due unsupported input; Menu NOT RUN after abort",
+  "followup": "Same frozen package, no REC, supported Enter with rc/output check and conditional playing wait; optional labelled mailbox play route; actual observer progress and native screenshot."
+}

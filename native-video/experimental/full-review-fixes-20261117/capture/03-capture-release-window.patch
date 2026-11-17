@@ -1,0 +1,18 @@
+--- native-video/experimental/capture-entry-20261117c/capture_entry.c
++++ native-video/experimental/full-review-fixes-20261117/capture/entry/capture_entry.c
+@@ -35,11 +35,13 @@
+     return scope_values(getenv("X2V_CAPTURE_ENTRY_GUARD"),getenv("X2V_OWNED_RAW_GRAPH"),getenv("X2V_SOURCE_ADAPTER"),getenv("X2V_RESIDENT"));
+ }
+ static int raw_graph_active(const void *self) {
+-    if(!owned_source() || !x2v_session_guard || !x2v_session_guard() || !self)return 0;
++    if(!owned_source() || !x2v_session_guard || !self)return 0;
+     const unsigned char *priv=NULL;
+     memcpy(&priv,(const unsigned char*)self+0x50,sizeof priv);
+     /* Verified public->private and currentStreamGroup offsets in 1.3.16.2.
+-     * Group 0/Max during normal photo prewarm must pass unchanged. */
++     * Group 0/Max during normal photo prewarm must pass unchanged.
++     * Release only relinquishes graph ownership; it does not remove group13.
++     * Protect queued still requests until native teardown actually changes it. */
+     return priv && priv[0x50]==13;
+ }
+ static void capture_entry(void *self,int group,bool option,int format,const void *notification_shared) {

@@ -1,0 +1,231 @@
+--- a/resident.c
++++ b/resident.c
+@@ -42,6 +42,9 @@
+ #include "writer_failure.h"
+ #include "fused_hist.h"
+ #include "slot_wait.h"
++#include "frame_evidence.h"
++static struct x2v_frame_evidence frame_evidence;
++static uint64_t recording_enable_before_ns,recording_disable_after_ns;
+ static struct x2v_slot_wait_stats slot_wait;
+ 
+ #define RESIDENT_TOKEN "GROUP13_MODE21D30_PRR_AF_V1"
+@@ -265,15 +268,29 @@
+ #include "fused_runtime.inc"
+ 
+ static int prepare_native(void *frame, int k);
++/* No native pointer retained: only scalar evidence survives this call. */
++static int evidence_prepare_native(void *frame,int k,struct x2v_fe_record *r,uint64_t start)
++{
++    int rc=prepare_native(frame,k);
++    if(r) {
++        int saved_errno=errno;
++        x2v_fe_prepare(r,start,now_ns(),rc);
++        errno=saved_errno;
++    }
++    return rc;
++}
+ static void on_raw(void *frame)
+ {
+     struct x2v_motion_stamp motion_stamp;
+     x2v_motion_clock(&motion_stamp);
+-    atomic_fetch_add(&S.in_flight, 1);
++    int overlap=atomic_fetch_add(&S.in_flight, 1);
++    struct x2v_fe_record *evidence=NULL;
+     int ok = u32(frame, 0x28) == X2V_PIXEL && u32(frame, 0x38) == X2V_WIDTH && u32(frame, 0x3c) == X2V_HEIGHT &&
+              u32(frame, 0x40) == X2V_STRIDE && u32(frame, 0x44) == 0 && u32(frame, 0xb0) == 1;
+     if (ok) atomic_fetch_add(&tools_raw_total, 1);
+     if (atomic_load(&S.recording)) {
++        if(S.mode==MODE_PRR) evidence=x2v_fe_begin(&frame_evidence,
++            ok?u32(frame,0xb4):0,ok?u64(frame,0x30):0,motion_stamp.mono_ns,ok,overlap!=0);
+         atomic_fetch_add(&S.seen, 1);
+         if (ok) x2v_diag_raw(u32(frame,0xb4),u64(frame,0x30),30);
+         tools_trace_seen(frame);
+@@ -284,16 +301,19 @@
+         }
+         uint64_t t = now_ns();
+         if (!ok || k < 0) {
++            x2v_fe_outcome(evidence,ok?X2V_FE_NO_SOURCE_SLOT:X2V_FE_INVALID_SHAPE);
+             atomic_fetch_add(&S.dropped, 1);
+             tools_trace_drop();
+             atomic_fetch_add(&S.drop_phase[atomic_load(&S.enc_phase) & 3], 1);
+-        } else if ((copy_rc = S.mode == MODE_PRR ? prepare_native(frame, k) :
++        } else if ((copy_rc = S.mode == MODE_PRR ? evidence_prepare_native(frame,k,evidence,t) :
+                     map_copy(frame, S.slot[k].data, X2V_BYTES, S.mode == MODE_DNG ? COPY_PACK12 : COPY_WHOLE))) {
++            x2v_fe_outcome(evidence,X2V_FE_PREPARE_FAILED);
+             if (copy_rc != EAGAIN) atomic_fetch_add(&S.copy_errors, 1);
+             atomic_fetch_add(&S.dropped, 1);
+             tools_trace_drop();
+             atomic_store(&S.slot[k].state, 0);
+         } else {
++            x2v_fe_outcome(evidence,X2V_FE_QUEUED);
+             note_ms(&S.copy_ms_max, t);
+             uint64_t ts = u64(frame, 0x30);
+             S.slot[k].ts = ts;
+@@ -330,6 +350,11 @@
+         pthread_cond_signal(&S.pv_cv);
+         pthread_mutex_unlock(&S.pv_mu);
+         break;
++    }
++    if(evidence) {
++        int saved_errno=errno;
++        x2v_fe_end(evidence,now_ns()); /* own handler only; vendor original runs later */
++        errno=saved_errno;
+     }
+     atomic_fetch_sub(&S.in_flight, 1);
+ }
+@@ -1274,6 +1299,7 @@
+     }
+     reset_counters();
+     tools_trace_reset();
++    x2v_fe_reset(&frame_evidence);
+     pthread_mutex_lock(&S.mu);
+     S.mode = MODE_PRR;
+     S.mov = m;
+@@ -1296,6 +1322,7 @@
+     fprintf(stderr,"X2V_MOTION begin error=%d\n",motion_error);
+     atomic_store(&S.state, ST_RECORDING);
+     x2v_motion_recording(1);
++    recording_enable_before_ns=now_ns();
+     atomic_store(&S.recording, 1);
+     return 0;
+ }
+@@ -1408,6 +1435,7 @@
+     if (S.mode == MODE_DNG) { end_dng(seq); return; }
+     atomic_store(&S.state, ST_FINALIZING);
+     atomic_store(&S.recording, 0);
++    recording_disable_after_ns=now_ns();
+     while (atomic_load(&S.in_flight)) usleep(1000);
+     pthread_mutex_lock(&S.mu);
+     S.flushing = 1;
+@@ -1464,6 +1492,16 @@
+         (unsigned long long)(atomic_load(&S.last_ts) - atomic_load(&S.first_ts)), (unsigned long long)S.qbytes_max,
+         atomic_load(&S.write_ms_max), direct, clip_meta.wb_red, clip_meta.wb_blue, atomic_load(&S.gain_first), atomic_load(&S.gain_last), atomic_load(&S.gain_missing),X2V_CAPTURE_FAULT_DIAGNOSTICS,atomic_load(&x2v_raw_before_id),atomic_load(&x2v_raw_after_id),(unsigned long long)atomic_load(&x2v_raw_before_us),(unsigned long long)atomic_load(&x2v_raw_after_us),atomic_load(&x2v_prepare_ae_valid),x2v_prepare_ae[0],x2v_prepare_ae[1],x2v_prepare_ae[2], atomic_load(&x2v_prepare_error),atomic_load(&x2v_prepare_stage),atomic_load(&x2v_prepare_frame),(unsigned long long)atomic_load(&x2v_prepare_source_us),atomic_load(&slot_wait.count),atomic_load(&slot_wait.recovered),atomic_load(&slot_wait.timeout),(unsigned long long)atomic_load(&slot_wait.max_us), stall_json(st, sizeof st), motion_error, e);
+     tools_trace_save();
++    { /* recording=0 and in_flight drained above: no trace producer remains. */
++        int saved_errno=errno;
++        int trace_rc=x2v_fe_save(&frame_evidence,LIVE_DIR "/frame-evidence.jsonl",
++            (unsigned)getpid(),atomic_load(&S.clip),30,S.clip_begin_ns,
++            recording_enable_before_ns,recording_disable_after_ns);
++        fprintf(stderr,"X2V_FRAME_EVIDENCE saved rc=%d reserved=%llu overflow=%llu\n",trace_rc,
++            (unsigned long long)atomic_load(&frame_evidence.reserved),
++            (unsigned long long)atomic_load(&frame_evidence.overflow));
++        errno=saved_errno;
++    }
+     finish_clip(j, n, written, atomic_load(&S.dropped), secs, e);
+     fprintf(stderr, "X2V_RESIDENT clip_end frames=%u dropped=%u lost=%u seconds=%.2f error=%d %s\n",
+             written, S.last_dropped, atomic_load(&S.lost), secs, e, st);
+--- /dev/null
++++ b/frame_evidence.h
+@@ -0,0 +1,111 @@
++/* Diagnostic only. No native pointers, waits, allocation or I/O in begin/end.
++ * Reset before recording is enabled; export only after recording=0 + RAW drain.
++ * Ordinals order reservations, not hardware delivery; overlap is observational.
++ */
++#ifndef X2V_FRAME_EVIDENCE_H
++#define X2V_FRAME_EVIDENCE_H
++#include <stdint.h>
++#include <stdatomic.h>
++#include <string.h>
++#include <stdio.h>
++#include <unistd.h>
++#define X2V_FE_CAPACITY 1024u
++#define X2V_FE_NO_PREP UINT32_MAX
++#define X2V_FE_NO_RC INT32_MIN
++enum { X2V_FE_SHAPE=1u, X2V_FE_OVERLAP=2u, X2V_FE_PREPARED=4u,
++       X2V_FE_METADATA_UNAVAILABLE=8u };
++enum { X2V_FE_INVALID_SHAPE=1u, X2V_FE_NO_SOURCE_SLOT=2u,
++       X2V_FE_PREPARE_FAILED=3u, X2V_FE_QUEUED=4u };
++#define X2V_FE_OUTCOME_SHIFT 8u
++struct x2v_fe_record {
++    uint64_t source_us, arrival_mono_ns, own_end_mono_ns;
++    uint32_t callback_index, native_id, prepare_elapsed_us;
++    int32_t prepare_rc;
++    uint32_t flags;
++    _Atomic uint32_t commit;
++};
++_Static_assert(sizeof(struct x2v_fe_record)==48, "trace record ABI");
++struct x2v_frame_evidence {
++    struct x2v_fe_record records[X2V_FE_CAPACITY];
++    _Atomic uint64_t reserved, overflow;
++};
++_Static_assert(sizeof(struct x2v_frame_evidence)<=65536, "bounded trace storage");
++static void x2v_fe_reset(struct x2v_frame_evidence *t)
++{
++    memset(t->records,0,sizeof t->records);
++    atomic_store(&t->reserved,0);
++    atomic_store(&t->overflow,0);
++}
++static struct x2v_fe_record *x2v_fe_begin(struct x2v_frame_evidence *t,
++    uint32_t id, uint64_t source_us, uint64_t mono_ns, int shape, int overlap)
++{
++    uint64_t n=atomic_fetch_add_explicit(&t->reserved,1,memory_order_relaxed);
++    if(n>=X2V_FE_CAPACITY) {
++        atomic_fetch_add_explicit(&t->overflow,1,memory_order_relaxed);
++        return NULL;
++    }
++    struct x2v_fe_record *r=&t->records[n];
++    r->callback_index=(uint32_t)n;
++    r->native_id=id;
++    r->source_us=source_us;
++    r->arrival_mono_ns=mono_ns;
++    r->prepare_elapsed_us=X2V_FE_NO_PREP;
++    r->prepare_rc=X2V_FE_NO_RC;
++    r->flags=(shape?X2V_FE_SHAPE:X2V_FE_METADATA_UNAVAILABLE)|(overlap?X2V_FE_OVERLAP:0u);
++    return r;
++}
++static void x2v_fe_prepare(struct x2v_fe_record *r,uint64_t start,uint64_t end,int rc)
++{
++    if(!r)return;
++    r->flags|=X2V_FE_PREPARED;
++    r->prepare_rc=rc;
++    if(start && end>=start) {
++        uint64_t us=(end-start)/1000u;
++        r->prepare_elapsed_us=us<UINT32_MAX?(uint32_t)us:UINT32_MAX-1u;
++    }
++}
++static void x2v_fe_outcome(struct x2v_fe_record *r,unsigned outcome)
++{
++    if(r)r->flags|=outcome<<X2V_FE_OUTCOME_SHIFT;
++}
++static void x2v_fe_end(struct x2v_fe_record *r,uint64_t end)
++{
++    if(!r)return;
++    r->own_end_mono_ns=end;
++    atomic_store_explicit(&r->commit,1,memory_order_release);
++}
++/* Caller owns stopped/drained clip. Failure is evidence loss, never clip error.
++ * Fixed LIVE_DIR path is replaced after each take; copy before another take.
++ */
++static int x2v_fe_save(struct x2v_frame_evidence *t,const char *path,
++    unsigned pid,unsigned clip,unsigned fps,uint64_t clip_begin_ns,
++    uint64_t recording_enable_before_ns,uint64_t recording_disable_after_ns)
++{
++    char tmp[1024];
++    int len=snprintf(tmp,sizeof tmp,"%s.tmp",path);
++    if(len<0 || (size_t)len>=sizeof tmp)return -1;
++    FILE *f=fopen(tmp,"w");
++    if(!f)return -1;
++    uint64_t n=atomic_load(&t->reserved), overflow=atomic_load(&t->overflow);
++    unsigned count=n<X2V_FE_CAPACITY?(unsigned)n:X2V_FE_CAPACITY,committed=0;
++    for(unsigned i=0;i<count;i++)committed+=atomic_load_explicit(&t->records[i].commit,memory_order_acquire)!=0;
++    int failed=fprintf(f,"{\"schema\":1,\"pid\":%u,\"clip\":%u,\"fps\":%u,\"clip_begin_mono_ns\":%llu,\"recording_enable_before_ns\":%llu,\"recording_disable_after_ns\":%llu,\"capacity\":%u,\"record_bytes\":48,\"reserved\":%llu,\"used\":%u,\"committed\":%u,\"overflow\":%llu,\"coverage_partial\":%s}\n",
++        pid,clip,fps,(unsigned long long)clip_begin_ns,
++        (unsigned long long)recording_enable_before_ns,(unsigned long long)recording_disable_after_ns,X2V_FE_CAPACITY,
++        (unsigned long long)n,count,committed,(unsigned long long)overflow,
++        overflow || committed!=count ? "true":"false")<0;
++    for(unsigned i=0;i<count;i++) {
++        const struct x2v_fe_record *r=&t->records[i];
++        unsigned commit=atomic_load_explicit(&r->commit,memory_order_acquire);
++        if(!commit) { if(fprintf(f,"{\"callback_index\":%u,\"commit\":0}\n",i)<0)failed=1; continue; }
++        if(fprintf(f,"{\"callback_index\":%u,\"native_id\":%u,\"source_us\":%llu,\"arrival_mono_ns\":%llu,\"own_end_mono_ns\":%llu,\"prepare_elapsed_us\":%u,\"prepare_rc\":%d,\"flags\":%u,\"commit\":1}\n",
++            r->callback_index,r->native_id,(unsigned long long)r->source_us,
++            (unsigned long long)r->arrival_mono_ns,(unsigned long long)r->own_end_mono_ns,
++            r->prepare_elapsed_us,r->prepare_rc,r->flags)<0)failed=1;
++    }
++    if(fclose(f))failed=1;
++    if(!failed && rename(tmp,path))failed=1;
++    if(failed)unlink(tmp);
++    return failed?-1:0;
++}
++#endif

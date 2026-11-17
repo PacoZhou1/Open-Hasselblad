@@ -1,0 +1,101 @@
+--- a/resident.c
++++ b/resident.c
+@@ -41,6 +41,8 @@
+ #include <unistd.h>
+ #include "writer_failure.h"
+ #include "fused_hist.h"
++#include "slot_wait.h"
++static struct x2v_slot_wait_stats slot_wait;
+ 
+ #define RESIDENT_TOKEN "GROUP13_MODE21D30_PRR_AF_V1"
+ #define LIVE_DIR "/tmp/x2v-live"
+@@ -524,6 +526,7 @@
+     pthread_mutex_lock(&enc.mu);
+     for (int i=0; i<enc.cfg.frame_slots; ++i)
+         if (!enc.fr[i].busy) { fs=i; enc.fr[i].busy=1; break; }
++    if (fs < 0) fs=x2v_slot_wait_reserve_locked(&enc,&slot_wait);
+     pthread_mutex_unlock(&enc.mu);
+     if (fs < 0) { x2v_prepare_note(EAGAIN,2,u32(frame,0xb4),u64(frame,0x30)); pthread_mutex_unlock(&fused_mu); return EAGAIN; }
+     void *handle = (void *)(uintptr_t)u64(frame, 0x20), *src = NULL;
+@@ -1126,6 +1129,7 @@
+ 
+ static void reset_counters(void)
+ {
++    x2v_slot_wait_reset(&slot_wait);
+     x2v_writer_reset();
+     memset(&clip_camera,0,sizeof clip_camera);
+     atomic_store(&S.gain_first, 1.0f); atomic_store(&S.gain_last, 1.0f); atomic_store(&S.gain_missing, 0);
+@@ -1449,16 +1453,16 @@
+     int motion_begin_error=atomic_exchange(&motion_clip_error,0);
+     if(!motion_error)motion_error=motion_begin_error;
+     fprintf(stderr,"X2V_MOTION end frames=%u error=%d\n",written,motion_error);
+-    char j[1536], st[192];
++    char j[2048], st[192];
+     int n = snprintf(j, sizeof j,
+         "{\"schema\":1,\"format\":\"ProRes RAW\",\"fourcc\":\"aprn\",\"width\":%d,\"height\":%d,\"fps\":30,"
+         "\"frames\":%u,\"dropped\":%u,\"lost\":%u,\"seen\":%u,\"bytes\":%llu,\"seconds\":%.3f,"
+         "\"duration\":%.3f,\"source_span_raw\":%llu,\"queue_max\":%llu,\"write_ms_max\":%u,\"direct\":%d,"
+-        "\"wb\":[%.4f,%.4f],\"gain_first\":%.6f,\"gain_last\":%.6f,\"gain_missing_frames\":%u,\"capture_fault_diag\":%d,\"raw_gap_before_id\":%u,\"raw_gap_after_id\":%u,\"raw_gap_before_us\":%llu,\"raw_gap_after_us\":%llu,\"prepare_ae_valid\":%d,\"prepare_ae_video_iso\":%u,\"prepare_ae_still_iso\":%u,\"prepare_ae_shutter_bits\":%u,\"prepare_failure_code\":%d,\"prepare_failure_stage\":%u,\"prepare_failure_frame_id\":%u,\"prepare_failure_source_us\":%llu,%s,\"motion_error\":%d,\"error\":%d}\n",
++        "\"wb\":[%.4f,%.4f],\"gain_first\":%.6f,\"gain_last\":%.6f,\"gain_missing_frames\":%u,\"capture_fault_diag\":%d,\"raw_gap_before_id\":%u,\"raw_gap_after_id\":%u,\"raw_gap_before_us\":%llu,\"raw_gap_after_us\":%llu,\"prepare_ae_valid\":%d,\"prepare_ae_video_iso\":%u,\"prepare_ae_still_iso\":%u,\"prepare_ae_shutter_bits\":%u,\"prepare_failure_code\":%d,\"prepare_failure_stage\":%u,\"prepare_failure_frame_id\":%u,\"prepare_failure_source_us\":%llu,\"slot_wait_count\":%u,\"slot_wait_recovered\":%u,\"slot_wait_timeout\":%u,\"slot_wait_max_us\":%llu,%s,\"motion_error\":%d,\"error\":%d}\n",
+         PRR_W, PRR_H, written, atomic_load(&S.dropped), atomic_load(&S.lost), atomic_load(&S.seen),
+         (unsigned long long)atomic_load(&S.bytes), secs, written / 30.0,
+         (unsigned long long)(atomic_load(&S.last_ts) - atomic_load(&S.first_ts)), (unsigned long long)S.qbytes_max,
+-        atomic_load(&S.write_ms_max), direct, clip_meta.wb_red, clip_meta.wb_blue, atomic_load(&S.gain_first), atomic_load(&S.gain_last), atomic_load(&S.gain_missing),X2V_CAPTURE_FAULT_DIAGNOSTICS,atomic_load(&x2v_raw_before_id),atomic_load(&x2v_raw_after_id),(unsigned long long)atomic_load(&x2v_raw_before_us),(unsigned long long)atomic_load(&x2v_raw_after_us),atomic_load(&x2v_prepare_ae_valid),x2v_prepare_ae[0],x2v_prepare_ae[1],x2v_prepare_ae[2], atomic_load(&x2v_prepare_error),atomic_load(&x2v_prepare_stage),atomic_load(&x2v_prepare_frame),(unsigned long long)atomic_load(&x2v_prepare_source_us), stall_json(st, sizeof st), motion_error, e);
++        atomic_load(&S.write_ms_max), direct, clip_meta.wb_red, clip_meta.wb_blue, atomic_load(&S.gain_first), atomic_load(&S.gain_last), atomic_load(&S.gain_missing),X2V_CAPTURE_FAULT_DIAGNOSTICS,atomic_load(&x2v_raw_before_id),atomic_load(&x2v_raw_after_id),(unsigned long long)atomic_load(&x2v_raw_before_us),(unsigned long long)atomic_load(&x2v_raw_after_us),atomic_load(&x2v_prepare_ae_valid),x2v_prepare_ae[0],x2v_prepare_ae[1],x2v_prepare_ae[2], atomic_load(&x2v_prepare_error),atomic_load(&x2v_prepare_stage),atomic_load(&x2v_prepare_frame),(unsigned long long)atomic_load(&x2v_prepare_source_us),atomic_load(&slot_wait.count),atomic_load(&slot_wait.recovered),atomic_load(&slot_wait.timeout),(unsigned long long)atomic_load(&slot_wait.max_us), stall_json(st, sizeof st), motion_error, e);
+     tools_trace_save();
+     finish_clip(j, n, written, atomic_load(&S.dropped), secs, e);
+     fprintf(stderr, "X2V_RESIDENT clip_end frames=%u dropped=%u lost=%u seconds=%.2f error=%d %s\n",
+--- /dev/null
++++ b/slot_wait.h
+@@ -0,0 +1,51 @@
++#ifndef X2V_SLOT_WAIT_H
++#define X2V_SLOT_WAIT_H
++#include <stdint.h>
++#include <stdatomic.h>
++#include <pthread.h>
++#include <time.h>
++#include <errno.h>
++#include "prr_enc.h"
++struct x2v_slot_wait_stats {
++    _Atomic uint32_t count,recovered,timeout;
++    _Atomic uint64_t max_us;
++};
++static inline uint64_t x2v_slot_wait_now_us(void){
++    struct timespec t={0,0};
++    if(clock_gettime(CLOCK_MONOTONIC,&t))return 0;
++    return (uint64_t)t.tv_sec*1000000u+(uint64_t)t.tv_nsec/1000u;
++}
++/* Slow path only. Caller owns enc.mu and has just found every input busy.
++ * timedwait atomically releases that mutex so frame_empty can release an
++ * input. All wake sources recheck the predicate under the same mutex. The
++ * absolute REALTIME deadline is computed once; clock steps and scheduling can
++ * still make measured wall time exceed 2ms. No hardware call or early release. */
++static inline int x2v_slot_wait_reserve_locked(struct prr_enc *e,struct x2v_slot_wait_stats *s){
++    uint64_t start=x2v_slot_wait_now_us();
++    atomic_fetch_add_explicit(&s->count,1,memory_order_relaxed);
++    int slot=-1;
++    struct timespec deadline;
++    if(!clock_gettime(CLOCK_REALTIME,&deadline)){
++        deadline.tv_nsec+=2000000L;
++        if(deadline.tv_nsec>=1000000000L){deadline.tv_sec++;deadline.tv_nsec-=1000000000L;}
++        for(;;){
++            int rc=pthread_cond_timedwait(&e->cv,&e->mu,&deadline);
++            /* Even ETIMEDOUT can race with a release before mutex reacquire. */
++            for(int i=0;i<e->cfg.frame_slots;i++){
++                if(!e->fr[i].busy){slot=i;e->fr[i].busy=1;break;}
++            }
++            if(slot>=0 || rc)break;
++        }
++    }
++    uint64_t end=x2v_slot_wait_now_us(),elapsed=start&&end&&end>=start?end-start:0;
++    uint64_t old=atomic_load_explicit(&s->max_us,memory_order_relaxed);
++    while(old<elapsed&&!atomic_compare_exchange_weak_explicit(&s->max_us,&old,elapsed,memory_order_relaxed,memory_order_relaxed)){}
++    if(slot>=0)atomic_fetch_add_explicit(&s->recovered,1,memory_order_relaxed);
++    else atomic_fetch_add_explicit(&s->timeout,1,memory_order_relaxed);
++    return slot;
++}
++static inline void x2v_slot_wait_reset(struct x2v_slot_wait_stats *s){
++    atomic_store(&s->count,0);atomic_store(&s->recovered,0);
++    atomic_store(&s->timeout,0);atomic_store(&s->max_us,0);
++}
++#endif

@@ -1,0 +1,216 @@
+{
+  "layer": "real shell helper; native CLI mocked; timeout sleeps real; shared host wall clock emulates procfs uptime because separate host Python processes expose process-relative monotonic in this environment",
+  "tests": [
+    {
+      "name": "first_timeout_then_idle",
+      "status": "PASS",
+      "helper_exitcode": 0,
+      "elapsed_seconds": 2.425132459,
+      "queries": 2,
+      "events": "af_intent_startup_read_failed attempt=1 type=timeout rc=124 raw=\naf_intent_startup_read_ok attempt=2\naf_intent_already_idle\naf_intent_entry_cleared\n",
+      "error": ""
+    },
+    {
+      "name": "healthy_first_read_no_sleep",
+      "status": "PASS",
+      "helper_exitcode": 0,
+      "elapsed_seconds": 0.2223475829999999,
+      "queries": 1,
+      "events": "af_intent_startup_read_ok attempt=1\naf_intent_already_idle\naf_intent_entry_cleared\n",
+      "error": ""
+    },
+    {
+      "name": "persistent_timeout_bounded_wall",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 4.343932208,
+      "queries": 2,
+      "events": "af_intent_startup_read_failed attempt=1 type=timeout rc=124 raw=\naf_intent_startup_read_failed attempt=2 type=timeout rc=124 raw=\naf_intent_af_read_failed\n",
+      "error": ""
+    },
+    {
+      "name": "always_missing",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 0.5389379999999999,
+      "queries": 3,
+      "events": "af_intent_startup_read_failed attempt=1 type=missing_fields rc=0 raw=af_status = E_AutoFocusStatus_Idle(1)\naf_intent_startup_read_failed attempt=2 type=missing_fields rc=0 raw=af_status = E_AutoFocusStatus_Idle(1)\naf_intent_startup_read_failed attempt=3 type=missing_fields rc=0 raw=af_status = E_AutoFocusStatus_Idle(1)\naf_intent_af_read_failed\n",
+      "error": ""
+    },
+    {
+      "name": "always_invalid_status",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 0.5351602920000005,
+      "queries": 3,
+      "events": "af_intent_startup_read_failed attempt=1 type=invalid_status rc=0 raw=af_status = bad;find_focus_active = false;find_focus_extended_active = false;start_session_active = false;stop_session_active = false\naf_intent_startup_read_failed attempt=2 type=invalid_status rc=0 raw=af_status = bad;find_focus_active = false;find_focus_extended_active = false;start_session_active = false;stop_session_active = false\naf_intent_startup_read_failed attempt=3 type=invalid_status rc=0 raw=af_status = bad;find_focus_active = false;find_focus_extended_active = false;start_session_active = false;stop_session_active = false\naf_intent_af_read_failed\n",
+      "error": ""
+    },
+    {
+      "name": "always_missing_bool",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 0.5320547920000003,
+      "queries": 3,
+      "events": "af_intent_startup_read_failed attempt=1 type=missing_fields rc=0 raw=af_status = E_AutoFocusStatus_Idle(1);find_focus_active = false;find_focus_extended_active = false;start_session_active = false;stop_session_active = \naf_intent_startup_read_failed attempt=2 type=missing_fields rc=0 raw=af_status = E_AutoFocusStatus_Idle(1);find_focus_active = false;find_focus_extended_active = false;start_session_active = false;stop_session_active = \naf_intent_startup_read_failed attempt=3 type=missing_fields rc=0 raw=af_status = E_AutoFocusStatus_Idle(1);find_focus_active = false;find_focus_extended_active = false;start_session_active = false;stop_session_active = \naf_intent_af_read_failed\n",
+      "error": ""
+    },
+    {
+      "name": "always_invalid_bool",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 0.5358817500000015,
+      "queries": 3,
+      "events": "af_intent_startup_read_failed attempt=1 type=invalid_bool rc=0 raw=af_status = E_AutoFocusStatus_Idle(1);find_focus_active = maybe;find_focus_extended_active = maybe;start_session_active = maybe;stop_session_active = maybe\naf_intent_startup_read_failed attempt=2 type=invalid_bool rc=0 raw=af_status = E_AutoFocusStatus_Idle(1);find_focus_active = maybe;find_focus_extended_active = maybe;start_session_active = maybe;stop_session_active = maybe\naf_intent_startup_read_failed attempt=3 type=invalid_bool rc=0 raw=af_status = E_AutoFocusStatus_Idle(1);find_focus_active = maybe;find_focus_extended_active = maybe;start_session_active = maybe;stop_session_active = maybe\naf_intent_af_read_failed\n",
+      "error": ""
+    },
+    {
+      "name": "always_error",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 0.4901549590000016,
+      "queries": 3,
+      "events": "af_intent_startup_read_failed attempt=1 type=query_error rc=1 raw=\naf_intent_startup_read_failed attempt=2 type=query_error rc=1 raw=\naf_intent_startup_read_failed attempt=3 type=query_error rc=1 raw=\naf_intent_af_read_failed\n",
+      "error": ""
+    },
+    {
+      "name": "owner_change_at",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 0.11383004099999994,
+      "queries": 1,
+      "events": "af_intent_owner_failed phase=startup_accept_snapshot reason=owner_changed expected=123 actual=999\naf_intent_startup_read_failed attempt=1 type=owner_changed rc=owner\naf_intent_af_read_failed\n",
+      "error": ""
+    },
+    {
+      "name": "cancel_at",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 0.1019998330000007,
+      "queries": 1,
+      "events": "af_intent_owner_failed phase=startup_accept_snapshot reason=cancelled expected=123 actual=not_checked\naf_intent_startup_read_failed attempt=1 type=cancelled rc=owner\naf_intent_af_read_failed\n",
+      "error": ""
+    },
+    {
+      "name": "busy_uses_original_stop_and_idle_confirmation",
+      "status": "PASS",
+      "helper_exitcode": 0,
+      "elapsed_seconds": 0.29866379100000096,
+      "queries": 2,
+      "events": "af_intent_startup_read_ok attempt=1\naf_intent_entry_cleared\n",
+      "error": ""
+    },
+    {
+      "name": "busy_never_idle_does_not_clear_flags",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 1.7741137079999998,
+      "queries": 11,
+      "events": "af_intent_startup_read_ok attempt=1\naf_intent_stop_unconfirmed\n",
+      "error": ""
+    },
+    {
+      "name": "incomplete_snapshot_then_valid",
+      "status": "PASS",
+      "helper_exitcode": 0,
+      "elapsed_seconds": 0.45749954200000076,
+      "queries": 2,
+      "events": "af_intent_startup_read_failed attempt=1 type=missing_fields rc=0 raw=af_status = E_AutoFocusStatus_Idle(1)\naf_intent_startup_read_ok attempt=2\naf_intent_already_idle\naf_intent_entry_cleared\n",
+      "error": ""
+    },
+    {
+      "name": "owner_pre_ledger",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 0.009854167000000302,
+      "queries": 0,
+      "events": "af_intent_owner_failed phase=pre_ledger reason=owner_changed expected=123 actual=999\n",
+      "error": ""
+    },
+    {
+      "name": "owner_missing_pre_ledger",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 0.010107707999999604,
+      "queries": 0,
+      "events": "af_intent_owner_failed phase=pre_ledger reason=owner_changed expected=123 actual=none\n",
+      "error": ""
+    },
+    {
+      "name": "owner_after_ledger",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 0.01579904100000107,
+      "queries": 0,
+      "events": "af_intent_owner_failed phase=post_ledger reason=owner_changed expected=123 actual=999\n",
+      "error": ""
+    },
+    {
+      "name": "cancel_after_ledger",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 0.012124000000000024,
+      "queries": 0,
+      "events": "af_intent_owner_failed phase=post_ledger reason=cancelled expected=123 actual=not_checked\n",
+      "error": ""
+    },
+    {
+      "name": "owner_startup_before_query",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 0.03786491600000019,
+      "queries": 0,
+      "events": "af_intent_owner_failed phase=startup_before_query reason=owner_changed expected=123 actual=999\naf_intent_startup_read_failed attempt=0 type=owner_changed rc=owner\naf_intent_af_read_failed\n",
+      "error": ""
+    },
+    {
+      "name": "owner_query_entry",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 0.06653620800000049,
+      "queries": 0,
+      "events": "af_intent_owner_failed phase=query:af_status,find_focus_active,find_focus_extended_active,start_session_active,stop_session_active reason=owner_changed expected=123 actual=999\naf_intent_startup_read_failed attempt=1 type=owner_changed rc=0 raw=\naf_intent_af_read_failed\n",
+      "error": ""
+    },
+    {
+      "name": "owner_clear_confirmation",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 0.1753726250000014,
+      "queries": 1,
+      "events": "af_intent_startup_read_ok attempt=1\naf_intent_already_idle\naf_intent_owner_failed phase=clear_confirmation reason=owner_changed expected=123 actual=999\n",
+      "error": ""
+    },
+    {
+      "name": "owner_before_stop",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 0.13409195899999915,
+      "queries": 1,
+      "events": "af_intent_startup_read_ok attempt=1\naf_intent_owner_failed phase=before_stop reason=owner_changed expected=123 actual=999\n",
+      "error": ""
+    },
+    {
+      "name": "other_valid_enum_preserves_original_nonidle_path",
+      "status": "PASS",
+      "helper_exitcode": 0,
+      "elapsed_seconds": 0.9011442499999998,
+      "queries": 2,
+      "events": "af_intent_startup_read_ok attempt=1\naf_intent_entry_cleared\n",
+      "error": ""
+    },
+    {
+      "name": "owner_stop_confirmation",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 0.7317127499999998,
+      "queries": 1,
+      "events": "af_intent_startup_read_ok attempt=1\naf_intent_owner_failed phase=stop_confirmation reason=owner_changed expected=123 actual=999\n",
+      "error": ""
+    }
+  ],
+  "passed": 23,
+  "failed": 0,
+  "camera_operations": false,
+  "freeze17g_modified": false
+}

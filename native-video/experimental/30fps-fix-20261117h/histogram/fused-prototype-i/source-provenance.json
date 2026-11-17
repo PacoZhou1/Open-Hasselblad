@@ -1,0 +1,16 @@
+[
+  {
+    "profile": "all",
+    "source": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/x2v-touch-tracking-20261110/build-g/30/input-snapshot/native-video/experimental/prores-raw-encoder/prr_pre.c",
+    "source_sha256": "33189e9ba4c60525075f2d80fdc18a887576bc752247395044dd8f00f15d7572",
+    "candidate": "observed_all.c",
+    "candidate_sha256": "4384a8d5b3c881d7feab99b9e3d2009ff451c55a34933abd1f12f5a753b093b8"
+  },
+  {
+    "profile": "class",
+    "source": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/x2v-touch-tracking-20261110/bfm-ab/build/input-snapshot/native-video/experimental/x2v-bugfix-20261110/rx24trackingfused/prr_pre_classonly.c",
+    "source_sha256": "665172add42bc8660463389d10579b738d3fb5a00cc701e37ee07c5187beb188",
+    "candidate": "observed_class.c",
+    "candidate_sha256": "14170fa6d7f7714186b5d8868ee37b25486934d8910b241ab3c383c6d71a236b"
+  }
+]

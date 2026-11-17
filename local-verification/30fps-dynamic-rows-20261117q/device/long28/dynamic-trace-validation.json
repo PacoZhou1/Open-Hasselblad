@@ -1,0 +1,217 @@
+{
+  "status": "PASS",
+  "checks": {
+    "PIDclip_match": true,
+    "callback_full": true,
+    "callback_allcommit": true,
+    "priority_full": true,
+    "priority_allcommit": true,
+    "no_overflow": true,
+    "capacity_not_reached": true,
+    "key_match": true,
+    "indices0to906": true,
+    "IDs_mod32_contiguous": true,
+    "source_dt_no_gap": true,
+    "arrival_order": true,
+    "arrival_enable_bounds": true,
+    "prepare_rc0": true,
+    "dynamic32_schema": true,
+    "all907timing_valid": true,
+    "rows2912_everyframe": true,
+    "chunks91_everyframe": true,
+    "rows_chunks32_eachpart": true,
+    "parts_end_before_own_end": true,
+    "priority_rc_conflict0": true,
+    "applied_restored907": true,
+    "not_alreadyhigh": true,
+    "row_priority_rc0": true,
+    "pool_actual_minus8": true,
+    "all_buckets_dropgap0": true,
+    "video907clean": true,
+    "MOV907": true,
+    "both_save_rc0": true
+  },
+  "callback_header": {
+    "schema": 1,
+    "pid": 11329,
+    "clip": 1,
+    "fps": 30,
+    "clip_begin_mono_ns": 24561918388698,
+    "recording_enable_before_ns": 24561929048855,
+    "recording_disable_after_ns": 24592166606663,
+    "capacity": 1024,
+    "record_bytes": 48,
+    "reserved": 907,
+    "used": 907,
+    "committed": 907,
+    "overflow": 0,
+    "coverage_partial": false
+  },
+  "priority_header": {
+    "schema": 2,
+    "phase": "priority_and_pool_wall",
+    "row_schedule": "atomic_chunks_32",
+    "pid": 11329,
+    "clip": 1,
+    "capacity": 1024,
+    "reserved": 907,
+    "used": 907,
+    "overflow": 0,
+    "scopes": 907,
+    "read_failed": 0,
+    "apply_failed": 0,
+    "applied": 907,
+    "already_high": 0,
+    "restored": 907,
+    "restore_failed": 0,
+    "conflicts": 0,
+    "disabled": 0,
+    "boost_enabled": 1,
+    "original_nice_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      907,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "pool": [
+      {
+        "part": 1,
+        "set_error": 0,
+        "read_error": 0,
+        "nice": -8
+      },
+      {
+        "part": 2,
+        "set_error": 0,
+        "read_error": 0,
+        "nice": -8
+      },
+      {
+        "part": 3,
+        "set_error": 0,
+        "read_error": 0,
+        "nice": -8
+      }
+    ]
+  },
+  "stats": {
+    "SDKprepare_us": {
+      "n": 907,
+      "mean": 21169.71334068357,
+      "p50": 20652,
+      "p95": 26230,
+      "max": 42577
+    },
+    "owner_wait_us": {
+      "n": 907,
+      "mean": 1065.5049614112459,
+      "p50": 520,
+      "p95": 3129,
+      "max": 17276
+    },
+    "part_rows": [
+      {
+        "n": 907,
+        "mean": 1352.361631753032,
+        "p50": 1312,
+        "p95": 1760,
+        "max": 2208
+      },
+      {
+        "n": 907,
+        "mean": 512.1058434399118,
+        "p50": 512,
+        "p95": 864,
+        "max": 1184
+      },
+      {
+        "n": 907,
+        "mean": 528.0176405733187,
+        "p50": 512,
+        "p95": 896,
+        "max": 1248
+      },
+      {
+        "n": 907,
+        "mean": 519.5148842337376,
+        "p50": 512,
+        "p95": 896,
+        "max": 1216
+      }
+    ],
+    "part_wall_us": [
+      {
+        "n": 907,
+        "mean": 12351.157662624035,
+        "p50": 12038,
+        "p95": 15952,
+        "max": 19037
+      },
+      {
+        "n": 907,
+        "mean": 11435.449834619625,
+        "p50": 11320,
+        "p95": 15593,
+        "max": 30638
+      },
+      {
+        "n": 907,
+        "mean": 11506.383682469681,
+        "p50": 11399,
+        "p95": 16060,
+        "max": 33911
+      },
+      {
+        "n": 907,
+        "mean": 11391.905181918411,
+        "p50": 11436,
+        "p95": 15485,
+        "max": 28351
+      }
+    ],
+    "source_dt_us": {
+      "n": 906,
+      "mean": 33334.08830022075,
+      "p50": 33333,
+      "p95": 33334,
+      "max": 33350
+    }
+  },
+  "zero_chunk_instances": 28
+}

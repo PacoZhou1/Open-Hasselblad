@@ -1,0 +1,122 @@
+{
+  "status": "FAIL_UI",
+  "REC_requests": 0,
+  "handoff_factory_requests": 0,
+  "player_samples": [
+    {
+      "schema": 1,
+      "phase": "playing",
+      "source": "/mnt/media_rw/ssd/X2V_RAW/X2V_PRR_20261117_234105.mov",
+      "index": 38,
+      "count": 170,
+      "width": 972,
+      "height": 728,
+      "position": 1.2667,
+      "duration": 5.6667,
+      "generation": 38,
+      "frame_ms": [
+        111.1,
+        104.7,
+        26.3,
+        83.2,
+        5.8
+      ],
+      "error": ""
+    },
+    {
+      "schema": 1,
+      "phase": "playing",
+      "source": "/mnt/media_rw/ssd/X2V_RAW/X2V_PRR_20261117_234105.mov",
+      "index": 41,
+      "count": 170,
+      "width": 972,
+      "height": 728,
+      "position": 1.3667,
+      "duration": 5.6667,
+      "generation": 41,
+      "frame_ms": [
+        71.0,
+        0.0,
+        13.8,
+        91.2,
+        17.9
+      ],
+      "error": ""
+    },
+    {
+      "schema": 1,
+      "phase": "playing",
+      "source": "/mnt/media_rw/ssd/X2V_RAW/X2V_PRR_20261117_234105.mov",
+      "index": 44,
+      "count": 170,
+      "width": 972,
+      "height": 728,
+      "position": 1.4667,
+      "duration": 5.6667,
+      "generation": 44,
+      "frame_ms": [
+        66.3,
+        30.0,
+        10.8,
+        66.2,
+        26.7
+      ],
+      "error": ""
+    }
+  ],
+  "before": {
+    "schema": 1,
+    "backend_ready": false,
+    "gui_ready": true,
+    "command_id": "1794930096470-1",
+    "job_kind": "",
+    "photo_ready": true,
+    "raw_total": 0,
+    "source_pid": 0,
+    "profile_id": "raw_3920_2946_25",
+    "codec": "prores_raw",
+    "phase": "idle",
+    "detail": "",
+    "fresh": true,
+    "uptime": 29165,
+    "mode": "photo",
+    "session": "down",
+    "seconds": 0,
+    "frames": 0,
+    "preview_gen": 0,
+    "duration_limit_seconds": 300,
+    "temperature_status": "unknown",
+    "supervisor_pid": 19216
+  },
+  "observer_port": "57536",
+  "player_progress_PASS": true,
+  "done": {
+    "result": "FAIL_UI",
+    "cleanup_ok": 1,
+    "runner_exit": 47
+  },
+  "final_state": {
+    "schema": 1,
+    "backend_ready": false,
+    "gui_ready": true,
+    "command_id": "1794930918451956951",
+    "job_kind": "",
+    "photo_ready": true,
+    "raw_total": 0,
+    "source_pid": 0,
+    "profile_id": "raw_3920_2946_25",
+    "codec": "prores_raw",
+    "phase": "idle",
+    "detail": "",
+    "fresh": true,
+    "uptime": 29227,
+    "mode": "photo",
+    "session": "down",
+    "seconds": 0,
+    "frames": 0,
+    "preview_gen": 0,
+    "duration_limit_seconds": 300,
+    "temperature_status": "low",
+    "supervisor_pid": 1377
+  }
+}

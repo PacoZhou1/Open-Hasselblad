@@ -1,0 +1,48 @@
+{
+  "overall": "NOT PUBLISHED; required Playback unverified",
+  "stage": {
+    "native": "PASS",
+    "transport": "FAIL timeout waiting; later actual staged marker verified; no stage rerun"
+  },
+  "recording24": "PASS",
+  "recording25": "PASS",
+  "recording30": "PASS",
+  "Playback": {
+    "status": "FAIL acceptance assertion",
+    "observed": "Native Play opened current latest video gallery; injected Select produced no observed playing/open event; phase remained idle",
+    "root_cause": "UNRESOLVED injection/focus/controller; no decoder fault established",
+    "runner_exit": 42
+  },
+  "Menu": "NOT RUN due earlier Playback assertion",
+  "publish": "NOT RUN",
+  "normal_reboot": "NOT RUN, not authorized yet",
+  "recovery": {
+    "status": "PASS",
+    "runtime": "17b",
+    "mode": "photo",
+    "source_pid": 0,
+    "profile": 25,
+    "error": false,
+    "temperature": "Low",
+    "system": "ro",
+    "system_available_bytes": 200704,
+    "g30_restored": true,
+    "q_DSO_removed": true,
+    "i24_untouched": true,
+    "lease": "continuing",
+    "connection": "released",
+    "owner": "DEVELOPMENT activefalse"
+  },
+  "evidence": [
+    "stage-report.json",
+    "stage-late-receipt.txt",
+    "runner-events.log",
+    "qa-report.json",
+    "three-rate-recording-validation.json",
+    "gallery-GUI.json",
+    "playing-GUI.json",
+    "rollback-result.txt",
+    "rollback-health.json"
+  ],
+  "updated_at": 1794930372.044121
+}

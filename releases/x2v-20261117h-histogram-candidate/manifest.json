@@ -1,0 +1,232 @@
+{
+  "version": "20261117h-histogram-candidate",
+  "files": {
+    "/system/lib64/libx2v_vot24_histogram_20261117h.so": {
+      "bytes": 197024,
+      "sha256": "d7078988d5b3726804c86fb4de15e0f1c7b71b7533b99e1f09048fd7a37ed74f"
+    },
+    "/system/lib64/libx2v_vot25_histogram_20261117h.so": {
+      "bytes": 197008,
+      "sha256": "5fe51ebdd673bd74ae0a5e55247f2f7dc58e7fe106a3b325a8f4d82268609f08"
+    },
+    "/system/lib64/libx2v_vot30_histogram_20261117h.so": {
+      "bytes": 196736,
+      "sha256": "09823038f1997dcc8c129511c2e1d52ad76db3810a4946cff443a420f17c747b"
+    },
+    "/system/etc/x2v/x2v_video_session_20261117h.sh": {
+      "bytes": 29360,
+      "sha256": "2fe74c41a3c1870d583fb756663e1a1bb358a3084c546290c9236fc9b615e44a"
+    },
+    "/system/lib64/libx2v_gui_motion_20261117h.so": {
+      "bytes": 12056,
+      "sha256": "4e2204984db654c6186a30cdad5377111e46fae50c8ec35edebf76699e991515"
+    },
+    "/system/etc/x2v/x2v_video_supervisor_20261117h.sh": {
+      "bytes": 32782,
+      "sha256": "7ea2a0498caaf59cb59b17a35c1fb7642934ad57ca6fbc30b01a4dc70e72736a"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/BodyKeys.qml": {
+      "bytes": 5800,
+      "sha256": "d778a308de6572445891504cb14332b003f2899f24b07dbe113d3e54aee25a8d"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/Catalog.js": {
+      "bytes": 2325,
+      "sha256": "8691ffd9ff44dfbc7e288eb79bf3810512e024a1bdef88c739badc6f68606d25"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/DriveAttach.qml": {
+      "bytes": 3407,
+      "sha256": "05eb9a1a9cf92933915bc95cd462a240a48b377b03dcaa26ea3377630af6cb74"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/ExperimentalMenuEntry.qml": {
+      "bytes": 1078,
+      "sha256": "4c8f99aea4e44c90ab047c15149d83266acfd061275fb5835098967714268ca8"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/ExperimentalVideoSettings.qml": {
+      "bytes": 9931,
+      "sha256": "b8401d024335462c1a4144330b41851b3c142deb211482ae1cfdcf5079dd4e22"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/ExperimentalVideoUi.qml": {
+      "bytes": 5312,
+      "sha256": "30c5011cb0a8a155c27664e0b5ffae80bdf12ddb54d534e8c08269b8111d6f82"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/ExposureAssistData.js": {
+      "bytes": 4929,
+      "sha256": "91aeb02fcf5b0eb32d7bd5222b9833697a2cd55c53ebea473f9437e60225e7fe"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/ExposureAssistOverlay.qml": {
+      "bytes": 8352,
+      "sha256": "518ab30f77f0d49761db4a14dcb0623675bb20858942bb09728c11b6c1c69945"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/ExposureModeChange.js": {
+      "bytes": 1130,
+      "sha256": "ecca03572365cbf4f6bc52219e7cc55001fe042a5b040406d6386b3b73872252"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/ExposureTouchTabs.qml": {
+      "bytes": 12628,
+      "sha256": "a1eaa88cb694784200866d0b2830a3c012486496661fb0a50735330702448ffc"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/FileRequests.js": {
+      "bytes": 1633,
+      "sha256": "4e508668cdaf02badd903e8f0262edc4f85fdd5cf42190260c892e2c2e62b795"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/ModeTransitionGate.js": {
+      "bytes": 1349,
+      "sha256": "a80c579d736c9761c00b4b059383e9e6815fa47ed667ef765bb3fe53faa84c9b"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/ModeTransitionOverlay.qml": {
+      "bytes": 2018,
+      "sha256": "6254b7c8af3531a0815e8e8b56a55adb55ffe2982e8ab73e4a8d23468013fd2f"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/PRODUCT_GUI.installed": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/PlaybackSession.qml": {
+      "bytes": 5365,
+      "sha256": "e5a4b55065b2a099b22995d0a7ee82c7a84a0eec0cd44d0ab7ed292d96253370"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/PreferenceHook.js": {
+      "bytes": 836,
+      "sha256": "39c9d02ba77a0dc27b765ec34b555cec34d41255078e9ba76c309a063d14c72d"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/PrrFrameSurface.qml": {
+      "bytes": 5084,
+      "sha256": "42f8d18e4303d2ddef380b3f191edd627f6ccaedc3edc3f740409020532ec9b2"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/RecordingOverlay.qml": {
+      "bytes": 3646,
+      "sha256": "79adcfa46ca9bd32acd985f11c04ff4b897618d0c5766daceeddb138e1e7c494"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/RecordingProfiles.qml": {
+      "bytes": 5278,
+      "sha256": "a0ee78a15f626db8b043869eef0ece260396ae0dd9f5f6e69a5ff6953229dc2a"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/ShutterCounter.js": {
+      "bytes": 1149,
+      "sha256": "00a94774637ffef23bf11fc52f2d4aa9a14b979657c0f022840f706ae12a493d"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/TouchTrackingController.js": {
+      "bytes": 17116,
+      "sha256": "a50d46477f8bf110283946266c73b6b0c3d20b8bfda75b0f0d923e57bb8c0a4d"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/TrackingIndicator.qml": {
+      "bytes": 5344,
+      "sha256": "69743184ec9a553ed72f7cbf3502091da4fbd3c6dc886b3d6ca75bab1ca51602"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/VideoDriveGrid.qml": {
+      "bytes": 9244,
+      "sha256": "510a5981398c652be27bcf55d3caf322ba90957c023388e49874f6f538ff4bec"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/VideoGallery.qml": {
+      "bytes": 8514,
+      "sha256": "76f68b049ad49e087291d023baf866279ce61275e2a3dcd477112a189de6f1ba"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/VideoItemSessionAdapter.qml": {
+      "bytes": 8218,
+      "sha256": "78dd1967fdedffcc0950c3829855524328e53be9424e536462ce6fd19b28bc3d"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/VideoPlaybackControls.qml": {
+      "bytes": 2853,
+      "sha256": "97deabf1cb946b3518c1f03c743595273c9f087767aab5a460bbf6a7c85e1702"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/VideoTouchTracking.qml": {
+      "bytes": 18836,
+      "sha256": "d56f4a1ad08ab763e4f1b5c6ea5f44c30b628137e747c09edf4e6004c13ae01e"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/X2VControlScreenViewModel.qml": {
+      "bytes": 486,
+      "sha256": "6072e192218b71abe53ec5097a037b3f818dbc61be4add0963695172571c3392"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/X2VLiveViewImage.qml": {
+      "bytes": 19590,
+      "sha256": "d6111a56b4b1478be6c04e42a449a1720176e51bd3bde9a64a6ca24b7ce4dfbe"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/X2VLiveViewOverlay.qml": {
+      "bytes": 66733,
+      "sha256": "65e03b0405bcbab146f5d63657822fca71baccaee51bd6c5a50876cab808e520"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/X2VLiveviewViewModel.qml": {
+      "bytes": 4602,
+      "sha256": "340bae3a3affa50138924e68ccd9c3c34ca2d0bcf7792f7dd0f1912f157ec88c"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/X2VMainContent.qml": {
+      "bytes": 29091,
+      "sha256": "e2881b4410f36c71e63be8a338ff5b92ec5c872c502ce3e172423200bb887fe0"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/X2VMainViewModel.qml": {
+      "bytes": 7724,
+      "sha256": "a12c157828cca436e61ff9cb06e68fdddaa9467a19d9142a61b6bf0056e8f5b9"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/X2VStateMachineViewModel.qml": {
+      "bytes": 1076,
+      "sha256": "c6ffdc1ff9b8c9329683d1cc10d8105270283f17e2d4b5180b2579336d7d827d"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/assets/x2v_drive_video.png": {
+      "bytes": 832,
+      "sha256": "a6fa4c9c4463a8b4745389493f5b8a0a00d6c610e99afdd22f857a5bc3a9d2f5"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/assets/x2v_drive_video.svg": {
+      "bytes": 321,
+      "sha256": "8a6ee2f83cd2ba7b6e69a2a3580f953740b94b1434cd0e0eeb434f3598197c2b"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/assets/x2v_experimental.png": {
+      "bytes": 1356,
+      "sha256": "1319770357465ffadd5265ef7a4b04015c6f78e8a9be3a14d566ddcc856e7a45"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/assets/x2v_experimental.svg": {
+      "bytes": 311,
+      "sha256": "9402c1abf30a33199f5d439b6d8b9bd7f0404099afb21c2f4f1bf55b0b53e127"
+    },
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/main.qml": {
+      "bytes": 77323,
+      "sha256": "2e3cd0f47763669839466dce52721be1f48ec41e26e1ffb61916dac379d01227"
+    }
+  },
+  "sources": {
+    "/system/lib64/libx2v_vot24_histogram_20261117h.so": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype/resident-integration/24/libx2v_vot24_fusedhist_candidate_20261117h.so",
+    "/system/lib64/libx2v_vot25_histogram_20261117h.so": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype/resident-integration/25/libx2v_vot25_fusedhist_candidate_20261117h.so",
+    "/system/lib64/libx2v_vot30_histogram_20261117h.so": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype/resident-integration/30/libx2v_vot30_fusedhist_candidate_20261117h.so",
+    "/system/etc/x2v/x2v_video_session_20261117h.sh": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/releases/x2v-20261117g-full-review-candidate/files/system/etc/x2v/x2v_video_session_20261117g.sh",
+    "/system/lib64/libx2v_gui_motion_20261117h.so": "Project GUI loader; same-length versioned resource path",
+    "/system/etc/x2v/x2v_video_supervisor_20261117h.sh": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/releases/x2v-20261117g-full-review-candidate/files/system/etc/x2v/x2v_video_supervisor_20261117g.sh",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/BodyKeys.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/BodyKeys.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/Catalog.js": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/Catalog.js",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/DriveAttach.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/DriveAttach.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/ExperimentalMenuEntry.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/ExperimentalMenuEntry.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/ExperimentalVideoSettings.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/ExperimentalVideoSettings.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/ExperimentalVideoUi.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/ExperimentalVideoUi.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/ExposureAssistData.js": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/ExposureAssistData.js",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/ExposureAssistOverlay.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/ExposureAssistOverlay.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/ExposureModeChange.js": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/ExposureModeChange.js",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/ExposureTouchTabs.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/ExposureTouchTabs.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/FileRequests.js": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/FileRequests.js",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/ModeTransitionGate.js": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/ModeTransitionGate.js",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/ModeTransitionOverlay.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/ModeTransitionOverlay.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/PRODUCT_GUI.installed": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/PRODUCT_GUI.installed",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/PlaybackSession.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/PlaybackSession.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/PreferenceHook.js": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/PreferenceHook.js",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/PrrFrameSurface.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/PrrFrameSurface.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/RecordingOverlay.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/RecordingOverlay.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/RecordingProfiles.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/RecordingProfiles.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/ShutterCounter.js": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/ShutterCounter.js",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/TouchTrackingController.js": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/TouchTrackingController.js",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/TrackingIndicator.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/TrackingIndicator.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/VideoDriveGrid.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/VideoDriveGrid.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/VideoGallery.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/VideoGallery.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/VideoItemSessionAdapter.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/VideoItemSessionAdapter.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/VideoPlaybackControls.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/VideoPlaybackControls.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/VideoTouchTracking.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/VideoTouchTracking.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/X2VControlScreenViewModel.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/X2VControlScreenViewModel.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/X2VLiveViewImage.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/X2VLiveViewImage.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/X2VLiveViewOverlay.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/X2VLiveViewOverlay.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/X2VLiveviewViewModel.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/X2VLiveviewViewModel.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/X2VMainContent.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/X2VMainContent.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/X2VMainViewModel.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/X2VMainViewModel.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/X2VStateMachineViewModel.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/X2VStateMachineViewModel.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/assets/x2v_drive_video.png": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/assets/x2v_drive_video.png",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/assets/x2v_drive_video.svg": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/assets/x2v_drive_video.svg",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/assets/x2v_experimental.png": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/assets/x2v_experimental.png",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/assets/x2v_experimental.svg": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/assets/x2v_experimental.svg",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261117s/main.qml": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/integration/gui-tracking-20261117s/main.qml"
+  }
+}

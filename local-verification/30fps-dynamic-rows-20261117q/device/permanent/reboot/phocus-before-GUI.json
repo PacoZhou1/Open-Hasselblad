@@ -1,0 +1,249 @@
+{
+  "diagnosticsActive": false,
+  "votDiagnosticToken": "",
+  "votDiagnosticStarted": 0,
+  "votDiagnosticUntil": 0,
+  "fileRequests": {
+    "allocated": 4,
+    "busy": 0,
+    "completed": 3126
+  },
+  "focusPoint": 327685000,
+  "expMode": 1,
+  "exposurePending": false,
+  "focusSession": false,
+  "focusCanChange": true,
+  "focusTouch": true,
+  "focusVideoMove": false,
+  "afStatus": 1,
+  "afNav": false,
+  "screenStatus": 0,
+  "t": 1794931822159,
+  "up": 507,
+  "seenAgeMs": 100,
+  "badge": "快门未接",
+  "badgeVisible": false,
+  "notice": "",
+  "modeSwitchActive": false,
+  "modeSwitchTarget": "photo",
+  "modeSwitchPainted": false,
+  "handoffSuppressedCount": 0,
+  "phase": "idle",
+  "fresh": true,
+  "mode": "photo",
+  "session": "down",
+  "profile": "raw_3920_2946_25",
+  "nativeHistogramOwned": false,
+  "nativeHistogramActive": false,
+  "nativeHistogramRequestedInterval": -2,
+  "rawHistogramSequence": 0,
+  "rawHistogramSourcePid": 0,
+  "rawHistogramBinsLength": 0,
+  "histogramEnabled": true,
+  "histogramVisible": false,
+  "rawHistogramValid": false,
+  "rawHighValid": false,
+  "rawHigh": [
+    false,
+    false,
+    false
+  ],
+  "gallery": false,
+  "clips": 266,
+  "playing": false,
+  "firstClip": "X2V_PRR_20261117_234105",
+  "settings": false,
+  "drive": false,
+  "stock": "usb_connected",
+  "keyHooked": false,
+  "browseHooked": true,
+  "preferenceHooked": true,
+  "nativeShutter": false,
+  "keyOverride": 0,
+  "focusMagnify": false,
+  "playbackPhase": "idle",
+  "canPause": false,
+  "canResume": false,
+  "pvShown": 0,
+  "pvVisible": false,
+  "ispView": false,
+  "recButton": {
+    "visible": false,
+    "shutterReady": false,
+    "sourcePid": 0
+  },
+  "isoWb": false,
+  "events": [
+    {
+      "t": 1794931328891,
+      "e": "badge",
+      "d": {
+        "text": "快门未接"
+      }
+    },
+    {
+      "t": 1794931329136,
+      "e": "keymap",
+      "d": {
+        "HalfPress": [
+          65
+        ],
+        "E_Button_HalfPress": [
+          65
+        ],
+        "JstkDown": [
+          66
+        ],
+        "Down": [
+          66,
+          16777237
+        ],
+        "Select": [
+          67,
+          68,
+          85,
+          87,
+          16777220,
+          16777221,
+          16777267
+        ],
+        "ZoomIn": [
+          67
+        ],
+        "Enter": [
+          68,
+          16777220,
+          16777221,
+          16777267
+        ],
+        "Afd": [
+          68
+        ],
+        "E_Button_Afd": [
+          68
+        ],
+        "E_Button_FullPress": [
+          69
+        ],
+        "JstkUp": [
+          71
+        ],
+        "Up": [
+          71,
+          16777235
+        ],
+        "E_Button_IsoWb": [
+          73
+        ],
+        "Escape": [
+          76,
+          16777216
+        ],
+        "Ael": [
+          76
+        ],
+        "E_Button_Ael": [
+          76
+        ],
+        "JstkRight": [
+          78
+        ],
+        "Right": [
+          78,
+          16777236
+        ],
+        "JstkLeft": [
+          86
+        ],
+        "Left": [
+          86,
+          16777234
+        ],
+        "Menu": [
+          16777264
+        ],
+        "E_Button_Menu": [
+          16777264
+        ],
+        "Cross": [
+          16777265
+        ],
+        "Square": [
+          16777267
+        ],
+        "Play": [
+          16777268
+        ],
+        "E_Button_Play": [
+          16777268
+        ]
+      }
+    },
+    {
+      "t": 1794931329484,
+      "e": "fresh",
+      "d": {
+        "fresh": true,
+        "up": 14
+      }
+    },
+    {
+      "t": 1794931330090,
+      "e": "key_hook",
+      "d": {
+        "installed": false,
+        "error": "TypeError: Cannot assign to read-only property \"keyPressed\""
+      }
+    },
+    {
+      "t": 1794931330090,
+      "e": "stock_root_loaded",
+      "d": {
+        "status": 1
+      }
+    },
+    {
+      "t": 1794931330114,
+      "e": "stock_state",
+      "d": {
+        "state": "usb_connected"
+      }
+    },
+    {
+      "t": 1794931331059,
+      "e": "browse_hook",
+      "d": {
+        "installed": true
+      }
+    },
+    {
+      "t": 1794931331060,
+      "e": "vot_preference_hook",
+      "d": {
+        "installed": true
+      }
+    },
+    {
+      "t": 1794931331060,
+      "e": "zoom_hook",
+      "d": {
+        "installed": false,
+        "error": "TypeError: Cannot assign to read-only property \"zoomInCurrentFocusPoint\""
+      }
+    },
+    {
+      "t": 1794931388031,
+      "e": "stock_state",
+      "d": {
+        "state": "control_screen"
+      }
+    },
+    {
+      "t": 1794931389330,
+      "e": "stock_state",
+      "d": {
+        "state": "usb_connected"
+      }
+    }
+  ]
+}

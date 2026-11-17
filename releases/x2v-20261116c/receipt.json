@@ -1,0 +1,1546 @@
+{
+  "version": "20261116c",
+  "firmware": "1.3.16.2",
+  "built_at": "2026-11-16T22:16:18.106659+08:00",
+  "base_commit": "3206ef10a46a7d7707fa0e5a5c229d4f2dfd7878",
+  "base_release": "20261116b",
+  "boot": "/system/etc/x2v/x2v_product_boot_20261116c.sh",
+  "supervisor": "/system/etc/x2v/x2v_video_supervisor_20261116c.sh",
+  "session": "/system/etc/x2v/x2v_video_session_20261116c.sh",
+  "gui_directory": "/blackbox/x2v-native-20261011/gui-tracking-20261116b",
+  "GUI_unchanged_from": "20261116b",
+  "retained_fallback_boots": [
+    "/system/etc/x2v/x2v_product_boot_20261116b.sh",
+    "/system/etc/x2v/x2v_product_boot_20261116a.sh",
+    "/system/etc/x2v/x2v_product_boot_20261113e.sh",
+    "/system/etc/x2v/x2v_product_boot_20261113a.sh",
+    "/system/etc/x2v/x2v_product_boot_20261111g.sh",
+    "/system/etc/x2v/x2v_product_boot_20261111b.sh"
+  ],
+  "installed": true,
+  "cold_boot_verified": true,
+  "physical_menu_buttons_pending": true,
+  "tracking_scope": "24/25/30 VOT connected; real 25fps tracking accepted by user on base 16a, unchanged tracking libraries in 16b",
+  "tracking_validation": {
+    "24": "Unchanged accepted E GUI and VOT source; H enter/exit integration passed",
+    "25": "User accepted real touch lock and following on base 16a; rate-specific VOT libraries and graph unchanged",
+    "30": "New VOT library and scoped MF guard mapped; RAW/ML/AF backend ready; short recording and recovery passed. User touch/optical tracking acceptance pending"
+  },
+  "exposure_change": "Passive native still ev_bias meter copied from existing AE caller; exposure settings and RAW gain path unchanged",
+  "half_press_change": "No new half-press routing/latching or diagnostic observer included",
+  "bounded_telemetry": {
+    "startup_seconds": 4,
+    "on_demand_max_seconds": 30,
+    "automatic_tap_diagnostics": false
+  },
+  "required_runtime": [
+    "/system/etc/x2v/x2v_video_supervisor_20261116c.sh",
+    "/system/etc/x2v/x2v_product_boot_20261116c.sh",
+    "/system/etc/x2v/x2v_video_session_20261116c.sh",
+    "/system/etc/x2v/video-afc-watch_20261111y.sh",
+    "/system/lib64/libx2v_gui_meter_20261116b.so",
+    "/system/lib64/libx2v_vot24_meta_20261116c.so",
+    "/system/lib64/libx2v_mfguard_meta_20261116c.so",
+    "/system/lib64/libx2v_vot_observer_20261111g_trial.so",
+    "/system/etc/x2v/x2v_vot_preference_20261113b.sh",
+    "/system/etc/x2v/x2v_vot_preference_daemon_20261113f.sh",
+    "/system/bin/x2v_prefsync_20261113b",
+    "/blackbox/x2v-touch-tracking-20261113-aecache-c-trial/imx861bqr_hb722.sp",
+    "/blackbox/x2v-touch-tracking-20261113-aecache-c-trial/imx861bqr_hb722.conf",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/X2VLiveViewImage.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/ExposureModeChange.js",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/RecordingOverlay.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/RecordingProfiles.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/TrackingIndicator.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/VideoGallery.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/PreferenceHook.js",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/ExperimentalMenuEntry.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/X2VLiveviewViewModel.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/X2VStateMachineViewModel.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/VideoItemSessionAdapter.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/Catalog.js",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/X2VMainContent.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/VideoDriveGrid.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/TouchTrackingController.js",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/VideoPlaybackControls.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/main.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/ModeTransitionGate.js",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/DriveAttach.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/ModeTransitionOverlay.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/X2VLiveViewOverlay.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/PrrFrameSurface.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/FileRequests.js",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/ExposureTouchTabs.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/PlaybackSession.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/BodyKeys.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/X2VControlScreenViewModel.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/ExperimentalVideoUi.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/ExposureAssistData.js",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/X2VMainViewModel.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/VideoTouchTracking.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/ShutterCounter.js",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/ExposureAssistOverlay.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/ExperimentalVideoSettings.qml",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/PRODUCT_GUI.installed",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/assets/x2v_drive_video.png",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/assets/x2v_drive_video.svg",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/assets/x2v_experimental.png",
+    "/blackbox/x2v-native-20261011/gui-tracking-20261116b/assets/x2v_experimental.svg",
+    "/system/lib64/libx2v_vot25_meta_20261116c.so",
+    "/blackbox/x2v-vot-rates-20261113g/25/imx861bqr_hb722.sp",
+    "/blackbox/x2v-vot-rates-20261113g/25/imx861bqr_hb722.conf",
+    "/system/lib64/libx2v_vot30_meta_20261116c.so",
+    "/blackbox/x2v-vot-rates-20261113g/30/imx861bqr_hb722.sp",
+    "/blackbox/x2v-vot-rates-20261113g/30/imx861bqr_hb722.conf"
+  ],
+  "files": [
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui/ExperimentalVideoSettings.qml",
+      "bytes": 9151,
+      "sha256": "0d8fc33199f4a88edc032dda207673fd02ac4d6577bdc5023cd3ff8c9c5b3959"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui/ExperimentalVideoUi.qml",
+      "bytes": 4792,
+      "sha256": "e5ea6d0b8dd2487b70b8b1bf806a91429056818bbfe0cfb71e32cf9ffbbb6fcc"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui/ExposureAssistData.js",
+      "bytes": 1284,
+      "sha256": "4136b346d5c435f1af87149a7a323ab35a4d35464a1cfde79bceecd4b57eb13d"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui/ExposureAssistOverlay.qml",
+      "bytes": 7534,
+      "sha256": "21fdc39ed6c0b6ecd9f20ef0dfe228d2be01bf0fb48859997fd8be3624c95c57"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui/ExposureModeChange.js",
+      "bytes": 1130,
+      "sha256": "ecca03572365cbf4f6bc52219e7cc55001fe042a5b040406d6386b3b73872252"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui/RecordingProfiles.qml",
+      "bytes": 5278,
+      "sha256": "a0ee78a15f626db8b043869eef0ece260396ae0dd9f5f6e69a5ff6953229dc2a"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui/X2VControlScreenViewModel.qml",
+      "bytes": 486,
+      "sha256": "6072e192218b71abe53ec5097a037b3f818dbc61be4add0963695172571c3392"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui/X2VLiveViewImage.qml",
+      "bytes": 12969,
+      "sha256": "14985dd17b2c7d6a02e24565971d888d4f83074cec73f7ca0e4651b07045f78b"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui/X2VLiveViewOverlay.qml",
+      "bytes": 66125,
+      "sha256": "622adff2c49fd226456a32219b368657f340a869627f334037766b6e94ad2405"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui/X2VLiveviewViewModel.qml",
+      "bytes": 4512,
+      "sha256": "87e5c7aa4b4c7f7b8a4d02bf65da638509286d7d8b037d97d430d62671c06a40"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui/X2VMainContent.qml",
+      "bytes": 28721,
+      "sha256": "d85cf4d1d7e0ebbf7fb05b7a80bdbe6814b6579a08a539f1ace0535e8d8ac5ee"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui/X2VMainViewModel.qml",
+      "bytes": 7724,
+      "sha256": "a12c157828cca436e61ff9cb06e68fdddaa9467a19d9142a61b6bf0056e8f5b9"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui/main.qml",
+      "bytes": 49093,
+      "sha256": "0e56f129845f06fbf5994ba577c77a49cf1a2180428ef7a775e23d534352d8d6"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/BodyKeys.qml",
+      "bytes": 5421,
+      "sha256": "68cf4ae8be1137df52820195ef0a2d343f3fb9f7f501355acee3554c46f374a0"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/Catalog.js",
+      "bytes": 2325,
+      "sha256": "8691ffd9ff44dfbc7e288eb79bf3810512e024a1bdef88c739badc6f68606d25"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/DriveAttach.qml",
+      "bytes": 2568,
+      "sha256": "c4bd62b47749b8f4951e4040ed8fb4f6426a291aeb8b8702ab5822f36f0fcfd1"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/ExperimentalMenuEntry.qml",
+      "bytes": 925,
+      "sha256": "3fe2c6ddf52df8bced6f3a3158e4af88fa99f73e1c3164285ad2fe0cf695a7a3"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/ExperimentalVideoSettings.qml",
+      "bytes": 9151,
+      "sha256": "0d8fc33199f4a88edc032dda207673fd02ac4d6577bdc5023cd3ff8c9c5b3959"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/ExperimentalVideoUi.qml",
+      "bytes": 4792,
+      "sha256": "e5ea6d0b8dd2487b70b8b1bf806a91429056818bbfe0cfb71e32cf9ffbbb6fcc"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/ExposureAssistData.js",
+      "bytes": 2530,
+      "sha256": "90e00c22b5916a9091d639947c4f69aafe1a8644d6d80dda47d7768d1da93249"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/ExposureAssistOverlay.qml",
+      "bytes": 8108,
+      "sha256": "c176c66c486feb42ceb11fd6b0fc63c8da75f2f268af9d74e1da36d4eba5a33a"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/ExposureModeChange.js",
+      "bytes": 1130,
+      "sha256": "ecca03572365cbf4f6bc52219e7cc55001fe042a5b040406d6386b3b73872252"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/ExposureTouchTabs.qml",
+      "bytes": 7976,
+      "sha256": "4655c5d1e216e606f9593221a0e4c27401708fa39368ff44f050fdaf45576360"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/ModeTransitionGate.js",
+      "bytes": 1349,
+      "sha256": "a80c579d736c9761c00b4b059383e9e6815fa47ed667ef765bb3fe53faa84c9b"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/ModeTransitionOverlay.qml",
+      "bytes": 2018,
+      "sha256": "6254b7c8af3531a0815e8e8b56a55adb55ffe2982e8ab73e4a8d23468013fd2f"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/PRODUCT_GUI.installed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/PlaybackSession.qml",
+      "bytes": 5365,
+      "sha256": "e5a4b55065b2a099b22995d0a7ee82c7a84a0eec0cd44d0ab7ed292d96253370"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/PrrFrameSurface.qml",
+      "bytes": 5139,
+      "sha256": "0e20d94cacc8c2450ba14c493f68daba2cc19c439ddabe2b98bd722069378139"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/RecordingOverlay.qml",
+      "bytes": 3646,
+      "sha256": "79adcfa46ca9bd32acd985f11c04ff4b897618d0c5766daceeddb138e1e7c494"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/RecordingProfiles.qml",
+      "bytes": 5278,
+      "sha256": "a0ee78a15f626db8b043869eef0ece260396ae0dd9f5f6e69a5ff6953229dc2a"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/VideoDriveGrid.qml",
+      "bytes": 5269,
+      "sha256": "6c9d291fa1c368f1e0adfaaf82d200c4845efb321041ea6b6de6258a0be200b4"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/VideoGallery.qml",
+      "bytes": 8514,
+      "sha256": "76f68b049ad49e087291d023baf866279ce61275e2a3dcd477112a189de6f1ba"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/VideoItemSessionAdapter.qml",
+      "bytes": 8218,
+      "sha256": "78dd1967fdedffcc0950c3829855524328e53be9424e536462ce6fd19b28bc3d"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/VideoPlaybackControls.qml",
+      "bytes": 2853,
+      "sha256": "97deabf1cb946b3518c1f03c743595273c9f087767aab5a460bbf6a7c85e1702"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/X2VControlScreenViewModel.qml",
+      "bytes": 486,
+      "sha256": "6072e192218b71abe53ec5097a037b3f818dbc61be4add0963695172571c3392"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/X2VLiveViewImage.qml",
+      "bytes": 12969,
+      "sha256": "14985dd17b2c7d6a02e24565971d888d4f83074cec73f7ca0e4651b07045f78b"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/X2VLiveViewOverlay.qml",
+      "bytes": 66125,
+      "sha256": "622adff2c49fd226456a32219b368657f340a869627f334037766b6e94ad2405"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/X2VLiveviewViewModel.qml",
+      "bytes": 4512,
+      "sha256": "87e5c7aa4b4c7f7b8a4d02bf65da638509286d7d8b037d97d430d62671c06a40"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/X2VMainContent.qml",
+      "bytes": 29091,
+      "sha256": "e2881b4410f36c71e63be8a338ff5b92ec5c872c502ce3e172423200bb887fe0"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/X2VMainViewModel.qml",
+      "bytes": 7724,
+      "sha256": "a12c157828cca436e61ff9cb06e68fdddaa9467a19d9142a61b6bf0056e8f5b9"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/X2VStateMachineViewModel.qml",
+      "bytes": 1076,
+      "sha256": "c6ffdc1ff9b8c9329683d1cc10d8105270283f17e2d4b5180b2579336d7d827d"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-handoff-h/main.qml",
+      "bytes": 52233,
+      "sha256": "fe362ebc523d2db37b5940324ae6b81b9720536693acaf5aabe81e550c72e374"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/BodyKeys.qml",
+      "bytes": 5652,
+      "sha256": "12daf3d525d3276b894d747e0afb519969e89256db2531c8f6c1357bebf9ea92"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/Catalog.js",
+      "bytes": 2325,
+      "sha256": "8691ffd9ff44dfbc7e288eb79bf3810512e024a1bdef88c739badc6f68606d25"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/DriveAttach.qml",
+      "bytes": 3407,
+      "sha256": "05eb9a1a9cf92933915bc95cd462a240a48b377b03dcaa26ea3377630af6cb74"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/ExperimentalMenuEntry.qml",
+      "bytes": 1078,
+      "sha256": "4c8f99aea4e44c90ab047c15149d83266acfd061275fb5835098967714268ca8"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/ExperimentalVideoSettings.qml",
+      "bytes": 9151,
+      "sha256": "0d8fc33199f4a88edc032dda207673fd02ac4d6577bdc5023cd3ff8c9c5b3959"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/ExperimentalVideoUi.qml",
+      "bytes": 4792,
+      "sha256": "e5ea6d0b8dd2487b70b8b1bf806a91429056818bbfe0cfb71e32cf9ffbbb6fcc"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/ExposureAssistData.js",
+      "bytes": 2530,
+      "sha256": "90e00c22b5916a9091d639947c4f69aafe1a8644d6d80dda47d7768d1da93249"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/ExposureAssistOverlay.qml",
+      "bytes": 8108,
+      "sha256": "c176c66c486feb42ceb11fd6b0fc63c8da75f2f268af9d74e1da36d4eba5a33a"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/ExposureModeChange.js",
+      "bytes": 1130,
+      "sha256": "ecca03572365cbf4f6bc52219e7cc55001fe042a5b040406d6386b3b73872252"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/ExposureTouchTabs.qml",
+      "bytes": 11563,
+      "sha256": "8c9fd328066c4c10900f261f52f321825bc273c7626b3ce0eb84159ba7cc0d57"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/FileRequests.js",
+      "bytes": 1633,
+      "sha256": "4e508668cdaf02badd903e8f0262edc4f85fdd5cf42190260c892e2c2e62b795"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/ModeTransitionGate.js",
+      "bytes": 1349,
+      "sha256": "a80c579d736c9761c00b4b059383e9e6815fa47ed667ef765bb3fe53faa84c9b"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/ModeTransitionOverlay.qml",
+      "bytes": 2018,
+      "sha256": "6254b7c8af3531a0815e8e8b56a55adb55ffe2982e8ab73e4a8d23468013fd2f"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/PRODUCT_GUI.installed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/PlaybackSession.qml",
+      "bytes": 5365,
+      "sha256": "e5a4b55065b2a099b22995d0a7ee82c7a84a0eec0cd44d0ab7ed292d96253370"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/PreferenceHook.js",
+      "bytes": 836,
+      "sha256": "39c9d02ba77a0dc27b765ec34b555cec34d41255078e9ba76c309a063d14c72d"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/PrrFrameSurface.qml",
+      "bytes": 5084,
+      "sha256": "42f8d18e4303d2ddef380b3f191edd627f6ccaedc3edc3f740409020532ec9b2"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/RecordingOverlay.qml",
+      "bytes": 3646,
+      "sha256": "79adcfa46ca9bd32acd985f11c04ff4b897618d0c5766daceeddb138e1e7c494"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/RecordingProfiles.qml",
+      "bytes": 5278,
+      "sha256": "a0ee78a15f626db8b043869eef0ece260396ae0dd9f5f6e69a5ff6953229dc2a"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/ShutterCounter.js",
+      "bytes": 1149,
+      "sha256": "00a94774637ffef23bf11fc52f2d4aa9a14b979657c0f022840f706ae12a493d"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/TouchTrackingController.js",
+      "bytes": 16832,
+      "sha256": "2d645e2045ff9604931a371e24884f0fff742a6bd586a009bd78e6cd9cb25bb9"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/TrackingIndicator.qml",
+      "bytes": 5344,
+      "sha256": "69743184ec9a553ed72f7cbf3502091da4fbd3c6dc886b3d6ca75bab1ca51602"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/VideoDriveGrid.qml",
+      "bytes": 9244,
+      "sha256": "510a5981398c652be27bcf55d3caf322ba90957c023388e49874f6f538ff4bec"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/VideoGallery.qml",
+      "bytes": 8514,
+      "sha256": "76f68b049ad49e087291d023baf866279ce61275e2a3dcd477112a189de6f1ba"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/VideoItemSessionAdapter.qml",
+      "bytes": 8218,
+      "sha256": "78dd1967fdedffcc0950c3829855524328e53be9424e536462ce6fd19b28bc3d"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/VideoPlaybackControls.qml",
+      "bytes": 2853,
+      "sha256": "97deabf1cb946b3518c1f03c743595273c9f087767aab5a460bbf6a7c85e1702"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/VideoTouchTracking.qml",
+      "bytes": 18174,
+      "sha256": "8914be67bd4bc2fe6ba70c55da2d622072b15c251d4c49d6598065286e8b2b4d"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/X2VControlScreenViewModel.qml",
+      "bytes": 486,
+      "sha256": "6072e192218b71abe53ec5097a037b3f818dbc61be4add0963695172571c3392"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/X2VLiveViewImage.qml",
+      "bytes": 19590,
+      "sha256": "d6111a56b4b1478be6c04e42a449a1720176e51bd3bde9a64a6ca24b7ce4dfbe"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/X2VLiveViewOverlay.qml",
+      "bytes": 66249,
+      "sha256": "d2152974e47e75fd13f72317136a335d8f818c52864fa2612a030a188a4303b2"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/X2VLiveviewViewModel.qml",
+      "bytes": 4602,
+      "sha256": "340bae3a3affa50138924e68ccd9c3c34ca2d0bcf7792f7dd0f1912f157ec88c"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/X2VMainContent.qml",
+      "bytes": 29091,
+      "sha256": "e2881b4410f36c71e63be8a338ff5b92ec5c872c502ce3e172423200bb887fe0"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/X2VMainViewModel.qml",
+      "bytes": 7724,
+      "sha256": "a12c157828cca436e61ff9cb06e68fdddaa9467a19d9142a61b6bf0056e8f5b9"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/X2VStateMachineViewModel.qml",
+      "bytes": 1076,
+      "sha256": "c6ffdc1ff9b8c9329683d1cc10d8105270283f17e2d4b5180b2579336d7d827d"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/assets/x2v_drive_video.png",
+      "bytes": 832,
+      "sha256": "a6fa4c9c4463a8b4745389493f5b8a0a00d6c610e99afdd22f857a5bc3a9d2f5"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/assets/x2v_drive_video.svg",
+      "bytes": 321,
+      "sha256": "8a6ee2f83cd2ba7b6e69a2a3580f953740b94b1434cd0e0eeb434f3598197c2b"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/assets/x2v_experimental.png",
+      "bytes": 1356,
+      "sha256": "1319770357465ffadd5265ef7a4b04015c6f78e8a9be3a14d566ddcc856e7a45"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/assets/x2v_experimental.svg",
+      "bytes": 311,
+      "sha256": "9402c1abf30a33199f5d439b6d8b9bd7f0404099afb21c2f4f1bf55b0b53e127"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261113e/main.qml",
+      "bytes": 61330,
+      "sha256": "00821074809aaacabef2e5f5489d6449cb706ffdd4aaf33fe2ad1d5ce9b9827f"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/BodyKeys.qml",
+      "bytes": 5421,
+      "sha256": "68cf4ae8be1137df52820195ef0a2d343f3fb9f7f501355acee3554c46f374a0"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/Catalog.js",
+      "bytes": 2325,
+      "sha256": "8691ffd9ff44dfbc7e288eb79bf3810512e024a1bdef88c739badc6f68606d25"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/DriveAttach.qml",
+      "bytes": 2568,
+      "sha256": "c4bd62b47749b8f4951e4040ed8fb4f6426a291aeb8b8702ab5822f36f0fcfd1"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/ExperimentalMenuEntry.qml",
+      "bytes": 925,
+      "sha256": "3fe2c6ddf52df8bced6f3a3158e4af88fa99f73e1c3164285ad2fe0cf695a7a3"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/ExperimentalVideoSettings.qml",
+      "bytes": 9151,
+      "sha256": "0d8fc33199f4a88edc032dda207673fd02ac4d6577bdc5023cd3ff8c9c5b3959"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/ExperimentalVideoUi.qml",
+      "bytes": 4792,
+      "sha256": "e5ea6d0b8dd2487b70b8b1bf806a91429056818bbfe0cfb71e32cf9ffbbb6fcc"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/ExposureAssistData.js",
+      "bytes": 2530,
+      "sha256": "90e00c22b5916a9091d639947c4f69aafe1a8644d6d80dda47d7768d1da93249"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/ExposureAssistOverlay.qml",
+      "bytes": 8108,
+      "sha256": "c176c66c486feb42ceb11fd6b0fc63c8da75f2f268af9d74e1da36d4eba5a33a"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/ExposureModeChange.js",
+      "bytes": 1130,
+      "sha256": "ecca03572365cbf4f6bc52219e7cc55001fe042a5b040406d6386b3b73872252"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/ExposureTouchTabs.qml",
+      "bytes": 7976,
+      "sha256": "4655c5d1e216e606f9593221a0e4c27401708fa39368ff44f050fdaf45576360"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/FileRequests.js",
+      "bytes": 1633,
+      "sha256": "4e508668cdaf02badd903e8f0262edc4f85fdd5cf42190260c892e2c2e62b795"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/ModeTransitionGate.js",
+      "bytes": 1349,
+      "sha256": "a80c579d736c9761c00b4b059383e9e6815fa47ed667ef765bb3fe53faa84c9b"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/ModeTransitionOverlay.qml",
+      "bytes": 2018,
+      "sha256": "6254b7c8af3531a0815e8e8b56a55adb55ffe2982e8ab73e4a8d23468013fd2f"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/PRODUCT_GUI.installed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/PlaybackSession.qml",
+      "bytes": 5365,
+      "sha256": "e5a4b55065b2a099b22995d0a7ee82c7a84a0eec0cd44d0ab7ed292d96253370"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/PrrFrameSurface.qml",
+      "bytes": 5139,
+      "sha256": "0e20d94cacc8c2450ba14c493f68daba2cc19c439ddabe2b98bd722069378139"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/RecordingOverlay.qml",
+      "bytes": 3646,
+      "sha256": "79adcfa46ca9bd32acd985f11c04ff4b897618d0c5766daceeddb138e1e7c494"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/RecordingProfiles.qml",
+      "bytes": 5278,
+      "sha256": "a0ee78a15f626db8b043869eef0ece260396ae0dd9f5f6e69a5ff6953229dc2a"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/TouchTrackingController.js",
+      "bytes": 9470,
+      "sha256": "c307c0f1533740998994b4bd36e932843a53bbb1f63740e7c40a1f1a17b8f8df"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/TrackingIndicator.qml",
+      "bytes": 5344,
+      "sha256": "69743184ec9a553ed72f7cbf3502091da4fbd3c6dc886b3d6ca75bab1ca51602"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/VideoDriveGrid.qml",
+      "bytes": 5269,
+      "sha256": "6c9d291fa1c368f1e0adfaaf82d200c4845efb321041ea6b6de6258a0be200b4"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/VideoGallery.qml",
+      "bytes": 8514,
+      "sha256": "76f68b049ad49e087291d023baf866279ce61275e2a3dcd477112a189de6f1ba"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/VideoItemSessionAdapter.qml",
+      "bytes": 8218,
+      "sha256": "78dd1967fdedffcc0950c3829855524328e53be9424e536462ce6fd19b28bc3d"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/VideoPlaybackControls.qml",
+      "bytes": 2853,
+      "sha256": "97deabf1cb946b3518c1f03c743595273c9f087767aab5a460bbf6a7c85e1702"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/VideoTouchTracking.qml",
+      "bytes": 12315,
+      "sha256": "75658ea40732b4dc46d827670c1c29557e7744d3c806f16e27780c7a23074c04"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/X2VControlScreenViewModel.qml",
+      "bytes": 486,
+      "sha256": "6072e192218b71abe53ec5097a037b3f818dbc61be4add0963695172571c3392"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/X2VLiveViewImage.qml",
+      "bytes": 19590,
+      "sha256": "d6111a56b4b1478be6c04e42a449a1720176e51bd3bde9a64a6ca24b7ce4dfbe"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/X2VLiveViewOverlay.qml",
+      "bytes": 66249,
+      "sha256": "d2152974e47e75fd13f72317136a335d8f818c52864fa2612a030a188a4303b2"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/X2VLiveviewViewModel.qml",
+      "bytes": 4602,
+      "sha256": "340bae3a3affa50138924e68ccd9c3c34ca2d0bcf7792f7dd0f1912f157ec88c"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/X2VMainContent.qml",
+      "bytes": 29091,
+      "sha256": "e2881b4410f36c71e63be8a338ff5b92ec5c872c502ce3e172423200bb887fe0"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/X2VMainViewModel.qml",
+      "bytes": 7724,
+      "sha256": "a12c157828cca436e61ff9cb06e68fdddaa9467a19d9142a61b6bf0056e8f5b9"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/X2VStateMachineViewModel.qml",
+      "bytes": 1076,
+      "sha256": "c6ffdc1ff9b8c9329683d1cc10d8105270283f17e2d4b5180b2579336d7d827d"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-b/main.qml",
+      "bytes": 59208,
+      "sha256": "c92f3af0d23b9e42b4617cb8fc8ec9606fec4d43d6b07a2a0998c441a58da509"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/BodyKeys.qml",
+      "bytes": 5421,
+      "sha256": "68cf4ae8be1137df52820195ef0a2d343f3fb9f7f501355acee3554c46f374a0"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/Catalog.js",
+      "bytes": 2325,
+      "sha256": "8691ffd9ff44dfbc7e288eb79bf3810512e024a1bdef88c739badc6f68606d25"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/DriveAttach.qml",
+      "bytes": 2568,
+      "sha256": "c4bd62b47749b8f4951e4040ed8fb4f6426a291aeb8b8702ab5822f36f0fcfd1"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/ExperimentalMenuEntry.qml",
+      "bytes": 925,
+      "sha256": "3fe2c6ddf52df8bced6f3a3158e4af88fa99f73e1c3164285ad2fe0cf695a7a3"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/ExperimentalVideoSettings.qml",
+      "bytes": 9151,
+      "sha256": "0d8fc33199f4a88edc032dda207673fd02ac4d6577bdc5023cd3ff8c9c5b3959"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/ExperimentalVideoUi.qml",
+      "bytes": 4792,
+      "sha256": "e5ea6d0b8dd2487b70b8b1bf806a91429056818bbfe0cfb71e32cf9ffbbb6fcc"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/ExposureAssistData.js",
+      "bytes": 2530,
+      "sha256": "90e00c22b5916a9091d639947c4f69aafe1a8644d6d80dda47d7768d1da93249"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/ExposureAssistOverlay.qml",
+      "bytes": 8108,
+      "sha256": "c176c66c486feb42ceb11fd6b0fc63c8da75f2f268af9d74e1da36d4eba5a33a"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/ExposureModeChange.js",
+      "bytes": 1130,
+      "sha256": "ecca03572365cbf4f6bc52219e7cc55001fe042a5b040406d6386b3b73872252"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/ExposureTouchTabs.qml",
+      "bytes": 7976,
+      "sha256": "4655c5d1e216e606f9593221a0e4c27401708fa39368ff44f050fdaf45576360"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/FileRequests.js",
+      "bytes": 1633,
+      "sha256": "4e508668cdaf02badd903e8f0262edc4f85fdd5cf42190260c892e2c2e62b795"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/ModeTransitionGate.js",
+      "bytes": 1349,
+      "sha256": "a80c579d736c9761c00b4b059383e9e6815fa47ed667ef765bb3fe53faa84c9b"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/ModeTransitionOverlay.qml",
+      "bytes": 2018,
+      "sha256": "6254b7c8af3531a0815e8e8b56a55adb55ffe2982e8ab73e4a8d23468013fd2f"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/PRODUCT_GUI.installed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/PlaybackSession.qml",
+      "bytes": 5365,
+      "sha256": "e5a4b55065b2a099b22995d0a7ee82c7a84a0eec0cd44d0ab7ed292d96253370"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/PrrFrameSurface.qml",
+      "bytes": 5084,
+      "sha256": "42f8d18e4303d2ddef380b3f191edd627f6ccaedc3edc3f740409020532ec9b2"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/RecordingOverlay.qml",
+      "bytes": 3646,
+      "sha256": "79adcfa46ca9bd32acd985f11c04ff4b897618d0c5766daceeddb138e1e7c494"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/RecordingProfiles.qml",
+      "bytes": 5278,
+      "sha256": "a0ee78a15f626db8b043869eef0ece260396ae0dd9f5f6e69a5ff6953229dc2a"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/TouchTrackingController.js",
+      "bytes": 9470,
+      "sha256": "c307c0f1533740998994b4bd36e932843a53bbb1f63740e7c40a1f1a17b8f8df"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/TrackingIndicator.qml",
+      "bytes": 5344,
+      "sha256": "69743184ec9a553ed72f7cbf3502091da4fbd3c6dc886b3d6ca75bab1ca51602"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/VideoDriveGrid.qml",
+      "bytes": 5269,
+      "sha256": "6c9d291fa1c368f1e0adfaaf82d200c4845efb321041ea6b6de6258a0be200b4"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/VideoGallery.qml",
+      "bytes": 8514,
+      "sha256": "76f68b049ad49e087291d023baf866279ce61275e2a3dcd477112a189de6f1ba"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/VideoItemSessionAdapter.qml",
+      "bytes": 8218,
+      "sha256": "78dd1967fdedffcc0950c3829855524328e53be9424e536462ce6fd19b28bc3d"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/VideoPlaybackControls.qml",
+      "bytes": 2853,
+      "sha256": "97deabf1cb946b3518c1f03c743595273c9f087767aab5a460bbf6a7c85e1702"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/VideoTouchTracking.qml",
+      "bytes": 12315,
+      "sha256": "75658ea40732b4dc46d827670c1c29557e7744d3c806f16e27780c7a23074c04"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/X2VControlScreenViewModel.qml",
+      "bytes": 486,
+      "sha256": "6072e192218b71abe53ec5097a037b3f818dbc61be4add0963695172571c3392"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/X2VLiveViewImage.qml",
+      "bytes": 19590,
+      "sha256": "d6111a56b4b1478be6c04e42a449a1720176e51bd3bde9a64a6ca24b7ce4dfbe"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/X2VLiveViewOverlay.qml",
+      "bytes": 66249,
+      "sha256": "d2152974e47e75fd13f72317136a335d8f818c52864fa2612a030a188a4303b2"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/X2VLiveviewViewModel.qml",
+      "bytes": 4602,
+      "sha256": "340bae3a3affa50138924e68ccd9c3c34ca2d0bcf7792f7dd0f1912f157ec88c"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/X2VMainContent.qml",
+      "bytes": 29091,
+      "sha256": "e2881b4410f36c71e63be8a338ff5b92ec5c872c502ce3e172423200bb887fe0"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/X2VMainViewModel.qml",
+      "bytes": 7724,
+      "sha256": "a12c157828cca436e61ff9cb06e68fdddaa9467a19d9142a61b6bf0056e8f5b9"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/X2VStateMachineViewModel.qml",
+      "bytes": 1076,
+      "sha256": "c6ffdc1ff9b8c9329683d1cc10d8105270283f17e2d4b5180b2579336d7d827d"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-g/main.qml",
+      "bytes": 59703,
+      "sha256": "9d4d12dc2433b76cf980cd9ba2097b2ae3ab7b72b543f96d21a21a72cec4e8eb"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/iq/hb722_reference_20261110c.bin",
+      "bytes": 8405400,
+      "sha256": "c3332f46040ba29098abe520076bc511df78ee58238ba1c72f485af20c2e985d"
+    },
+    {
+      "dest": "/blackbox/x2v-touch-tracking-20261111-memory-g-trial/imx861bqr_hb722.conf",
+      "bytes": 138349,
+      "sha256": "0e3afa43b9510ea10d05a528fc75f8cef47bb46b21199c41661de7682279709e"
+    },
+    {
+      "dest": "/blackbox/x2v-touch-tracking-20261111-memory-g-trial/imx861bqr_hb722.sp",
+      "bytes": 103154,
+      "sha256": "631afbb11aba2252a638b7411cca59646221e1e86501da5bcfabdbb638f78dd8"
+    },
+    {
+      "dest": "/blackbox/x2v-touch-tracking-20261111-terminal-loss-trial/imx861bqr_hb722.conf",
+      "bytes": 138349,
+      "sha256": "0e3afa43b9510ea10d05a528fc75f8cef47bb46b21199c41661de7682279709e"
+    },
+    {
+      "dest": "/blackbox/x2v-touch-tracking-20261111-terminal-loss-trial/imx861bqr_hb722.sp",
+      "bytes": 103154,
+      "sha256": "631afbb11aba2252a638b7411cca59646221e1e86501da5bcfabdbb638f78dd8"
+    },
+    {
+      "dest": "/blackbox/x2v-touch-tracking-20261113-aecache-c-trial/imx861bqr_hb722.conf",
+      "bytes": 138349,
+      "sha256": "0e3afa43b9510ea10d05a528fc75f8cef47bb46b21199c41661de7682279709e"
+    },
+    {
+      "dest": "/blackbox/x2v-touch-tracking-20261113-aecache-c-trial/imx861bqr_hb722.sp",
+      "bytes": 103154,
+      "sha256": "631afbb11aba2252a638b7411cca59646221e1e86501da5bcfabdbb638f78dd8"
+    },
+    {
+      "dest": "/system/bin/x2v_prefsync_20261113a",
+      "bytes": 24400,
+      "sha256": "cfa29b2f815fd282f1410c1af167b2a244ba0dfa550233475c1b8cf712cfb330"
+    },
+    {
+      "dest": "/system/bin/x2v_prefsync_20261113b",
+      "bytes": 24896,
+      "sha256": "62901af6a1e4e77a4b77f9d66f3f3597b7381517f1fd56502b5e47eea426f6a8"
+    },
+    {
+      "dest": "/system/bin/x2v_prr_play_20261110a",
+      "bytes": 24536,
+      "sha256": "23d45f34790c02132231f40f775cd214e4a8cad613694aa334457e61291b2937"
+    },
+    {
+      "dest": "/system/etc/x2v/video-afc-watch_20261110h.sh",
+      "bytes": 4075,
+      "sha256": "7a0561000815ebfaeb421e55446aab34ce4e66dfa33d0755683d11c6e9caf5ba"
+    },
+    {
+      "dest": "/system/etc/x2v/video-afc-watch_20261111y.sh",
+      "bytes": 7750,
+      "sha256": "c449dc72f112f5763f5a67a7e0ed9f9f32b33e05b83cb8a90188c13daf8d5b0c"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_product_boot_20261110g.sh",
+      "bytes": 31027,
+      "sha256": "078cdb4dca9247adf469b548171bac36fadf63612a6c2cae0505a6a6c71f807a"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_product_boot_20261111a.sh",
+      "bytes": 32298,
+      "sha256": "ad9520cec71aa4fff75b09ba7fb3da1f149c2141c60d30135b181ac42d957bd3"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_product_boot_20261111b.sh",
+      "bytes": 32300,
+      "sha256": "37d68c41d8607a37536cec1f1f5dde1bbe458d4e3a9cc8f58860d393cdfb06c4"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_product_boot_20261111g.sh",
+      "bytes": 32300,
+      "sha256": "028464556a4d93d9b8e84dd1b8168de9838a5b4bc74da7e1dc81839fe642af54"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_product_boot_20261113a.sh",
+      "bytes": 1940,
+      "sha256": "27ebc475fa22a234f0409dd147bf43387ef77ccc77cc12eccf8e9ff003c5faeb"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_product_boot_20261113e.sh",
+      "bytes": 1944,
+      "sha256": "ca004b7f308cb3ba2ee2f5d916421ccd69732227ce8914231f60b54797a95587"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_video_session_20261110g.sh",
+      "bytes": 20117,
+      "sha256": "7b920f4032f28168cab95d41cf02736663fb9bbf9e3ff43850571c64caca283f"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_video_session_20261111a.sh",
+      "bytes": 21610,
+      "sha256": "cb1220c9026256a780c669b85e5f4b9b672d921c19ee9f9f6ae8038129743760"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_video_session_20261111b.sh",
+      "bytes": 22966,
+      "sha256": "b30f0bed0db298749ac0a9b9fba814202bf0298580dac6458f837496e09ab456"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_video_session_20261111g.sh",
+      "bytes": 22956,
+      "sha256": "bc5d3894d0d9e4347e623f40cf951cefbd89366957497df535d42dff3a5e4171"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_video_session_20261113e.sh",
+      "bytes": 26723,
+      "sha256": "45730576948b18549dad84f9b36c6a1980c55e30022d7762712bb1085c492695"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_video_supervisor_20261113e.sh",
+      "bytes": 32308,
+      "sha256": "b81734c99642112bf748ed0bf945be5f844d47a140820e29d0242dbef14fe57c"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_vot_preference_20261113a.sh",
+      "bytes": 2568,
+      "sha256": "36ca265182519ef3ba57f44febe7e9968fd753a44eaa2cb516f20ed33255e481"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_vot_preference_20261113b.sh",
+      "bytes": 2568,
+      "sha256": "c11ac5ee82086aa26b572078dedc603b4e753c10918f6c65e55444f8d167570d"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_vot_preference_daemon_20261113a.sh",
+      "bytes": 1266,
+      "sha256": "fb22a7ae1b062382dac6029ef2180713ef180c0b144f14582654a7b9b38f0498"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_vot_preference_daemon_20261113b.sh",
+      "bytes": 1372,
+      "sha256": "98b6f260d276e03de494e663517d4be6b3bdc4e33807d7964a2cf9ce9fc06d1e"
+    },
+    {
+      "dest": "/system/lib64/libx2v_gui_handoff_20261110h.so",
+      "bytes": 11992,
+      "sha256": "555935d781e8d96ef89a398ad40ef520182697555ea122a3c403865b1a8e7e59"
+    },
+    {
+      "dest": "/system/lib64/libx2v_gui_tracking_20261111b.so",
+      "bytes": 12032,
+      "sha256": "17d1dda1e2074bfe9dedafce9455bc8c35853703a1ed4a1df3c867eddc634a00"
+    },
+    {
+      "dest": "/system/lib64/libx2v_gui_tracking_20261111g.so",
+      "bytes": 12024,
+      "sha256": "534af926e7ab912d584d2fe6451247495b4fbb7514a3b5aae5549bddedb5a1f7"
+    },
+    {
+      "dest": "/system/lib64/libx2v_gui_tracking_20261113e.so",
+      "bytes": 12056,
+      "sha256": "8dfce4a283d392d7d6f96cc8f320213f2bedd6e9cc48db56d32cc3a463ec9945"
+    },
+    {
+      "dest": "/system/lib64/libx2v_mfguard_20261111mfi.so",
+      "bytes": 7112,
+      "sha256": "4540b51b198e9615ccdb1cf67ebb6fb1b5d6e212a19a3b2cd208d87caaf6e1a7"
+    },
+    {
+      "dest": "/system/lib64/libx2v_tools24_20261110f.so",
+      "bytes": 168768,
+      "sha256": "1a266a8cac783749728213c637a10adccdac34cecb351c8c3b456d487132b037"
+    },
+    {
+      "dest": "/system/lib64/libx2v_tools25_20261110g.so",
+      "bytes": 169992,
+      "sha256": "557cb6e4042e236d51492be782ba238435f9de73043f06bdbe081390790bd35e"
+    },
+    {
+      "dest": "/system/lib64/libx2v_tools30_20261110f.so",
+      "bytes": 169720,
+      "sha256": "a06f07d3e21f6e89b44f1351ad155f2641de4aff38662361774c8ce4a74cfe62"
+    },
+    {
+      "dest": "/system/lib64/libx2v_vot24_aecache_20261113c.so",
+      "bytes": 178112,
+      "sha256": "5d25b9414f4faf04414879a63c149751a72160be1bd0a991c8423da8bfaaa1c3"
+    },
+    {
+      "dest": "/system/lib64/libx2v_vot24_bfmcache_20261111ab_trial.so",
+      "bytes": 178344,
+      "sha256": "b4adecf583e57aa6db49f4247647c337aaf1cc52d5899f6d1870a354237b5abf"
+    },
+    {
+      "dest": "/system/lib64/libx2v_vot_observer_20261111g_trial.so",
+      "bytes": 15696,
+      "sha256": "5302c43d7c273b63def13dfc955bcd9affbe4d2b40b51920db0e461a8f2ba857"
+    },
+    {
+      "dest": "/system/lib64/libx2v_vot25_20261113g.so",
+      "bytes": 178080,
+      "sha256": "6ec5154f25da058d31baa713b281e6cc49be7cba5d8e9aa91343af38fc69b21f"
+    },
+    {
+      "dest": "/blackbox/x2v-vot-rates-20261113g/25/imx861bqr_hb722.sp",
+      "bytes": 103154,
+      "sha256": "631afbb11aba2252a638b7411cca59646221e1e86501da5bcfabdbb638f78dd8"
+    },
+    {
+      "dest": "/blackbox/x2v-vot-rates-20261113g/25/imx861bqr_hb722.conf",
+      "bytes": 138349,
+      "sha256": "464ad230cf6e197e303a125656521e065bbfe40f3520e0d41e639530174e4434"
+    },
+    {
+      "dest": "/system/lib64/libx2v_vot30_20261113g.so",
+      "bytes": 177824,
+      "sha256": "dd15ab34661608a1f08ed4814e5fb80c73abdecbda4097abac6d31d3473beb10"
+    },
+    {
+      "dest": "/blackbox/x2v-vot-rates-20261113g/30/imx861bqr_hb722.sp",
+      "bytes": 103154,
+      "sha256": "631afbb11aba2252a638b7411cca59646221e1e86501da5bcfabdbb638f78dd8"
+    },
+    {
+      "dest": "/blackbox/x2v-vot-rates-20261113g/30/imx861bqr_hb722.conf",
+      "bytes": 138349,
+      "sha256": "b6ccda058a0d8f31dfde9db3d6ae2c6610f766d17f677ace1f9c74b7cbfb5992"
+    },
+    {
+      "dest": "/system/lib64/libx2v_mfguard_rates_20261113g.so",
+      "bytes": 7256,
+      "sha256": "2becae4b647765209f97cd7cc64fee7bb83cfb1def5d848cb783b9d72327e25c"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_vot_preference_daemon_20261113f.sh",
+      "bytes": 1372,
+      "sha256": "2ae7cc3c2f7d152b72ffe0cafcf21df968e7e95b6939f39f7bf90c0e3abab910"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_video_session_rates_20261113g.sh",
+      "bytes": 27558,
+      "sha256": "e893a0a4e7570bfbb0b5d022275fed03d4d303d717783c2a7a1fa24f9a935d0b"
+    },
+    {
+      "dest": "/blackbox/x2v-vot-rates-20261113g/supervisor-temporary.sh",
+      "bytes": 32314,
+      "sha256": "4022d11f1da1b55e87eb7f2625c42b58aaa6a58d90933d034f733ad07a4bb0a3"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_video_session_rates_20261116h.sh",
+      "bytes": 27986,
+      "sha256": "90066eb835179133906b44437b54b44ffc0b733685ca421255532da8563fb93f"
+    },
+    {
+      "dest": "/blackbox/x2v-vot-rates-20261116h/supervisor.sh",
+      "bytes": 32314,
+      "sha256": "8b3cf850aa8f55a1d6c1a05c613cee706a85de2b8391c569e65458ea27a516be"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_product_boot_20261116a.sh",
+      "bytes": 1944,
+      "sha256": "a805a0ab00b304be9d63921800901e8e32e004a26ca4212805edbaf58f62dfec"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_video_supervisor_20261116a.sh",
+      "bytes": 32314,
+      "sha256": "8b3cf850aa8f55a1d6c1a05c613cee706a85de2b8391c569e65458ea27a516be"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/X2VLiveViewImage.qml",
+      "bytes": 19590,
+      "sha256": "d6111a56b4b1478be6c04e42a449a1720176e51bd3bde9a64a6ca24b7ce4dfbe"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/ExposureModeChange.js",
+      "bytes": 1130,
+      "sha256": "ecca03572365cbf4f6bc52219e7cc55001fe042a5b040406d6386b3b73872252"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/RecordingOverlay.qml",
+      "bytes": 3646,
+      "sha256": "79adcfa46ca9bd32acd985f11c04ff4b897618d0c5766daceeddb138e1e7c494"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/RecordingProfiles.qml",
+      "bytes": 5278,
+      "sha256": "a0ee78a15f626db8b043869eef0ece260396ae0dd9f5f6e69a5ff6953229dc2a"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/TrackingIndicator.qml",
+      "bytes": 5344,
+      "sha256": "69743184ec9a553ed72f7cbf3502091da4fbd3c6dc886b3d6ca75bab1ca51602"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/VideoGallery.qml",
+      "bytes": 8514,
+      "sha256": "76f68b049ad49e087291d023baf866279ce61275e2a3dcd477112a189de6f1ba"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/PreferenceHook.js",
+      "bytes": 836,
+      "sha256": "39c9d02ba77a0dc27b765ec34b555cec34d41255078e9ba76c309a063d14c72d"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/ExperimentalMenuEntry.qml",
+      "bytes": 1078,
+      "sha256": "4c8f99aea4e44c90ab047c15149d83266acfd061275fb5835098967714268ca8"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/X2VLiveviewViewModel.qml",
+      "bytes": 4602,
+      "sha256": "340bae3a3affa50138924e68ccd9c3c34ca2d0bcf7792f7dd0f1912f157ec88c"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/X2VStateMachineViewModel.qml",
+      "bytes": 1076,
+      "sha256": "c6ffdc1ff9b8c9329683d1cc10d8105270283f17e2d4b5180b2579336d7d827d"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/VideoItemSessionAdapter.qml",
+      "bytes": 8218,
+      "sha256": "78dd1967fdedffcc0950c3829855524328e53be9424e536462ce6fd19b28bc3d"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/Catalog.js",
+      "bytes": 2325,
+      "sha256": "8691ffd9ff44dfbc7e288eb79bf3810512e024a1bdef88c739badc6f68606d25"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/X2VMainContent.qml",
+      "bytes": 29091,
+      "sha256": "e2881b4410f36c71e63be8a338ff5b92ec5c872c502ce3e172423200bb887fe0"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/VideoDriveGrid.qml",
+      "bytes": 9244,
+      "sha256": "510a5981398c652be27bcf55d3caf322ba90957c023388e49874f6f538ff4bec"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/TouchTrackingController.js",
+      "bytes": 16832,
+      "sha256": "2d645e2045ff9604931a371e24884f0fff742a6bd586a009bd78e6cd9cb25bb9"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/VideoPlaybackControls.qml",
+      "bytes": 2853,
+      "sha256": "97deabf1cb946b3518c1f03c743595273c9f087767aab5a460bbf6a7c85e1702"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/main.qml",
+      "bytes": 61330,
+      "sha256": "00821074809aaacabef2e5f5489d6449cb706ffdd4aaf33fe2ad1d5ce9b9827f"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/ModeTransitionGate.js",
+      "bytes": 1349,
+      "sha256": "a80c579d736c9761c00b4b059383e9e6815fa47ed667ef765bb3fe53faa84c9b"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/DriveAttach.qml",
+      "bytes": 3407,
+      "sha256": "05eb9a1a9cf92933915bc95cd462a240a48b377b03dcaa26ea3377630af6cb74"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/ModeTransitionOverlay.qml",
+      "bytes": 2018,
+      "sha256": "6254b7c8af3531a0815e8e8b56a55adb55ffe2982e8ab73e4a8d23468013fd2f"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/X2VLiveViewOverlay.qml",
+      "bytes": 66249,
+      "sha256": "d2152974e47e75fd13f72317136a335d8f818c52864fa2612a030a188a4303b2"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/PrrFrameSurface.qml",
+      "bytes": 5084,
+      "sha256": "42f8d18e4303d2ddef380b3f191edd627f6ccaedc3edc3f740409020532ec9b2"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/FileRequests.js",
+      "bytes": 1633,
+      "sha256": "4e508668cdaf02badd903e8f0262edc4f85fdd5cf42190260c892e2c2e62b795"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/ExposureTouchTabs.qml",
+      "bytes": 12628,
+      "sha256": "a1eaa88cb694784200866d0b2830a3c012486496661fb0a50735330702448ffc"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/PlaybackSession.qml",
+      "bytes": 5365,
+      "sha256": "e5a4b55065b2a099b22995d0a7ee82c7a84a0eec0cd44d0ab7ed292d96253370"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/BodyKeys.qml",
+      "bytes": 5652,
+      "sha256": "12daf3d525d3276b894d747e0afb519969e89256db2531c8f6c1357bebf9ea92"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/X2VControlScreenViewModel.qml",
+      "bytes": 486,
+      "sha256": "6072e192218b71abe53ec5097a037b3f818dbc61be4add0963695172571c3392"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/ExperimentalVideoUi.qml",
+      "bytes": 4792,
+      "sha256": "e5ea6d0b8dd2487b70b8b1bf806a91429056818bbfe0cfb71e32cf9ffbbb6fcc"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/ExposureAssistData.js",
+      "bytes": 3946,
+      "sha256": "fe85b0390dbc85973b2ff752365881093e536dab7aa42aa68af2ea9c43f89b0b"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/X2VMainViewModel.qml",
+      "bytes": 7724,
+      "sha256": "a12c157828cca436e61ff9cb06e68fdddaa9467a19d9142a61b6bf0056e8f5b9"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/VideoTouchTracking.qml",
+      "bytes": 18174,
+      "sha256": "8914be67bd4bc2fe6ba70c55da2d622072b15c251d4c49d6598065286e8b2b4d"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/ShutterCounter.js",
+      "bytes": 1149,
+      "sha256": "00a94774637ffef23bf11fc52f2d4aa9a14b979657c0f022840f706ae12a493d"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/ExposureAssistOverlay.qml",
+      "bytes": 8352,
+      "sha256": "518ab30f77f0d49761db4a14dcb0623675bb20858942bb09728c11b6c1c69945"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/ExperimentalVideoSettings.qml",
+      "bytes": 9151,
+      "sha256": "0d8fc33199f4a88edc032dda207673fd02ac4d6577bdc5023cd3ff8c9c5b3959"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/PRODUCT_GUI.installed",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/assets/x2v_drive_video.png",
+      "bytes": 832,
+      "sha256": "a6fa4c9c4463a8b4745389493f5b8a0a00d6c610e99afdd22f857a5bc3a9d2f5"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/assets/x2v_drive_video.svg",
+      "bytes": 321,
+      "sha256": "8a6ee2f83cd2ba7b6e69a2a3580f953740b94b1434cd0e0eeb434f3598197c2b"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/assets/x2v_experimental.png",
+      "bytes": 1356,
+      "sha256": "1319770357465ffadd5265ef7a4b04015c6f78e8a9be3a14d566ddcc856e7a45"
+    },
+    {
+      "dest": "/blackbox/x2v-native-20261011/gui-tracking-20261116b/assets/x2v_experimental.svg",
+      "bytes": 311,
+      "sha256": "9402c1abf30a33199f5d439b6d8b9bd7f0404099afb21c2f4f1bf55b0b53e127"
+    },
+    {
+      "dest": "/system/lib64/libx2v_mfguard_meter_20261116b.so",
+      "bytes": 9712,
+      "sha256": "8c7dbd596d8a58a69b9b5003cb54d5984ce89e0a5b76c0ccf1673bddbb19abe2"
+    },
+    {
+      "dest": "/system/lib64/libx2v_gui_meter_20261116b.so",
+      "bytes": 12056,
+      "sha256": "d4ce904348dd3ef65259d39bfb9a7136c06e0fb67e432f302bd8636804efc68a"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_video_session_20261116b.sh",
+      "bytes": 27986,
+      "sha256": "bc9a46cdb38c501d827fa05047ce51a40de6a021954542c363fd20dfa9828351"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_video_supervisor_20261116b.sh",
+      "bytes": 32305,
+      "sha256": "d66d0a1e889db93d7165d1b62d12aec2b53bf0245d8cf0e6a7520c31cdc5c0d0"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_product_boot_20261116b.sh",
+      "bytes": 1944,
+      "sha256": "967b73c3f21d9f54be52b13212a0394a59cb175701d239287f284f87977160fe"
+    },
+    {
+      "dest": "/system/lib64/libx2v_vot24_meta_20261116c.so",
+      "bytes": 184000,
+      "sha256": "4db535fe840a5a270d0e7881dde2f5ab173f5d347ecb4300fc762705a7dfa3f9"
+    },
+    {
+      "dest": "/system/lib64/libx2v_vot25_meta_20261116c.so",
+      "bytes": 183968,
+      "sha256": "48e8384c35e6ab7e37eec95d831fc917bbd47bd75a07ca0eaf632faef4f975fe"
+    },
+    {
+      "dest": "/system/lib64/libx2v_vot30_meta_20261116c.so",
+      "bytes": 183696,
+      "sha256": "4991dde8f75371ca147c35352afdd61473c19d1f5c9bbc4b1190f021510dbe6b"
+    },
+    {
+      "dest": "/system/lib64/libx2v_mfguard_meta_20261116c.so",
+      "bytes": 10208,
+      "sha256": "c4d064e4eab9097a74d360a6cccd45314fc2156cac2638415e456ee1631d3f04"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_video_session_20261116c.sh",
+      "bytes": 27992,
+      "sha256": "fb0573daf647c332015cddce265de5275bf8e230a424aafeb885b4812fc427d9"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_video_supervisor_20261116c.sh",
+      "bytes": 32305,
+      "sha256": "7e2ceee744b7b4c4bc5e4fb5eda399124065946815940f2635d45b4395a4b009"
+    },
+    {
+      "dest": "/system/etc/x2v/x2v_product_boot_20261116c.sh",
+      "bytes": 1944,
+      "sha256": "8b9409420d68a3de0ecae8e99374f90da1b423c2750be9a679682a537d5b2716"
+    }
+  ],
+  "permanent_supervisor_byte_identical_to_temporary": true,
+  "preference_quiet_read_fix": true,
+  "bounded_preference_drain": true,
+  "device_evidence": {
+    "directory": "local-verification/vot-rates-20261116",
+    "mode_transitions": {
+      "h-switch-25-to-24.json": {
+        "complete": true,
+        "elapsed_seconds": 22.559,
+        "profile": "raw_3920_2946_24",
+        "mode": "video",
+        "photo_ready": false
+      },
+      "h-switch-24-to-25.json": {
+        "complete": true,
+        "elapsed_seconds": 22.581,
+        "profile": "raw_3920_2946_25",
+        "mode": "video",
+        "photo_ready": false
+      },
+      "h-switch-25-to-30.json": {
+        "complete": true,
+        "elapsed_seconds": 23.302,
+        "profile": "raw_3920_2946_30",
+        "mode": "video",
+        "photo_ready": false
+      },
+      "h-exit-30-to-photo.json": {
+        "complete": true,
+        "elapsed_seconds": 10.108,
+        "profile": "raw_3920_2946_30",
+        "mode": "photo",
+        "photo_ready": true
+      }
+    },
+    "25_recording_timing": "local-verification/vot-rates-20261116/h-record25-20261116/frame-timing.json",
+    "30_recording_timing": "local-verification/vot-rates-20261116/smoke-30/frame-timing.json",
+    "temporary_supervisor": "/blackbox/x2v-vot-rates-20261116h/supervisor.sh",
+    "temporary_boot_id": "6e3513c6-8594-4dd4-acd7-9fbd54bdc730"
+  },
+  "publication_ready": true,
+  "reviewed_at": "2026-11-16T17:11:15.676775+08:00",
+  "recording_evidence": {
+    "25": {
+      "frames": 162,
+      "first_second": {
+        "second": 0,
+        "seen": 24,
+        "dropped": 0,
+        "source_gaps": 1,
+        "pre_us_mean": 30938.4,
+        "pre_us_max": 100900
+      },
+      "steady_full_seconds": [
+        {
+          "second": 1,
+          "seen": 25,
+          "dropped": 0,
+          "source_gaps": 0,
+          "pre_us_mean": 25640.9,
+          "pre_us_max": 38067
+        },
+        {
+          "second": 2,
+          "seen": 25,
+          "dropped": 0,
+          "source_gaps": 0,
+          "pre_us_mean": 23691.9,
+          "pre_us_max": 41107
+        },
+        {
+          "second": 3,
+          "seen": 25,
+          "dropped": 0,
+          "source_gaps": 0,
+          "pre_us_mean": 22213.6,
+          "pre_us_max": 32796
+        },
+        {
+          "second": 4,
+          "seen": 25,
+          "dropped": 0,
+          "source_gaps": 0,
+          "pre_us_mean": 21631.6,
+          "pre_us_max": 29149
+        },
+        {
+          "second": 5,
+          "seen": 25,
+          "dropped": 0,
+          "source_gaps": 0,
+          "pre_us_mean": 24993.0,
+          "pre_us_max": 48084
+        }
+      ],
+      "acceptance": "One first-second source gap accepted under user instruction; no steady source gaps during measured five seconds"
+    },
+    "30": {
+      "frames": 171,
+      "steady_full_seconds": [
+        {
+          "second": 0,
+          "seen": 30,
+          "dropped": 0,
+          "source_gaps": 0,
+          "pre_us_mean": 19646.3,
+          "pre_us_max": 33308
+        },
+        {
+          "second": 1,
+          "seen": 30,
+          "dropped": 0,
+          "source_gaps": 0,
+          "pre_us_mean": 20368.3,
+          "pre_us_max": 36220
+        },
+        {
+          "second": 2,
+          "seen": 30,
+          "dropped": 0,
+          "source_gaps": 0,
+          "pre_us_mean": 20746.1,
+          "pre_us_max": 36986
+        },
+        {
+          "second": 3,
+          "seen": 30,
+          "dropped": 0,
+          "source_gaps": 0,
+          "pre_us_mean": 22269.8,
+          "pre_us_max": 40105
+        },
+        {
+          "second": 4,
+          "seen": 30,
+          "dropped": 0,
+          "source_gaps": 0,
+          "pre_us_mean": 20902.5,
+          "pre_us_max": 33354
+        }
+      ],
+      "acceptance": "No source gaps or application drops in this short sample"
+    },
+    "timing_source": "Native frame +0x30 source timestamp; not synthesized MOV PTS"
+  },
+  "known_limits": [
+    "30fps optical moving-target acceptance remains pending",
+    "Normal frame-rate switching still takes about 22-23 seconds",
+    "Long-duration thermal and frame-rate stability are not inferred from short recordings",
+    "New half-press latching and A/M exposure-parity repair remain outside this release"
+  ],
+  "changed_payload": [
+    "/system/lib64/libx2v_vot24_meta_20261116c.so",
+    "/system/lib64/libx2v_vot25_meta_20261116c.so",
+    "/system/lib64/libx2v_vot30_meta_20261116c.so",
+    "/system/lib64/libx2v_mfguard_meta_20261116c.so",
+    "/system/etc/x2v/x2v_video_session_20261116c.sh",
+    "/system/etc/x2v/x2v_video_supervisor_20261116c.sh",
+    "/system/etc/x2v/x2v_product_boot_20261116c.sh"
+  ],
+  "gui_changes": [],
+  "loader_code_byte_identical_except_equal_length_GUI_prefix": true,
+  "trial_evidence": "local-verification/exposure-ui-20261116/trial-install.json",
+  "short_recording_evidence": {
+    "frames": 138,
+    "fps": 25,
+    "dropped": 0,
+    "lost": 0,
+    "gain_missing_frames": 0,
+    "error": 0,
+    "seconds": 5.582,
+    "clip": "/mnt/media_rw/ssd/X2V_RAW/X2V_PRR_20261116_181428.mov"
+  },
+  "final_gui_validation": {
+    "host": "local-verification/exposure-ui-20261116/display-check/report.json",
+    "device": "local-verification/exposure-ui-20261116/final-state.json",
+    "method": "GUI process restarted after last JS changes; no second power cycle after that JS-only correction"
+  },
+  "metadata_change": "Native exposure index, CCT, calibrated WB curve; native video ISO and native Tint in separate custom fields.",
+  "color_match_verified": false,
+  "independent_RAW_Tint_implemented": false,
+  "latest_device_validation": "local-verification/prr-metadata-20261116/install/installation.json",
+  "installed_boot": "/system/etc/x2v/x2v_product_boot_20261116c.sh",
+  "installation_evidence": "local-verification/prr-metadata-20261116/install/installation.json",
+  "system_read_only_after_install": true,
+  "cold_boot_evidence": "local-verification/prr-metadata-20261116/install/cold-boot.json",
+  "current_device_state": {
+    "mode": "video",
+    "profile_id": "raw_3920_2946_25",
+    "phase": "idle",
+    "source_pid": 8032
+  },
+  "final_health_evidence": "local-verification/prr-metadata-20261116/install/final-health.json"
+}

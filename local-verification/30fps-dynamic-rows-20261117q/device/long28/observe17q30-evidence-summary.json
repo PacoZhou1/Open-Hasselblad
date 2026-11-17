@@ -1,0 +1,592 @@
+{
+  "status": "PASS secondindependentQ28slowIOtrial/allactual30.306seconds counted/fullrollback",
+  "candidate_sha256": "045d365d4e77fe2b6ae2d09198388d03d0ca4766a5941b2016dcca822c1722f6",
+  "source_pid": 11329,
+  "actual_seconds": 30.306,
+  "frames": 907,
+  "source_density_fps": 29.9993205451903,
+  "MOV": {
+    "clip": "/mnt/media_rw/ssd/X2V_RAW/X2V_PRR_20261117_231026.mov",
+    "bytes": 2876499940,
+    "moov_bytes": 12226,
+    "samples": 907,
+    "timescale": 30000,
+    "sample_delta": 1000,
+    "declared_fps": 30.0,
+    "PTS_semantics": "constantMOVsampletimeline; separate from physicalRAWsource_us continuity"
+  },
+  "video": {
+    "schema": 1,
+    "format": "ProRes RAW",
+    "fourcc": "aprn",
+    "width": 3888,
+    "height": 2912,
+    "fps": 30,
+    "frames": 907,
+    "dropped": 0,
+    "lost": 0,
+    "seen": 907,
+    "bytes": 2876487678,
+    "seconds": 30.306,
+    "duration": 30.233,
+    "source_span_raw": 30200684,
+    "queue_max": 6368705,
+    "write_ms_max": 28,
+    "direct": 1,
+    "wb": [
+      2.4368,
+      1.604
+    ],
+    "gain_first": 1.628418,
+    "gain_last": 1.628418,
+    "gain_missing_frames": 0,
+    "capture_fault_diag": 1,
+    "raw_gap_before_id": 0,
+    "raw_gap_after_id": 0,
+    "raw_gap_before_us": 0,
+    "raw_gap_after_us": 0,
+    "prepare_ae_valid": 0,
+    "prepare_ae_video_iso": 0,
+    "prepare_ae_still_iso": 0,
+    "prepare_ae_shutter_bits": 0,
+    "prepare_failure_code": 0,
+    "prepare_failure_stage": 0,
+    "prepare_failure_frame_id": 0,
+    "prepare_failure_source_us": 0,
+    "slot_wait_count": 0,
+    "slot_wait_recovered": 0,
+    "slot_wait_timeout": 0,
+    "slot_wait_max_us": 0,
+    "copy_ms_max": 42,
+    "acq_ms_max": 0,
+    "pre_ms_max": 39,
+    "sub_ms_max": 66,
+    "harv_ms_max": 29,
+    "drop_phase": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "motion_error": 0,
+    "error": 0
+  },
+  "frame_timing": {
+    "fps": 30,
+    "window": "monotonic seconds since recording begins",
+    "buckets": [
+      {
+        "second": 0,
+        "seen": 29,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 19740.0,
+        "pre_us_max": 37068
+      },
+      {
+        "second": 1,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 19121.4,
+        "pre_us_max": 35578
+      },
+      {
+        "second": 2,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 19434.6,
+        "pre_us_max": 25671
+      },
+      {
+        "second": 3,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 19222.7,
+        "pre_us_max": 23793
+      },
+      {
+        "second": 4,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 19180.1,
+        "pre_us_max": 36351
+      },
+      {
+        "second": 5,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 19268.1,
+        "pre_us_max": 39745
+      },
+      {
+        "second": 6,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 18305.7,
+        "pre_us_max": 22526
+      },
+      {
+        "second": 7,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 18136.0,
+        "pre_us_max": 24326
+      },
+      {
+        "second": 8,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 18918.6,
+        "pre_us_max": 27785
+      },
+      {
+        "second": 9,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 18117.2,
+        "pre_us_max": 23392
+      },
+      {
+        "second": 10,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 19702.2,
+        "pre_us_max": 35956
+      },
+      {
+        "second": 11,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 18084.1,
+        "pre_us_max": 22242
+      },
+      {
+        "second": 12,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 18131.3,
+        "pre_us_max": 23192
+      },
+      {
+        "second": 13,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 18923.0,
+        "pre_us_max": 25232
+      },
+      {
+        "second": 14,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 18486.0,
+        "pre_us_max": 22026
+      },
+      {
+        "second": 15,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 18184.7,
+        "pre_us_max": 25517
+      },
+      {
+        "second": 16,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 18763.4,
+        "pre_us_max": 24753
+      },
+      {
+        "second": 17,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 18712.8,
+        "pre_us_max": 33972
+      },
+      {
+        "second": 18,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 19033.5,
+        "pre_us_max": 31679
+      },
+      {
+        "second": 19,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 17315.1,
+        "pre_us_max": 25499
+      },
+      {
+        "second": 20,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 18106.3,
+        "pre_us_max": 24834
+      },
+      {
+        "second": 21,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 18517.8,
+        "pre_us_max": 34545
+      },
+      {
+        "second": 22,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 18352.8,
+        "pre_us_max": 26932
+      },
+      {
+        "second": 23,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 18355.1,
+        "pre_us_max": 35121
+      },
+      {
+        "second": 24,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 18595.6,
+        "pre_us_max": 27003
+      },
+      {
+        "second": 25,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 19252.1,
+        "pre_us_max": 23999
+      },
+      {
+        "second": 26,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 18940.8,
+        "pre_us_max": 27647
+      },
+      {
+        "second": 27,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 18386.7,
+        "pre_us_max": 24098
+      },
+      {
+        "second": 28,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 18120.2,
+        "pre_us_max": 22928
+      },
+      {
+        "second": 29,
+        "seen": 30,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 17588.0,
+        "pre_us_max": 38015
+      },
+      {
+        "second": 30,
+        "seen": 8,
+        "dropped": 0,
+        "source_gaps": 0,
+        "pre_us_mean": 17153.9,
+        "pre_us_max": 18353
+      }
+    ]
+  },
+  "trace_validation": {
+    "status": "PASS",
+    "checks": {
+      "PIDclip_match": true,
+      "callback_full": true,
+      "callback_allcommit": true,
+      "priority_full": true,
+      "priority_allcommit": true,
+      "no_overflow": true,
+      "capacity_not_reached": true,
+      "key_match": true,
+      "indices0to906": true,
+      "IDs_mod32_contiguous": true,
+      "source_dt_no_gap": true,
+      "arrival_order": true,
+      "arrival_enable_bounds": true,
+      "prepare_rc0": true,
+      "dynamic32_schema": true,
+      "all907timing_valid": true,
+      "rows2912_everyframe": true,
+      "chunks91_everyframe": true,
+      "rows_chunks32_eachpart": true,
+      "parts_end_before_own_end": true,
+      "priority_rc_conflict0": true,
+      "applied_restored907": true,
+      "not_alreadyhigh": true,
+      "row_priority_rc0": true,
+      "pool_actual_minus8": true,
+      "all_buckets_dropgap0": true,
+      "video907clean": true,
+      "MOV907": true,
+      "both_save_rc0": true
+    },
+    "callback_header": {
+      "schema": 1,
+      "pid": 11329,
+      "clip": 1,
+      "fps": 30,
+      "clip_begin_mono_ns": 24561918388698,
+      "recording_enable_before_ns": 24561929048855,
+      "recording_disable_after_ns": 24592166606663,
+      "capacity": 1024,
+      "record_bytes": 48,
+      "reserved": 907,
+      "used": 907,
+      "committed": 907,
+      "overflow": 0,
+      "coverage_partial": false
+    },
+    "priority_header": {
+      "schema": 2,
+      "phase": "priority_and_pool_wall",
+      "row_schedule": "atomic_chunks_32",
+      "pid": 11329,
+      "clip": 1,
+      "capacity": 1024,
+      "reserved": 907,
+      "used": 907,
+      "overflow": 0,
+      "scopes": 907,
+      "read_failed": 0,
+      "apply_failed": 0,
+      "applied": 907,
+      "already_high": 0,
+      "restored": 907,
+      "restore_failed": 0,
+      "conflicts": 0,
+      "disabled": 0,
+      "boost_enabled": 1,
+      "original_nice_counts": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        907,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "pool": [
+        {
+          "part": 1,
+          "set_error": 0,
+          "read_error": 0,
+          "nice": -8
+        },
+        {
+          "part": 2,
+          "set_error": 0,
+          "read_error": 0,
+          "nice": -8
+        },
+        {
+          "part": 3,
+          "set_error": 0,
+          "read_error": 0,
+          "nice": -8
+        }
+      ]
+    },
+    "stats": {
+      "SDKprepare_us": {
+        "n": 907,
+        "mean": 21169.71334068357,
+        "p50": 20652,
+        "p95": 26230,
+        "max": 42577
+      },
+      "owner_wait_us": {
+        "n": 907,
+        "mean": 1065.5049614112459,
+        "p50": 520,
+        "p95": 3129,
+        "max": 17276
+      },
+      "part_rows": [
+        {
+          "n": 907,
+          "mean": 1352.361631753032,
+          "p50": 1312,
+          "p95": 1760,
+          "max": 2208
+        },
+        {
+          "n": 907,
+          "mean": 512.1058434399118,
+          "p50": 512,
+          "p95": 864,
+          "max": 1184
+        },
+        {
+          "n": 907,
+          "mean": 528.0176405733187,
+          "p50": 512,
+          "p95": 896,
+          "max": 1248
+        },
+        {
+          "n": 907,
+          "mean": 519.5148842337376,
+          "p50": 512,
+          "p95": 896,
+          "max": 1216
+        }
+      ],
+      "part_wall_us": [
+        {
+          "n": 907,
+          "mean": 12351.157662624035,
+          "p50": 12038,
+          "p95": 15952,
+          "max": 19037
+        },
+        {
+          "n": 907,
+          "mean": 11435.449834619625,
+          "p50": 11320,
+          "p95": 15593,
+          "max": 30638
+        },
+        {
+          "n": 907,
+          "mean": 11506.383682469681,
+          "p50": 11399,
+          "p95": 16060,
+          "max": 33911
+        },
+        {
+          "n": 907,
+          "mean": 11391.905181918411,
+          "p50": 11436,
+          "p95": 15485,
+          "max": 28351
+        }
+      ],
+      "source_dt_us": {
+        "n": 906,
+        "mean": 33334.08830022075,
+        "p50": 33333,
+        "p95": 33334,
+        "max": 33350
+      }
+    },
+    "zero_chunk_instances": 28
+  },
+  "histogramON": {
+    "captured_delta": 137,
+    "reduced_delta": 137,
+    "published_delta": 137,
+    "busy_invalid_stale_deltas": [
+      0,
+      0,
+      0
+    ],
+    "bins": 256,
+    "finite_nonnegative_bins": true
+  },
+  "host_factory_requests_during_handoff": 0,
+  "scheduler_snapshot": "NOTCOLLECTED perroot scope; firsttrialseparatepoststop snapshotretained",
+  "restoration": {
+    "runtime": "sh /system/etc/x2v/x2v_video_supervisor_20261117b.sh",
+    "original_i24_sha256": "0485436f1dc43037225929565586452ee15f0c43b7dd4790c71d793f565ec32e",
+    "q_system_file_absent": true,
+    "system_ro": true,
+    "permanentboot": "/system/etc/x2v/x2v_product_boot_20261117b.sh",
+    "source_pid": 0,
+    "profile": "raw_3920_2946_25",
+    "GUI": {
+      "t": 1794928280957,
+      "mode": "photo",
+      "stock": "liveview",
+      "session": "down",
+      "modeSwitchActive": false
+    },
+    "health": "active_error = false\nscreen_idle_timeout = 0\nsystem_state = E_SystemState_Active(1)\ntemperature_status = E_TemperatureStatus_Low(1)",
+    "keepawake": {
+      "host_pid": 2146,
+      "last_renewed_at": 1794928284.259727,
+      "last_error": null,
+      "lease_expires_at": 1794928404,
+      "renewed": true,
+      "observed_at": 1794928284.259734
+    },
+    "owner": "DEVELOPMENT activefalse",
+    "connection": "released"
+  },
+  "limits": [
+    "ExactlyoneadditionalQ28s run rootauthorized, no retry/pressure/permanentpublish.",
+    "No clippingtotarget28s; full30.306s/907recordsunder1024capacity validated.",
+    "Walltiming+rowcounts notthreadCPUtime orfullvendorcallbackend.",
+    "Two controlledshorttakes do notprove indefinitelystable30fps orfullproductregression."
+  ]
+}

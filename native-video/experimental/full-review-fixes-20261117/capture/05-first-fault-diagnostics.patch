@@ -1,0 +1,90 @@
+--- capture/01-writer-error/24/resident.c
++++ capture/24/resident.c
+@@ -268,6 +268,7 @@
+     if (ok) atomic_fetch_add(&tools_raw_total, 1);
+     if (atomic_load(&S.recording)) {
+         atomic_fetch_add(&S.seen, 1);
++        if (ok) x2v_diag_raw(u32(frame,0xb4),u64(frame,0x30),24);
+         tools_trace_seen(frame);
+         int k = -1, copy_rc = 0;
+         for (int i = 0; ok && i < SRC_SLOTS && k < 0; i++) {
+@@ -1435,16 +1436,16 @@
+     int motion_begin_error=atomic_exchange(&motion_clip_error,0);
+     if(!motion_error)motion_error=motion_begin_error;
+     fprintf(stderr,"X2V_MOTION end frames=%u error=%d\n",written,motion_error);
+-    char j[1024], st[192];
++    char j[1536], st[192];
+     int n = snprintf(j, sizeof j,
+         "{\"schema\":1,\"format\":\"ProRes RAW\",\"fourcc\":\"aprn\",\"width\":%d,\"height\":%d,\"fps\":24,"
+         "\"frames\":%u,\"dropped\":%u,\"lost\":%u,\"seen\":%u,\"bytes\":%llu,\"seconds\":%.3f,"
+         "\"duration\":%.3f,\"source_span_raw\":%llu,\"queue_max\":%llu,\"write_ms_max\":%u,\"direct\":%d,"
+-        "\"wb\":[%.4f,%.4f],\"gain_first\":%.6f,\"gain_last\":%.6f,\"gain_missing_frames\":%u,\"prepare_failure_code\":%d,\"prepare_failure_stage\":%u,\"prepare_failure_frame_id\":%u,\"prepare_failure_source_us\":%llu,%s,\"motion_error\":%d,\"error\":%d}\n",
++        "\"wb\":[%.4f,%.4f],\"gain_first\":%.6f,\"gain_last\":%.6f,\"gain_missing_frames\":%u,\"capture_fault_diag\":%d,\"raw_gap_before_id\":%u,\"raw_gap_after_id\":%u,\"raw_gap_before_us\":%llu,\"raw_gap_after_us\":%llu,\"prepare_ae_valid\":%d,\"prepare_ae_video_iso\":%u,\"prepare_ae_still_iso\":%u,\"prepare_ae_shutter_bits\":%u,\"prepare_failure_code\":%d,\"prepare_failure_stage\":%u,\"prepare_failure_frame_id\":%u,\"prepare_failure_source_us\":%llu,%s,\"motion_error\":%d,\"error\":%d}\n",
+         PRR_W, PRR_H, written, atomic_load(&S.dropped), atomic_load(&S.lost), atomic_load(&S.seen),
+         (unsigned long long)atomic_load(&S.bytes), secs, written / 24.0,
+         (unsigned long long)(atomic_load(&S.last_ts) - atomic_load(&S.first_ts)), (unsigned long long)S.qbytes_max,
+-        atomic_load(&S.write_ms_max), direct, clip_meta.wb_red, clip_meta.wb_blue, atomic_load(&S.gain_first), atomic_load(&S.gain_last), atomic_load(&S.gain_missing), atomic_load(&x2v_prepare_error),atomic_load(&x2v_prepare_stage),atomic_load(&x2v_prepare_frame),(unsigned long long)atomic_load(&x2v_prepare_source_us), stall_json(st, sizeof st), motion_error, e);
++        atomic_load(&S.write_ms_max), direct, clip_meta.wb_red, clip_meta.wb_blue, atomic_load(&S.gain_first), atomic_load(&S.gain_last), atomic_load(&S.gain_missing),X2V_CAPTURE_FAULT_DIAGNOSTICS,atomic_load(&x2v_raw_before_id),atomic_load(&x2v_raw_after_id),(unsigned long long)atomic_load(&x2v_raw_before_us),(unsigned long long)atomic_load(&x2v_raw_after_us),atomic_load(&x2v_prepare_ae_valid),x2v_prepare_ae[0],x2v_prepare_ae[1],x2v_prepare_ae[2], atomic_load(&x2v_prepare_error),atomic_load(&x2v_prepare_stage),atomic_load(&x2v_prepare_frame),(unsigned long long)atomic_load(&x2v_prepare_source_us), stall_json(st, sizeof st), motion_error, e);
+     tools_trace_save();
+     finish_clip(j, n, written, atomic_load(&S.dropped), secs, e);
+     fprintf(stderr, "X2V_RESIDENT clip_end frames=%u dropped=%u lost=%u seconds=%.2f error=%d %s\n",
+--- capture/01-writer-error/25/resident.c
++++ capture/25/resident.c
+@@ -267,6 +267,7 @@
+     if (ok) atomic_fetch_add(&tools_raw_total, 1);
+     if (atomic_load(&S.recording)) {
+         atomic_fetch_add(&S.seen, 1);
++        if (ok) x2v_diag_raw(u32(frame,0xb4),u64(frame,0x30),25);
+         tools_trace_seen(frame);
+         int k = -1, copy_rc = 0;
+         for (int i = 0; ok && i < SRC_SLOTS && k < 0; i++) {
+@@ -1434,16 +1435,16 @@
+     int motion_begin_error=atomic_exchange(&motion_clip_error,0);
+     if(!motion_error)motion_error=motion_begin_error;
+     fprintf(stderr,"X2V_MOTION end frames=%u error=%d\n",written,motion_error);
+-    char j[1024], st[192];
++    char j[1536], st[192];
+     int n = snprintf(j, sizeof j,
+         "{\"schema\":1,\"format\":\"ProRes RAW\",\"fourcc\":\"aprn\",\"width\":%d,\"height\":%d,\"fps\":25,"
+         "\"frames\":%u,\"dropped\":%u,\"lost\":%u,\"seen\":%u,\"bytes\":%llu,\"seconds\":%.3f,"
+         "\"duration\":%.3f,\"source_span_raw\":%llu,\"queue_max\":%llu,\"write_ms_max\":%u,\"direct\":%d,"
+-        "\"wb\":[%.4f,%.4f],\"gain_first\":%.6f,\"gain_last\":%.6f,\"gain_missing_frames\":%u,\"prepare_failure_code\":%d,\"prepare_failure_stage\":%u,\"prepare_failure_frame_id\":%u,\"prepare_failure_source_us\":%llu,%s,\"motion_error\":%d,\"error\":%d}\n",
++        "\"wb\":[%.4f,%.4f],\"gain_first\":%.6f,\"gain_last\":%.6f,\"gain_missing_frames\":%u,\"capture_fault_diag\":%d,\"raw_gap_before_id\":%u,\"raw_gap_after_id\":%u,\"raw_gap_before_us\":%llu,\"raw_gap_after_us\":%llu,\"prepare_ae_valid\":%d,\"prepare_ae_video_iso\":%u,\"prepare_ae_still_iso\":%u,\"prepare_ae_shutter_bits\":%u,\"prepare_failure_code\":%d,\"prepare_failure_stage\":%u,\"prepare_failure_frame_id\":%u,\"prepare_failure_source_us\":%llu,%s,\"motion_error\":%d,\"error\":%d}\n",
+         PRR_W, PRR_H, written, atomic_load(&S.dropped), atomic_load(&S.lost), atomic_load(&S.seen),
+         (unsigned long long)atomic_load(&S.bytes), secs, written / 25.0,
+         (unsigned long long)(atomic_load(&S.last_ts) - atomic_load(&S.first_ts)), (unsigned long long)S.qbytes_max,
+-        atomic_load(&S.write_ms_max), direct, clip_meta.wb_red, clip_meta.wb_blue, atomic_load(&S.gain_first), atomic_load(&S.gain_last), atomic_load(&S.gain_missing), atomic_load(&x2v_prepare_error),atomic_load(&x2v_prepare_stage),atomic_load(&x2v_prepare_frame),(unsigned long long)atomic_load(&x2v_prepare_source_us), stall_json(st, sizeof st), motion_error, e);
++        atomic_load(&S.write_ms_max), direct, clip_meta.wb_red, clip_meta.wb_blue, atomic_load(&S.gain_first), atomic_load(&S.gain_last), atomic_load(&S.gain_missing),X2V_CAPTURE_FAULT_DIAGNOSTICS,atomic_load(&x2v_raw_before_id),atomic_load(&x2v_raw_after_id),(unsigned long long)atomic_load(&x2v_raw_before_us),(unsigned long long)atomic_load(&x2v_raw_after_us),atomic_load(&x2v_prepare_ae_valid),x2v_prepare_ae[0],x2v_prepare_ae[1],x2v_prepare_ae[2], atomic_load(&x2v_prepare_error),atomic_load(&x2v_prepare_stage),atomic_load(&x2v_prepare_frame),(unsigned long long)atomic_load(&x2v_prepare_source_us), stall_json(st, sizeof st), motion_error, e);
+     tools_trace_save();
+     finish_clip(j, n, written, atomic_load(&S.dropped), secs, e);
+     fprintf(stderr, "X2V_RESIDENT clip_end frames=%u dropped=%u lost=%u seconds=%.2f error=%d %s\n",
+--- capture/01-writer-error/30/resident.c
++++ capture/30/resident.c
+@@ -267,6 +267,7 @@
+     if (ok) atomic_fetch_add(&tools_raw_total, 1);
+     if (atomic_load(&S.recording)) {
+         atomic_fetch_add(&S.seen, 1);
++        if (ok) x2v_diag_raw(u32(frame,0xb4),u64(frame,0x30),30);
+         tools_trace_seen(frame);
+         int k = -1, copy_rc = 0;
+         for (int i = 0; ok && i < SRC_SLOTS && k < 0; i++) {
+@@ -1434,16 +1435,16 @@
+     int motion_begin_error=atomic_exchange(&motion_clip_error,0);
+     if(!motion_error)motion_error=motion_begin_error;
+     fprintf(stderr,"X2V_MOTION end frames=%u error=%d\n",written,motion_error);
+-    char j[1024], st[192];
++    char j[1536], st[192];
+     int n = snprintf(j, sizeof j,
+         "{\"schema\":1,\"format\":\"ProRes RAW\",\"fourcc\":\"aprn\",\"width\":%d,\"height\":%d,\"fps\":30,"
+         "\"frames\":%u,\"dropped\":%u,\"lost\":%u,\"seen\":%u,\"bytes\":%llu,\"seconds\":%.3f,"
+         "\"duration\":%.3f,\"source_span_raw\":%llu,\"queue_max\":%llu,\"write_ms_max\":%u,\"direct\":%d,"
+-        "\"wb\":[%.4f,%.4f],\"gain_first\":%.6f,\"gain_last\":%.6f,\"gain_missing_frames\":%u,\"prepare_failure_code\":%d,\"prepare_failure_stage\":%u,\"prepare_failure_frame_id\":%u,\"prepare_failure_source_us\":%llu,%s,\"motion_error\":%d,\"error\":%d}\n",
++        "\"wb\":[%.4f,%.4f],\"gain_first\":%.6f,\"gain_last\":%.6f,\"gain_missing_frames\":%u,\"capture_fault_diag\":%d,\"raw_gap_before_id\":%u,\"raw_gap_after_id\":%u,\"raw_gap_before_us\":%llu,\"raw_gap_after_us\":%llu,\"prepare_ae_valid\":%d,\"prepare_ae_video_iso\":%u,\"prepare_ae_still_iso\":%u,\"prepare_ae_shutter_bits\":%u,\"prepare_failure_code\":%d,\"prepare_failure_stage\":%u,\"prepare_failure_frame_id\":%u,\"prepare_failure_source_us\":%llu,%s,\"motion_error\":%d,\"error\":%d}\n",
+         PRR_W, PRR_H, written, atomic_load(&S.dropped), atomic_load(&S.lost), atomic_load(&S.seen),
+         (unsigned long long)atomic_load(&S.bytes), secs, written / 30.0,
+         (unsigned long long)(atomic_load(&S.last_ts) - atomic_load(&S.first_ts)), (unsigned long long)S.qbytes_max,
+-        atomic_load(&S.write_ms_max), direct, clip_meta.wb_red, clip_meta.wb_blue, atomic_load(&S.gain_first), atomic_load(&S.gain_last), atomic_load(&S.gain_missing), atomic_load(&x2v_prepare_error),atomic_load(&x2v_prepare_stage),atomic_load(&x2v_prepare_frame),(unsigned long long)atomic_load(&x2v_prepare_source_us), stall_json(st, sizeof st), motion_error, e);
++        atomic_load(&S.write_ms_max), direct, clip_meta.wb_red, clip_meta.wb_blue, atomic_load(&S.gain_first), atomic_load(&S.gain_last), atomic_load(&S.gain_missing),X2V_CAPTURE_FAULT_DIAGNOSTICS,atomic_load(&x2v_raw_before_id),atomic_load(&x2v_raw_after_id),(unsigned long long)atomic_load(&x2v_raw_before_us),(unsigned long long)atomic_load(&x2v_raw_after_us),atomic_load(&x2v_prepare_ae_valid),x2v_prepare_ae[0],x2v_prepare_ae[1],x2v_prepare_ae[2], atomic_load(&x2v_prepare_error),atomic_load(&x2v_prepare_stage),atomic_load(&x2v_prepare_frame),(unsigned long long)atomic_load(&x2v_prepare_source_us), stall_json(st, sizeof st), motion_error, e);
+     tools_trace_save();
+     finish_clip(j, n, written, atomic_load(&S.dropped), secs, e);
+     fprintf(stderr, "X2V_RESIDENT clip_end frames=%u dropped=%u lost=%u seconds=%.2f error=%d %s\n",

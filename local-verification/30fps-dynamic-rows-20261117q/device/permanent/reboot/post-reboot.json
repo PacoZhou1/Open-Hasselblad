@@ -1,0 +1,309 @@
+{
+  "source_started": false,
+  "global_wake_acquired": false,
+  "forced": false,
+  "FW": "text='v1.3.16.2' encoding=S9, raw=53 39 2c 76 31 2e 33 2e 31 36 2e 32",
+  "usb_before": "rndis,mass_storage,bulk,acm",
+  "enable_ADB_reply": "",
+  "boot_id": "67986cee-fabe-41f0-a7e7-1899afdddac3",
+  "uptime": "75.21 167.60",
+  "state": {
+    "schema": 1,
+    "backend_ready": false,
+    "gui_ready": true,
+    "command_id": "1794931328919-1",
+    "job_kind": "",
+    "photo_ready": true,
+    "raw_total": 0,
+    "source_pid": 0,
+    "profile_id": "raw_3920_2946_25",
+    "codec": "prores_raw",
+    "phase": "idle",
+    "detail": "",
+    "fresh": true,
+    "uptime": 75,
+    "mode": "photo",
+    "session": "down",
+    "seconds": 0,
+    "frames": 0,
+    "preview_gen": 0,
+    "duration_limit_seconds": 300,
+    "temperature_status": "unknown",
+    "supervisor_pid": 430
+  },
+  "health": "active_error = true\nCouldn't convert variant: QVariant(QVariantMap, QMap((\"ACTION\", QVariant(int, 1))(\"CAT\", QVariant(int, 5))(\"CODE\", QVariant(int, 40))(\"METADATA\", QVariant(QDBusArgument, ))(\"TIMEOUT\", QVariant(int, 0))(\"UID\", QVariant(int, 1))))\ncurrent_error = Item {ACTION = 1, CAT = 5, CODE = 40, METADATA = Item {}, TIMEOUT = 0, UID = 1}\nsystem_state = E_SystemState_Active(1)\ntemperature_status = E_TemperatureStatus_Low(1)",
+  "release_debug_lock": "not held",
+  "screen_idle": "screen_idle_timeout = 0",
+  "keepawake": {
+    "active": true,
+    "baseline_timeout": 300,
+    "camera_pid": 3932,
+    "host_pid": 2146,
+    "boot_id": "67986cee-fabe-41f0-a7e7-1899afdddac3",
+    "verified_at": 1794931412.8310301,
+    "screen_idle_timeout": 0,
+    "wake_reply": "not held",
+    "wake_lock_held": false,
+    "host_worker_replaced_at": 1794567130.72527
+  },
+  "watchdog_cmd": "sh /blackbox/x2v-native-20261011/keepawake.sh",
+  "lease": "1794931532\n1794931391",
+  "selector": "/system/etc/x2v/x2v_product_boot_20261117q.sh",
+  "runtime": "/system/bin/sh /blackbox/x2v-dynamicrows-20261117q/supervisor_q.sh",
+  "GUI_loader": "7c45147000-7c45148000 r--p 00000000 103:08 2121                          /system/lib64/libx2v_gui_motion_20261117h.so\n7c45157000-7c45158000 r-xp 00000000 103:08 2121                          /system/lib64/libx2v_gui_motion_20261117h.so\n7c45167000-7c45168000 r--p 00000000 103:08 2121                          /system/lib64/libx2v_gui_motion_20261117h.so\n7c45177000-7c45178000 rw-p 00000000 103:08 2121                          /system/lib64/libx2v_gui_motion_20261117h.so",
+  "mount": "/dev/block/mmcblk0p16 /system ext4 ro,seclabel,relatime 0 0",
+  "space": "42 4096",
+  "chain_hashes": "5961e287647da32e0dd13a41056d15764182073fdfdc00d9e062d47679031347  /system/etc/x2v/x2v_product_boot_20261117q.sh\n93a3a193fd350c08cf065342e67a40d797a9f7b30945296a65c142ddfe971482  /system/etc/x2v/x2v_video_supervisor_20261117q.sh",
+  "GUI": {
+    "diagnosticsActive": false,
+    "votDiagnosticToken": "",
+    "votDiagnosticStarted": 0,
+    "votDiagnosticUntil": 0,
+    "fileRequests": {
+      "allocated": 4,
+      "busy": 0,
+      "completed": 405
+    },
+    "focusPoint": 327685000,
+    "expMode": 1,
+    "exposurePending": false,
+    "focusSession": false,
+    "focusCanChange": true,
+    "focusTouch": true,
+    "focusVideoMove": false,
+    "afStatus": 1,
+    "afNav": false,
+    "screenStatus": 0,
+    "t": 1794931392499,
+    "up": 77,
+    "seenAgeMs": 220,
+    "badge": "快门未接",
+    "badgeVisible": false,
+    "notice": "",
+    "modeSwitchActive": false,
+    "modeSwitchTarget": "photo",
+    "modeSwitchPainted": false,
+    "handoffSuppressedCount": 0,
+    "phase": "idle",
+    "fresh": true,
+    "mode": "photo",
+    "session": "down",
+    "profile": "raw_3920_2946_25",
+    "nativeHistogramOwned": false,
+    "nativeHistogramActive": false,
+    "nativeHistogramRequestedInterval": -2,
+    "rawHistogramSequence": 0,
+    "rawHistogramSourcePid": 0,
+    "rawHistogramBinsLength": 0,
+    "histogramEnabled": true,
+    "histogramVisible": false,
+    "rawHistogramValid": false,
+    "rawHighValid": false,
+    "rawHigh": [
+      false,
+      false,
+      false
+    ],
+    "gallery": false,
+    "clips": 266,
+    "playing": false,
+    "firstClip": "X2V_PRR_20261117_234105",
+    "settings": false,
+    "drive": false,
+    "stock": "usb_connected",
+    "keyHooked": false,
+    "browseHooked": true,
+    "preferenceHooked": true,
+    "nativeShutter": false,
+    "keyOverride": 0,
+    "focusMagnify": false,
+    "playbackPhase": "idle",
+    "canPause": false,
+    "canResume": false,
+    "pvShown": 0,
+    "pvVisible": false,
+    "ispView": false,
+    "recButton": {
+      "visible": false,
+      "shutterReady": false,
+      "sourcePid": 0
+    },
+    "isoWb": false,
+    "events": [
+      {
+        "t": 1794931328891,
+        "e": "badge",
+        "d": {
+          "text": "快门未接"
+        }
+      },
+      {
+        "t": 1794931329136,
+        "e": "keymap",
+        "d": {
+          "HalfPress": [
+            65
+          ],
+          "E_Button_HalfPress": [
+            65
+          ],
+          "JstkDown": [
+            66
+          ],
+          "Down": [
+            66,
+            16777237
+          ],
+          "Select": [
+            67,
+            68,
+            85,
+            87,
+            16777220,
+            16777221,
+            16777267
+          ],
+          "ZoomIn": [
+            67
+          ],
+          "Enter": [
+            68,
+            16777220,
+            16777221,
+            16777267
+          ],
+          "Afd": [
+            68
+          ],
+          "E_Button_Afd": [
+            68
+          ],
+          "E_Button_FullPress": [
+            69
+          ],
+          "JstkUp": [
+            71
+          ],
+          "Up": [
+            71,
+            16777235
+          ],
+          "E_Button_IsoWb": [
+            73
+          ],
+          "Escape": [
+            76,
+            16777216
+          ],
+          "Ael": [
+            76
+          ],
+          "E_Button_Ael": [
+            76
+          ],
+          "JstkRight": [
+            78
+          ],
+          "Right": [
+            78,
+            16777236
+          ],
+          "JstkLeft": [
+            86
+          ],
+          "Left": [
+            86,
+            16777234
+          ],
+          "Menu": [
+            16777264
+          ],
+          "E_Button_Menu": [
+            16777264
+          ],
+          "Cross": [
+            16777265
+          ],
+          "Square": [
+            16777267
+          ],
+          "Play": [
+            16777268
+          ],
+          "E_Button_Play": [
+            16777268
+          ]
+        }
+      },
+      {
+        "t": 1794931329484,
+        "e": "fresh",
+        "d": {
+          "fresh": true,
+          "up": 14
+        }
+      },
+      {
+        "t": 1794931330090,
+        "e": "key_hook",
+        "d": {
+          "installed": false,
+          "error": "TypeError: Cannot assign to read-only property \"keyPressed\""
+        }
+      },
+      {
+        "t": 1794931330090,
+        "e": "stock_root_loaded",
+        "d": {
+          "status": 1
+        }
+      },
+      {
+        "t": 1794931330114,
+        "e": "stock_state",
+        "d": {
+          "state": "usb_connected"
+        }
+      },
+      {
+        "t": 1794931331059,
+        "e": "browse_hook",
+        "d": {
+          "installed": true
+        }
+      },
+      {
+        "t": 1794931331060,
+        "e": "vot_preference_hook",
+        "d": {
+          "installed": true
+        }
+      },
+      {
+        "t": 1794931331060,
+        "e": "zoom_hook",
+        "d": {
+          "installed": false,
+          "error": "TypeError: Cannot assign to read-only property \"zoomInCurrentFocusPoint\""
+        }
+      },
+      {
+        "t": 1794931388031,
+        "e": "stock_state",
+        "d": {
+          "state": "control_screen"
+        }
+      },
+      {
+        "t": 1794931389330,
+        "e": "stock_state",
+        "d": {
+          "state": "usb_connected"
+        }
+      }
+    ]
+  },
+  "wake": "camera_ibis camera_lens powerctrl storage_vold",
+  "status": "BLOCKED native error or GUI requires actual user choice",
+  "connection": "released"
+}

@@ -1,0 +1,48 @@
+{
+  "commands": [
+    [
+      "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/.venv/bin/python",
+      "-m",
+      "ziglang",
+      "cc",
+      "-target",
+      "aarch64-linux-gnu",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fPIC",
+      "-O2",
+      "-fno-stack-protector",
+      "-mno-outline-atomics",
+      "-c",
+      "-I",
+      "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/local-verification/af-loss-mf-20261111/ae-cache",
+      "-I",
+      "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/x2v-bugfix-20261110",
+      "-I",
+      "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/exposure-ui-20261116b",
+      "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/gyro-ibis-20261117/motion_probe.c",
+      "-o",
+      "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/gyro-ibis-20261117/motion_probe.o"
+    ],
+    [
+      "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/.venv/bin/python",
+      "-m",
+      "ziglang",
+      "cc",
+      "-target",
+      "aarch64-linux-gnu",
+      "-nostdlib",
+      "-shared",
+      "-Wl,--strip-all",
+      "-Wl,--allow-shlib-undefined",
+      "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/gyro-ibis-20261117/motion_probe.o",
+      "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/resources/extracted/X2DII_100C_v1_3_16_2(1)_extracted/system/lib64/libc.so",
+      "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/resources/extracted/X2DII_100C_v1_3_16_2(1)_extracted/system/lib64/libdl.so",
+      "-o",
+      "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/gyro-ibis-20261117/libx2v_motion_probe_20261117.so"
+    ]
+  ],
+  "scope": "Temporary native callback probe; no ISP or motor calls"
+}

@@ -1,0 +1,117 @@
+{
+  "layer": "real shell helper; native CLI mocked; timeout sleep and CLOCK_MONOTONIC budget real on host",
+  "tests": [
+    {
+      "name": "first_timeout_then_idle",
+      "status": "PASS",
+      "helper_exitcode": 0,
+      "elapsed_seconds": 2.990520375,
+      "queries": 2,
+      "events": "af_intent_startup_read_failed attempt=1 type=timeout rc=124 raw=\naf_intent_startup_read_ok attempt=2\naf_intent_already_idle\naf_intent_entry_cleared\n",
+      "error": ""
+    },
+    {
+      "name": "healthy_first_read_no_sleep",
+      "status": "PASS",
+      "helper_exitcode": 0,
+      "elapsed_seconds": 0.7842272500000003,
+      "queries": 1,
+      "events": "af_intent_startup_read_ok attempt=1\naf_intent_already_idle\naf_intent_entry_cleared\n",
+      "error": ""
+    },
+    {
+      "name": "persistent_timeout_bounded_wall",
+      "status": "FAIL",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 7.525663708000001,
+      "queries": 3,
+      "events": "af_intent_startup_read_failed attempt=1 type=timeout rc=124 raw=\naf_intent_startup_read_failed attempt=2 type=timeout rc=124 raw=\naf_intent_startup_read_failed attempt=3 type=timeout rc=124 raw=\naf_intent_af_read_failed\n",
+      "error": "(7.525663708000001, 'af_intent_startup_read_failed attempt=1 type=timeout rc=124 raw=\\naf_intent_startup_read_failed attempt=2 type=timeout rc=124 raw=\\naf_intent_startup_read_failed attempt=3 type=timeout rc=124 raw=\\naf_intent_af_read_failed\\n')"
+    },
+    {
+      "name": "always_missing",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 1.0368942499999996,
+      "queries": 3,
+      "events": "af_intent_startup_read_failed attempt=1 type=missing_fields rc=0 raw=af_status = E_AutoFocusStatus_Idle(1)\naf_intent_startup_read_failed attempt=2 type=missing_fields rc=0 raw=af_status = E_AutoFocusStatus_Idle(1)\naf_intent_startup_read_failed attempt=3 type=missing_fields rc=0 raw=af_status = E_AutoFocusStatus_Idle(1)\naf_intent_af_read_failed\n",
+      "error": ""
+    },
+    {
+      "name": "always_invalid_status",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 1.0207009580000008,
+      "queries": 3,
+      "events": "af_intent_startup_read_failed attempt=1 type=invalid_status rc=0 raw=af_status = bad;find_focus_active = false;find_focus_extended_active = false;start_session_active = false;stop_session_active = false\naf_intent_startup_read_failed attempt=2 type=invalid_status rc=0 raw=af_status = bad;find_focus_active = false;find_focus_extended_active = false;start_session_active = false;stop_session_active = false\naf_intent_startup_read_failed attempt=3 type=invalid_status rc=0 raw=af_status = bad;find_focus_active = false;find_focus_extended_active = false;start_session_active = false;stop_session_active = false\naf_intent_af_read_failed\n",
+      "error": ""
+    },
+    {
+      "name": "always_invalid_bool",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 1.0233999160000007,
+      "queries": 3,
+      "events": "af_intent_startup_read_failed attempt=1 type=invalid_bool rc=0 raw=af_status = E_AutoFocusStatus_Idle(1);find_focus_active = maybe;find_focus_extended_active = maybe;start_session_active = maybe;stop_session_active = maybe\naf_intent_startup_read_failed attempt=2 type=invalid_bool rc=0 raw=af_status = E_AutoFocusStatus_Idle(1);find_focus_active = maybe;find_focus_extended_active = maybe;start_session_active = maybe;stop_session_active = maybe\naf_intent_startup_read_failed attempt=3 type=invalid_bool rc=0 raw=af_status = E_AutoFocusStatus_Idle(1);find_focus_active = maybe;find_focus_extended_active = maybe;start_session_active = maybe;stop_session_active = maybe\naf_intent_af_read_failed\n",
+      "error": ""
+    },
+    {
+      "name": "always_error",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 0.9672509999999992,
+      "queries": 3,
+      "events": "af_intent_startup_read_failed attempt=1 type=query_error rc=1 raw=\naf_intent_startup_read_failed attempt=2 type=query_error rc=1 raw=\naf_intent_startup_read_failed attempt=3 type=query_error rc=1 raw=\naf_intent_af_read_failed\n",
+      "error": ""
+    },
+    {
+      "name": "owner_change_at",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 0.6040442079999995,
+      "queries": 1,
+      "events": "af_intent_startup_read_failed attempt=1 type=owner_changed rc=owner\naf_intent_af_read_failed\n",
+      "error": ""
+    },
+    {
+      "name": "cancel_at",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 0.6060150000000011,
+      "queries": 1,
+      "events": "af_intent_startup_read_failed attempt=1 type=cancelled rc=owner\naf_intent_af_read_failed\n",
+      "error": ""
+    },
+    {
+      "name": "busy_uses_original_stop_and_idle_confirmation",
+      "status": "PASS",
+      "helper_exitcode": 0,
+      "elapsed_seconds": 0.7983140420000012,
+      "queries": 2,
+      "events": "af_intent_startup_read_ok attempt=1\naf_intent_entry_cleared\n",
+      "error": ""
+    },
+    {
+      "name": "busy_never_idle_does_not_clear_flags",
+      "status": "PASS",
+      "helper_exitcode": 1,
+      "elapsed_seconds": 2.198924666,
+      "queries": 11,
+      "events": "af_intent_startup_read_ok attempt=1\naf_intent_stop_unconfirmed\n",
+      "error": ""
+    },
+    {
+      "name": "incomplete_snapshot_then_valid",
+      "status": "PASS",
+      "helper_exitcode": 0,
+      "elapsed_seconds": 1.0093048340000017,
+      "queries": 2,
+      "events": "af_intent_startup_read_failed attempt=1 type=missing_fields rc=0 raw=af_status = E_AutoFocusStatus_Idle(1)\naf_intent_startup_read_ok attempt=2\naf_intent_already_idle\naf_intent_entry_cleared\n",
+      "error": ""
+    }
+  ],
+  "passed": 11,
+  "failed": 1,
+  "camera_operations": false,
+  "freeze17g_modified": false
+}

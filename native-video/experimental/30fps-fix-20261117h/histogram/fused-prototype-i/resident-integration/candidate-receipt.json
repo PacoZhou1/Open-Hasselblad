@@ -1,0 +1,122 @@
+{
+  "frozen": true,
+  "freeze_token": "FUSED_HIST_ABI_20261117I_FINAL",
+  "outputs": [
+    {
+      "fps": 24,
+      "path": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/resident-integration/24/libx2v_vot24_fusedhist_candidate_20261117i.so",
+      "sha256": "0485436f1dc43037225929565586452ee15f0c43b7dd4790c71d793f565ec32e",
+      "bytes": 197152
+    },
+    {
+      "fps": 25,
+      "path": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/resident-integration/25/libx2v_vot25_fusedhist_candidate_20261117i.so",
+      "sha256": "1fad1fe9ab4a32b44f9e92be52f5a99edb8a111b6d73432197c5c2672e576053",
+      "bytes": 197136
+    },
+    {
+      "fps": 30,
+      "path": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/resident-integration/30/libx2v_vot30_fusedhist_candidate_20261117i.so",
+      "sha256": "7af8fbdcf3eb577a33be0fed18a903181a5d7fe8eef12c4d4eb4b9d5e88ea9ea",
+      "bytes": 196864
+    }
+  ],
+  "source_files": {
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/test_engine.c": "d9b6095326a39f646988296c2d8447eb8a1b612a628db91e3a5ac45858a6e76b",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/test_boundaries.c": "338f95b037a824472d26515833b461837c440310a09ba52dacdf045ee34b086a",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/stats_layout.h": "ee7d1411cbbae97244c679ffd49f1d18e8a4b3d712fae010120733cc145bee80",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/test_lifetime.c": "1bb33b030c2b349e16da297cdc77fd6597fe1ca6673c472e3d4e3b9538054516",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/fused_pre.c": "e901eb65ba8248278981d02aedfc6712ef1ef82e0be25df8694fa377777bb4c8",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/run_tests.py": "e3e3beaca038a0c1e26b16f7e0c906348e5b47e3e0f554959c1c72910565c586",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/collector_reference.c": "1efa510475cc3a3805db6d1c28e1a81a12cfb7c315b1a1f2ae41cf1034c39063",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/generate_pre.py": "fe38cf17bee0681852cf3db273f367112804c153b193aef0bd5db504f6f67f62",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/reduce.c": "5fd448afa79268e150c0df39ad3463a7001187159789edbb922dd1519ce12e89",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/observed_all.c": "4384a8d5b3c881d7feab99b9e3d2009ff451c55a34933abd1f12f5a753b093b8",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/engine.c": "3b481819ae6b6ad040a311a925c3c2078e5116c5b92a68b09cdeb692a089b827",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/fused_hist.h": "838dce4d9fb3fdfde71c917201638a20a14d0ff0334b8c223eed9df38433b237",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/test_parity.c": "fe557527daf08b9dfa846b9746ba714c29765c46c0994e8a740c5032c1b62e6c",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/observed_class.c": "14170fa6d7f7714186b5d8868ee37b25486934d8910b241ab3c383c6d71a236b",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/build_android.py": "fd708d0b8c76ba50304959f313ea478b51168d8af0e4f3d5aefe34cb3aee0084",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/resident-integration/build.py": "b61c62c904e641c798b86cd7ff861aa277ef506a090d1e404bf71a5ef472eed1",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/resident-integration/test_runtime.py": "091cd99c1c07573c1815ced135c05b748146d4fb9941b0142799758c12a3d403",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/resident-integration/audit_abi.py": "6e26b18cff1bb0d5dfc2f0153e453ab12a75a9ed4c6e666418bcf9025b930edf",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/resident-integration/test_runtime.c": "b859f91acaca83f96e3dac25f28b75541fa1fe3e38d766cd1826360f3b499c01",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/resident-integration/prepare.py": "37abd9fea132ac56f2596d22d7dcca7984d81737c37b746cab1914e185791d44",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/resident-integration/fused_runtime.inc": "b2e6c59769558c7ba71f97d53c0a371d12a24e41f0bf00f2be2e3743e61af6dd",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/resident-integration/runtime/tools_raw_runtime.inc": "f728fc5de51c7cf169d8b79ae51b8b68f0ef599793a54c161cca7e393e1a65a5",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/resident-integration/30/resident.c": "63ebd1460c18f407ba6a65fcef39f6b9f141be82c7f01cce9baec7e1780bd512",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/resident-integration/24/resident.c": "5f37406c057911fabfb485c9fbe4b70b02f2de64582a3f156481f36146cb5af0",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/resident-integration/25/resident.c": "0b798a90e442d3cd99d08bab2fa604eb8f1d3ffd96bcec115cd0cf6fde9fa8cd",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/cpu-benchmark/build.py": "d96bf68f0e5c4c609126ab042dbbe1fcb114480ed3f7f5d1557f8f60b1d0dd8b",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/cpu-benchmark/benchmark.c": "cd36aea197dfb2a7f613ab25d8736f96b3e1d3c92be1d603c41ac4e383b8dda6",
+    "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/cpu-benchmark/start.c": "cca7f43d55842a15ba74cff9296fdbdec413622720bdb478aa1a1e3ff8905aed"
+  },
+  "source_manifest_sha256": "9daa4417b1515e8d975fcb5e29c49a67601b29be49f76762abbcfa9dc3539e39",
+  "fix_scope": "only fused_hist_activate PID parser ABI; fscanf replaced by bounded fgets+strtol/errno/trailing whitespace validation; no glibc aliases",
+  "abi_fix_patch": {
+    "path": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype-i/resident-integration/abi-fix.patch",
+    "sha256": "d5d15b7f1f22acddf27b77960e9e451cb3d738819b2bb133446c2b89d8b4d082"
+  },
+  "build_receipt": {
+    "path": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/local-verification/30fps-fix-20261117i/histogram/fused-prototype-i/resident-integration/build-receipt.json",
+    "sha256": "84cbbd6f13c91ad81281a5b53aa67dce601a46add82b4758226d98f70168dc28"
+  },
+  "abi_audit": {
+    "path": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/local-verification/30fps-fix-20261117i/histogram/fused-prototype-i/resident-integration/abi-audit.json",
+    "sha256": "6d9f635025d553a3b0b793ff6a0a093bf7075efe2cd4d896d68510585163fa62",
+    "rates": [
+      24,
+      25,
+      30
+    ],
+    "undefined_per_rate": 110,
+    "firmware_DT_NEEDED_closure_per_rate": 47,
+    "all_final_imports_accounted_for": true,
+    "version_errors": 0,
+    "new_imports_vs_17h": [
+      "strtol"
+    ],
+    "removed_imports": [
+      "__isoc99_fscanf"
+    ],
+    "isoc_symbols": 0,
+    "inherited_preload_strong": 7,
+    "inherited_preload_weak": 1,
+    "providers": [
+      "libx2v_motion_capture_20261117b.so",
+      "libx2v_mfguard_meta_20261116c.so"
+    ]
+  },
+  "runtime_test": {
+    "path": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/local-verification/30fps-fix-20261117i/histogram/fused-prototype-i/resident-integration/runtime-host/receipt.json",
+    "sha256": "f2460bf06d569dc0ba5be69f9a96ce40ea87f6dbf8b12313f8e3823f7fce611f",
+    "checks": 29,
+    "exitcode": 0
+  },
+  "inherited_algorithm_parity": {
+    "parent_receipt": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/30fps-fix-20261117h/histogram/fused-prototype/resident-integration/candidate-receipt.json",
+    "parent_receipt_sha256": "ae17f07a9c53f12d4751092ef30ca71ee9bc7330818662ff4bfd0e5c1c8b8707",
+    "byte_identical_files": {
+      "fused_hist.h": "838dce4d9fb3fdfde71c917201638a20a14d0ff0334b8c223eed9df38433b237",
+      "stats_layout.h": "ee7d1411cbbae97244c679ffd49f1d18e8a4b3d712fae010120733cc145bee80",
+      "fused_pre.c": "e901eb65ba8248278981d02aedfc6712ef1ef82e0be25df8694fa377777bb4c8",
+      "observed_all.c": "4384a8d5b3c881d7feab99b9e3d2009ff451c55a34933abd1f12f5a753b093b8",
+      "observed_class.c": "14170fa6d7f7714186b5d8868ee37b25486934d8910b241ab3c383c6d71a236b",
+      "reduce.c": "5fd448afa79268e150c0df39ad3463a7001187159789edbb922dd1519ce12e89",
+      "engine.c": "3b481819ae6b6ad040a311a925c3c2078e5116c5b92a68b09cdeb692a089b827",
+      "resident-integration/runtime/tools_raw_runtime.inc": "f728fc5de51c7cf169d8b79ae51b8b68f0ef599793a54c161cca7e393e1a65a5",
+      "resident-integration/24/resident.c": "5f37406c057911fabfb485c9fbe4b70b02f2de64582a3f156481f36146cb5af0",
+      "resident-integration/25/resident.c": "0b798a90e442d3cd99d08bab2fa604eb8f1d3ffd96bcec115cd0cf6fde9fa8cd",
+      "resident-integration/30/resident.c": "63ebd1460c18f407ba6a65fcef39f6b9f141be82c7f01cce9baec7e1780bd512"
+    },
+    "scalar_neon_ASAN_cases_each": 36,
+    "TSAN_pass": true,
+    "no_algorithm_matrix_rerun": true
+  },
+  "frozen17h_sources_and_outputs_unchanged": true,
+  "whitespace_diagnostics": "",
+  "installed": false,
+  "camera_operations": false,
+  "device_tested": false,
+  "rate30_device_entry_authorized": false
+}

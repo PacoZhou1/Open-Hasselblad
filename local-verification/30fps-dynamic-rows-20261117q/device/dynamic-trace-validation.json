@@ -1,0 +1,337 @@
+{
+  "all_checks_pass": true,
+  "checks": {
+    "same_PID": true,
+    "same_clip1": true,
+    "callback_full": true,
+    "callback_allcommit": true,
+    "priority_full": true,
+    "priority_allcommit": true,
+    "both_overflow0": true,
+    "indices_sequential": true,
+    "priority_matches_callback": true,
+    "nice_rc_conflict0": true,
+    "applied_restored_all": true,
+    "alreadyhigh_disabled0": true,
+    "perrow_rc0": true,
+    "poolnice_minus8": true,
+    "schema2_dynamic32": true,
+    "all_success_timing_valid": true,
+    "rows2912_everyvalid": true,
+    "chunks91_everyvalid": true,
+    "rows_equals_32chunks_everypart": true,
+    "partcompletion_before_own_end": true,
+    "all_prepare_rc0": true,
+    "all_shape_and_queued": true,
+    "source_mod_ID_contiguous": true,
+    "source_dt_no_gap": true,
+    "arrivals_monotonic": true,
+    "arrival_within_enable": true,
+    "seen_copied_written_frames681": true,
+    "drop_lost_error_gap0": true,
+    "both_savedrc0": true
+  },
+  "callback_header": {
+    "schema": 1,
+    "pid": 1463,
+    "clip": 1,
+    "fps": 30,
+    "clip_begin_mono_ns": 24163648541884,
+    "recording_enable_before_ns": 24163648774436,
+    "recording_disable_after_ns": 24186365176516,
+    "capacity": 1024,
+    "record_bytes": 48,
+    "reserved": 681,
+    "used": 681,
+    "committed": 681,
+    "overflow": 0,
+    "coverage_partial": false
+  },
+  "priority_header": {
+    "schema": 2,
+    "phase": "priority_and_pool_wall",
+    "row_schedule": "atomic_chunks_32",
+    "pid": 1463,
+    "clip": 1,
+    "capacity": 1024,
+    "reserved": 681,
+    "used": 681,
+    "overflow": 0,
+    "scopes": 681,
+    "read_failed": 0,
+    "apply_failed": 0,
+    "applied": 681,
+    "already_high": 0,
+    "restored": 681,
+    "restore_failed": 0,
+    "conflicts": 0,
+    "disabled": 0,
+    "boost_enabled": 1,
+    "original_nice_counts": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      681,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "pool": [
+      {
+        "part": 1,
+        "set_error": 0,
+        "read_error": 0,
+        "nice": -8
+      },
+      {
+        "part": 2,
+        "set_error": 0,
+        "read_error": 0,
+        "nice": -8
+      },
+      {
+        "part": 3,
+        "set_error": 0,
+        "read_error": 0,
+        "nice": -8
+      }
+    ]
+  },
+  "valid_success_frames": 681,
+  "zero_chunk_parts": 20,
+  "stats": {
+    "part_rows": [
+      {
+        "n": 681,
+        "mean": 1418.5256975036712,
+        "p50": 1376,
+        "p95": 1888,
+        "max": 2304,
+        "min": 864
+      },
+      {
+        "n": 681,
+        "mean": 510.2143906020558,
+        "p50": 512,
+        "p95": 864,
+        "max": 1120,
+        "min": 0
+      },
+      {
+        "n": 681,
+        "mean": 476.66372980910427,
+        "p50": 448,
+        "p95": 832,
+        "max": 1088,
+        "min": 0
+      },
+      {
+        "n": 681,
+        "mean": 506.5961820851689,
+        "p50": 512,
+        "p95": 864,
+        "max": 1088,
+        "min": 0
+      }
+    ],
+    "part_chunks": [
+      {
+        "n": 681,
+        "mean": 44.328928046989724,
+        "p50": 43,
+        "p95": 59,
+        "max": 72,
+        "min": 27
+      },
+      {
+        "n": 681,
+        "mean": 15.944199706314244,
+        "p50": 16,
+        "p95": 27,
+        "max": 35,
+        "min": 0
+      },
+      {
+        "n": 681,
+        "mean": 14.895741556534508,
+        "p50": 14,
+        "p95": 26,
+        "max": 34,
+        "min": 0
+      },
+      {
+        "n": 681,
+        "mean": 15.831130690161528,
+        "p50": 16,
+        "p95": 27,
+        "max": 34,
+        "min": 0
+      }
+    ],
+    "part_wall_us": [
+      {
+        "n": 681,
+        "mean": 12917.508076358297,
+        "p50": 12573,
+        "p95": 16979,
+        "max": 20819,
+        "min": 8391
+      },
+      {
+        "n": 681,
+        "mean": 12165.57415565345,
+        "p50": 12000,
+        "p95": 16720,
+        "max": 26310,
+        "min": 0
+      },
+      {
+        "n": 681,
+        "mean": 12237.69603524229,
+        "p50": 12050,
+        "p95": 16737,
+        "max": 32536,
+        "min": 0
+      },
+      {
+        "n": 681,
+        "mean": 12170.242290748898,
+        "p50": 12076,
+        "p95": 16409,
+        "max": 23919,
+        "min": 0
+      }
+    ],
+    "part_start_us": [
+      {
+        "n": 681,
+        "mean": 31.895741556534507,
+        "p50": 27,
+        "p95": 63,
+        "max": 325,
+        "min": 16
+      },
+      {
+        "n": 681,
+        "mean": 1205.56093979442,
+        "p50": 273,
+        "p95": 5432,
+        "max": 22025,
+        "min": 22
+      },
+      {
+        "n": 681,
+        "mean": 1160.2173274596182,
+        "p50": 165,
+        "p95": 5418,
+        "max": 19433,
+        "min": 22
+      },
+      {
+        "n": 681,
+        "mean": 1146.9970631424376,
+        "p50": 167,
+        "p95": 5670,
+        "max": 19124,
+        "min": 22
+      }
+    ],
+    "owner_wait_us": {
+      "n": 681,
+      "mean": 1004.935389133627,
+      "p50": 500,
+      "p95": 3170,
+      "max": 14958,
+      "min": 0
+    },
+    "SDKprepare_us": {
+      "n": 681,
+      "mean": 21433.421439060206,
+      "p50": 20863,
+      "p95": 27401,
+      "max": 43041,
+      "min": 15455
+    },
+    "source_delta_us": {
+      "n": 680,
+      "mean": 33334.06764705882,
+      "p50": 33333,
+      "p95": 33334,
+      "max": 33350,
+      "min": 33333
+    },
+    "wall_us_per_row": [
+      {
+        "n": 681,
+        "mean": 9.12413705673549,
+        "p50": 9.117732558139535,
+        "p95": 10.01858108108108,
+        "max": 11.965701219512194,
+        "min": 7.849046610169491
+      },
+      {
+        "n": 673,
+        "mean": 31.439044694267338,
+        "p50": 23.60546875,
+        "p95": 72.53571428571429,
+        "max": 248.921875,
+        "min": 8.243303571428571
+      },
+      {
+        "n": 675,
+        "mean": 32.65490379075707,
+        "p50": 26.352083333333333,
+        "p95": 75.33125,
+        "max": 277.90625,
+        "min": 9.324652777777779
+      },
+      {
+        "n": 675,
+        "mean": 32.12879141690871,
+        "p50": 23.94140625,
+        "p95": 77.26041666666667,
+        "max": 312.625,
+        "min": 9.137867647058824
+      }
+    ]
+  },
+  "limits": [
+    "Partwall coversdifferentdynamicwork; compareusingrows/chunks, notfixedPquarters.",
+    "Completiontimestampbound andfrozenalljoincode supportallpartsfinished; nofullexternalvendorcallbackend marker.",
+    "Afterstopscheduler snapshot isnotrecordingtimecausalproof.",
+    "Histogramoutputfidelity cannotbeprovedfromscopetimingcounts alone; frozenhostparity andliveidentity/counters areseparateevidence."
+  ]
+}

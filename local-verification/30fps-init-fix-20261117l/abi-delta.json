@@ -1,0 +1,35 @@
+{
+  "added": [],
+  "removed": [],
+  "undefined_unchanged": true,
+  "UND": 110,
+  "DT_NEEDED_unchanged": true,
+  "exports_unchanged": true,
+  "baseline_ABI": {
+    "path": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/local-verification/30fps-fix-20261117i/histogram/fused-prototype-i/resident-integration/abi-audit.json",
+    "sha256": "6d9f635025d553a3b0b793ff6a0a093bf7075efe2cd4d896d68510585163fa62",
+    "rates": [
+      24,
+      25,
+      30
+    ],
+    "undefined_per_rate": 110,
+    "firmware_DT_NEEDED_closure_per_rate": 47,
+    "all_final_imports_accounted_for": true,
+    "version_errors": 0,
+    "new_imports_vs_17h": [
+      "strtol"
+    ],
+    "removed_imports": [
+      "__isoc99_fscanf"
+    ],
+    "isoc_symbols": 0,
+    "inherited_preload_strong": 7,
+    "inherited_preload_weak": 1,
+    "providers": [
+      "libx2v_motion_capture_20261117b.so",
+      "libx2v_mfguard_meta_20261116c.so"
+    ]
+  },
+  "scope": "same final import names/bindings/versions and needed libraries as frozen 17i30; no new import provider assumption"
+}

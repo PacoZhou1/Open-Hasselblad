@@ -1,0 +1,81 @@
+{
+  "recordings": {
+    "24": {
+      "status": "PASS",
+      "clip": "/mnt/media_rw/ssd/X2V_RAW/X2V_PRR_20261117_233936.mov",
+      "sourcePID": 10296,
+      "frames": 106,
+      "seconds": 4.457,
+      "drop": 0,
+      "lost": 0,
+      "source_gaps": 0,
+      "all_buckets_zero_drop_gap": true,
+      "native_map": "libx2v_vot24_histogram_20261117i.so",
+      "histogram_delta": {
+        "hist_captured": 21,
+        "hist_reduced": 21,
+        "hist_published": 21,
+        "hist_busy_skips": 0,
+        "hist_invalid": 0,
+        "hist_stale": 0
+      },
+      "histogram_GUI_owned": true,
+      "MOV_samples": 106,
+      "MOV_timescale": 24000,
+      "MOV_delta": 1000,
+      "observed_source_density": 23.999544694352085
+    },
+    "25": {
+      "status": "PASS",
+      "clip": "/mnt/media_rw/ssd/X2V_RAW/X2V_PRR_20261117_234020.mov",
+      "sourcePID": 13496,
+      "frames": 118,
+      "seconds": 4.759,
+      "drop": 0,
+      "lost": 0,
+      "source_gaps": 0,
+      "all_buckets_zero_drop_gap": true,
+      "native_map": "libx2v_vot25_histogram_20261117i.so",
+      "histogram_delta": {
+        "hist_captured": 21,
+        "hist_reduced": 21,
+        "hist_published": 21,
+        "hist_busy_skips": 0,
+        "hist_invalid": 0,
+        "hist_stale": 0
+      },
+      "histogram_GUI_owned": true,
+      "MOV_samples": 118,
+      "MOV_timescale": 25000,
+      "MOV_delta": 1000,
+      "observed_source_density": 24.999465823379843
+    },
+    "30": {
+      "status": "PASS",
+      "clip": "/mnt/media_rw/ssd/X2V_RAW/X2V_PRR_20261117_234105.mov",
+      "sourcePID": 16294,
+      "frames": 170,
+      "seconds": 5.683,
+      "drop": 0,
+      "lost": 0,
+      "source_gaps": 0,
+      "all_buckets_zero_drop_gap": true,
+      "native_map": "libx2v_vot30_dynamicrows_20261117q.so",
+      "histogram_delta": {
+        "hist_captured": 26,
+        "hist_reduced": 26,
+        "hist_published": 26,
+        "hist_busy_skips": 0,
+        "hist_invalid": 0,
+        "hist_stale": 0
+      },
+      "histogram_GUI_owned": true,
+      "MOV_samples": 170,
+      "MOV_timescale": 30000,
+      "MOV_delta": 1000,
+      "observed_source_density": 29.999288182570343
+    }
+  },
+  "required_UI": "FAIL observed no playback after injected Select; not proven decode defect",
+  "publication": "NOT RUN; full rollback already complete"
+}

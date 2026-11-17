@@ -1,0 +1,27 @@
+{
+  "candidate": "/Users/paco/Documents/ChatGPT/哈苏/native-video/experimental/30fps-dynamic-rows-20261117q/libx2v_vot30_dynamicrows_20261117q.so",
+  "candidate_sha": "045d365d4e77fe2b6ae2d09198388d03d0ca4766a5941b2016dcca822c1722f6",
+  "candidate_bytes": 206032,
+  "system_path": "/system/lib64/libx2v_vot30_dynamicrows_20261117q.so",
+  "init_guard_pattern": "X2V_STREAM_INFO .*action=init_property5_admitted .*current39=255 .*bits_read=1",
+  "root_authorization": "FinalRoot+AF freeze; single30coldinit+~8sPRAW; sameexposure/IBIS/histON; fullrollback",
+  "counter_fields": [
+    "slot_wait_count",
+    "slot_wait_recovered",
+    "slot_wait_timeout",
+    "slot_wait_max_us"
+  ],
+  "CASE": "/blackbox/x2v-dynamicrows-20261117q-long28",
+  "original_i24": "/system/lib64/libx2v_vot24_histogram_20261117i.so",
+  "original_i24_sha": "0485436f1dc43037225929565586452ee15f0c43b7dd4790c71d793f565ec32e",
+  "freeze_sha256": "380d1262be354a41d816d23e18a4c2619288ef3f4f1b50f11554d141038e3892",
+  "shell_hashes": {
+    "session_q.sh": "61871ce9d8b32bbd7f088491f3d1b107e8e5299a00ed55b37d2580333682493f",
+    "supervisor_q.sh": "b0b59868113265a2bf895492a867b30978b2b683fc3429d9bec458bc9d5ca4d5",
+    "stage_q.sh": "452da2400d20960fc3146f3d9d94b7e8aa0f396e6d6b2b57515c133d5c110f76",
+    "rollback_q.sh": "a29f883ac43def7d2504bb0ad4482ce7afa7d8f071a66c5400805c3d2c00a8b9",
+    "native_observe17q_runner.sh": "6891332fd70fb6fa192a1c7a8854666c3c1313f5f9f2bb93456aea0b3816b8f2"
+  },
+  "control": "ONE extraq28s rootauthorized; samefrozenDSO, noschedsnapshot, fulltracecapacity1024 no trimpass",
+  "receipt_sha256": "c28c2776bee9ece2dd1fd58a2eec9692141f3cad5029bddcf4ae20115fa91955"
+}

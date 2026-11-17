@@ -1,0 +1,127 @@
+--- a/resident.c
++++ b/resident.c
+@@ -43,6 +43,7 @@
+ #include "fused_hist.h"
+ #include "slot_wait.h"
+ #include "priority_scope.h"
++#include "dynamic_rows.h"
+ static struct priority_evidence priority_evidence;
+ #include "frame_evidence.h"
+ static struct x2v_frame_evidence frame_evidence;
+@@ -503,6 +504,8 @@
+     unsigned gen;
+     int pending;
+     uint64_t dispatch_ns,part_start_ns[POOL_PARTS],part_end_ns[POOL_PARTS],owner_wait_ns;
++    struct x2v_row_schedule row_schedule;
++    uint32_t part_rows[POOL_PARTS],part_chunks[POOL_PARTS];
+     const uint16_t *src;
+     uint16_t *dst;
+     float black;
+@@ -513,7 +516,12 @@
+ {
+     int h = pre.g.height;
+     P.part_start_ns[part]=now_ns();
+-    x2v_fused_rows(&fused_pre_ops, &pre, P.src, P.dst, P.black, h * part / POOL_PARTS, h * (part + 1) / POOL_PARTS, P.histogram_packet);
++    unsigned first,last,rows=0,chunks=0;
++    while(x2v_rows_take(&P.row_schedule,(unsigned)h,&first,&last)) {
++        x2v_fused_rows(&fused_pre_ops,&pre,P.src,P.dst,P.black,(int)first,(int)last,P.histogram_packet);
++        rows+=last-first;chunks++;
++    }
++    P.part_rows[part]=rows;P.part_chunks[part]=chunks;
+     P.part_end_ns[part]=now_ns();
+ }
+ 
+@@ -541,6 +549,8 @@
+     pthread_mutex_lock(&P.mu);
+     P.src = src; P.dst = dst; P.black = black; P.histogram_packet = histogram_packet;
+     P.pending = POOL_PARTS - 1;
++    x2v_rows_reset(&P.row_schedule);
++    memset(P.part_rows,0,sizeof P.part_rows);memset(P.part_chunks,0,sizeof P.part_chunks);
+     memset(P.part_start_ns,0,sizeof P.part_start_ns);memset(P.part_end_ns,0,sizeof P.part_end_ns);
+     P.dispatch_ns=now_ns();
+     P.gen++;
+@@ -592,7 +602,7 @@
+         if (clip != wb_clip) { clip_wb(src, 0, black); wb_clip = clip; }
+         preprocess(src, enc.fr[fs].va, black, histogram_packet);
+         /* All pool writes joined; still inside fused_mu, before the next frame. */
+-        priority_capture_times(priority_record,P.dispatch_ns,P.part_start_ns,P.part_end_ns,P.owner_wait_ns);
++        priority_capture_times(priority_record,P.dispatch_ns,P.part_start_ns,P.part_end_ns,P.owner_wait_ns,P.part_rows,P.part_chunks);
+         if(histogram_packet) (void)x2v_hist_producer_finish(&fused_hist_engine,histogram_packet);
+         tools_trace_pre(t);
+         note_ms(&S.pre_ms_max, t);
+--- a/priority_scope.h
++++ b/priority_scope.h
+@@ -23,13 +23,13 @@
+ };
+ struct priority_record {
+     uint64_t source_us,dispatch_ns;
+-    uint32_t native_id,callback_index,part_start_us[4],part_us[4],owner_wait_us;
++    uint32_t native_id,callback_index,part_start_us[4],part_us[4],owner_wait_us,part_rows[4],part_chunks[4];
+     int32_t original_nice,read_error,apply_error,restore_error;
+     uint32_t flags;
+     _Atomic uint32_t commit;
+     uint32_t padding;
+ };
+-_Static_assert(sizeof(struct priority_record)==88,"priority evidence ABI");
++_Static_assert(sizeof(struct priority_record)==120,"priority evidence ABI");
+ struct priority_evidence {
+     struct priority_record records[PRIORITY_CAPACITY];
+     _Atomic uint32_t reserved,overflow,scopes,read_failed,apply_failed,applied,already_high,restored,restore_failed,conflicts,disabled;
+@@ -110,12 +110,14 @@
+ }
+ static uint32_t priority_us(uint64_t ns){return ns/1000u<UINT32_MAX?(uint32_t)(ns/1000u):UINT32_MAX-1u;}
+ static uint32_t priority_interval(uint64_t begin,uint64_t end){return begin&&end>=begin?priority_us(end-begin):UINT32_MAX;}
+-static void priority_capture_times(struct priority_record*r,uint64_t dispatch,const uint64_t start[4],const uint64_t end[4],uint64_t wait)
++static void priority_capture_times(struct priority_record*r,uint64_t dispatch,const uint64_t start[4],const uint64_t end[4],uint64_t wait,const uint32_t rows[4],const uint32_t chunks[4])
+ {
+     if(!r)return;
+     r->dispatch_ns=dispatch;
+     for(unsigned i=0;i<4;i++){r->part_start_us[i]=priority_interval(dispatch,start[i]);r->part_us[i]=priority_interval(start[i],end[i]);}
+-    r->owner_wait_us=priority_us(wait);r->flags|=PP_TIMING_VALID;
++    r->owner_wait_us=priority_us(wait);
++    for(unsigned i=0;i<4;i++){r->part_rows[i]=rows[i];r->part_chunks[i]=chunks[i];}
++    r->flags|=PP_TIMING_VALID;
+ }
+ static struct priority_record *priority_record_begin(struct priority_evidence *e,
+     uint32_t id,uint64_t source,uint32_t index)
+@@ -139,14 +141,14 @@
+     if(n<0||(size_t)n>=sizeof tmp)return -1;
+     FILE*f=fopen(tmp,"w");if(!f)return -1;
+     uint32_t reserved=atomic_load(&e->reserved),used=reserved<PRIORITY_CAPACITY?reserved:PRIORITY_CAPACITY;
+-    int bad=fprintf(f,"{\"schema\":1,\"phase\":\"priority_and_pool_wall\",\"pid\":%u,\"clip\":%u,\"capacity\":%u,\"reserved\":%u,\"used\":%u,\"overflow\":%u,\"scopes\":%u,\"read_failed\":%u,\"apply_failed\":%u,\"applied\":%u,\"already_high\":%u,\"restored\":%u,\"restore_failed\":%u,\"conflicts\":%u,\"disabled\":%u,\"boost_enabled\":%d,\"original_nice_counts\":[",pid,clip,PRIORITY_CAPACITY,reserved,used,atomic_load(&e->overflow),atomic_load(&e->scopes),atomic_load(&e->read_failed),atomic_load(&e->apply_failed),atomic_load(&e->applied),atomic_load(&e->already_high),atomic_load(&e->restored),atomic_load(&e->restore_failed),atomic_load(&e->conflicts),atomic_load(&e->disabled),e->boost_enabled)<0;
++    int bad=fprintf(f,"{\"schema\":2,\"phase\":\"priority_and_pool_wall\",\"row_schedule\":\"atomic_chunks_32\",\"pid\":%u,\"clip\":%u,\"capacity\":%u,\"reserved\":%u,\"used\":%u,\"overflow\":%u,\"scopes\":%u,\"read_failed\":%u,\"apply_failed\":%u,\"applied\":%u,\"already_high\":%u,\"restored\":%u,\"restore_failed\":%u,\"conflicts\":%u,\"disabled\":%u,\"boost_enabled\":%d,\"original_nice_counts\":[",pid,clip,PRIORITY_CAPACITY,reserved,used,atomic_load(&e->overflow),atomic_load(&e->scopes),atomic_load(&e->read_failed),atomic_load(&e->apply_failed),atomic_load(&e->applied),atomic_load(&e->already_high),atomic_load(&e->restored),atomic_load(&e->restore_failed),atomic_load(&e->conflicts),atomic_load(&e->disabled),e->boost_enabled)<0;
+     for(unsigned i=0;i<40;i++)if(fprintf(f,"%s%u",i?",":"",atomic_load(&e->original_nice[i]))<0)bad=1;
+     if(fprintf(f,"],\"pool\":[")<0)bad=1;
+     for(unsigned i=1;i<4;i++)if(fprintf(f,"%s{\"part\":%u,\"set_error\":%d,\"read_error\":%d,\"nice\":%d}",i==1?"":",",i,atomic_load(&e->pool_set_error[i]),atomic_load(&e->pool_read_error[i]),atomic_load(&e->pool_nice[i]))<0)bad=1;
+     if(fprintf(f,"]}\n")<0)bad=1;
+     for(unsigned i=0;i<used;i++) {
+         struct priority_record*r=&e->records[i];unsigned commit=atomic_load_explicit(&r->commit,memory_order_acquire);
+-        if(fprintf(f,"{\"native_id\":%u,\"source_us\":%llu,\"callback_index\":%u,\"dispatch_ns\":%llu,\"part_start_us\":[%u,%u,%u,%u],\"part_us\":[%u,%u,%u,%u],\"owner_wait_us\":%u,\"original_nice\":%d,\"read_error\":%d,\"apply_error\":%d,\"restore_error\":%d,\"flags\":%u,\"commit\":%u}\n",r->native_id,(unsigned long long)r->source_us,r->callback_index,(unsigned long long)r->dispatch_ns,r->part_start_us[0],r->part_start_us[1],r->part_start_us[2],r->part_start_us[3],r->part_us[0],r->part_us[1],r->part_us[2],r->part_us[3],r->owner_wait_us,r->original_nice,r->read_error,r->apply_error,r->restore_error,r->flags,commit)<0)bad=1;
++        if(fprintf(f,"{\"native_id\":%u,\"source_us\":%llu,\"callback_index\":%u,\"dispatch_ns\":%llu,\"part_start_us\":[%u,%u,%u,%u],\"part_us\":[%u,%u,%u,%u],\"owner_wait_us\":%u,\"part_rows\":[%u,%u,%u,%u],\"part_chunks\":[%u,%u,%u,%u],\"original_nice\":%d,\"read_error\":%d,\"apply_error\":%d,\"restore_error\":%d,\"flags\":%u,\"commit\":%u}\n",r->native_id,(unsigned long long)r->source_us,r->callback_index,(unsigned long long)r->dispatch_ns,r->part_start_us[0],r->part_start_us[1],r->part_start_us[2],r->part_start_us[3],r->part_us[0],r->part_us[1],r->part_us[2],r->part_us[3],r->owner_wait_us,r->part_rows[0],r->part_rows[1],r->part_rows[2],r->part_rows[3],r->part_chunks[0],r->part_chunks[1],r->part_chunks[2],r->part_chunks[3],r->original_nice,r->read_error,r->apply_error,r->restore_error,r->flags,commit)<0)bad=1;
+     }
+     if(fclose(f))bad=1;if(!bad&&rename(tmp,path))bad=1;if(bad)unlink(tmp);
+     return bad?-1:0;
+--- /dev/null
++++ b/dynamic_rows.h
+@@ -0,0 +1,21 @@
++#ifndef X2V_DYNAMIC_ROWS_H
++#define X2V_DYNAMIC_ROWS_H
++#include <stdatomic.h>
++#define X2V_ROW_CHUNK 32u
++struct x2v_row_schedule { _Atomic unsigned next_row; };
++static inline void x2v_rows_reset(struct x2v_row_schedule *s)
++{
++    atomic_store_explicit(&s->next_row,0,memory_order_relaxed);
++}
++/* Dispatch mutex publishes the reset. Relaxed fetch_add only assigns disjoint
++ * row ranges; the existing pool join is still mandatory before source unmap.
++ */
++static inline int x2v_rows_take(struct x2v_row_schedule *s,unsigned height,
++    unsigned *first,unsigned *last)
++{
++    unsigned f=atomic_fetch_add_explicit(&s->next_row,X2V_ROW_CHUNK,memory_order_relaxed);
++    if(f>=height)return 0;
++    *first=f;*last=height-f<X2V_ROW_CHUNK?height:f+X2V_ROW_CHUNK;
++    return 1;
++}
++#endif

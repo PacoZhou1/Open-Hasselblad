@@ -1,0 +1,33 @@
+{
+  "time": 1794929765.659026,
+  "handoff_factory_requests": 0,
+  "before": {
+    "schema": 1,
+    "backend_ready": false,
+    "gui_ready": true,
+    "command_id": "1794928276148-1",
+    "job_kind": "",
+    "photo_ready": true,
+    "raw_total": 0,
+    "source_pid": 0,
+    "profile_id": "raw_3920_2946_25",
+    "codec": "prores_raw",
+    "phase": "idle",
+    "detail": "",
+    "fresh": true,
+    "uptime": 28052,
+    "mode": "photo",
+    "session": "down",
+    "seconds": 0,
+    "frames": 0,
+    "preview_gen": 0,
+    "duration_limit_seconds": 300,
+    "temperature_status": "unknown",
+    "supervisor_pid": 15002
+  },
+  "health": "active_error = false\nsystem_state = E_SystemState_Active(1)\ntemperature_status = E_TemperatureStatus_Low(1)",
+  "lease": "1794929877\n1794929745",
+  "extract": "EXTRACT_RC:0",
+  "status": "FAIL",
+  "error": "UsbFactoryError('timed out waiting for USB HblShell result: sh /blackbox/x2v-permanent-20261117q/scripts/stage.sh')"
+}

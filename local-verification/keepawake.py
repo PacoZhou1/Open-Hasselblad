@@ -118,14 +118,33 @@ done
 
 def worker():
  # Explicitly requested continuous development keep-awake; no boot installation.
+ health_path=ROOT/'keepawake-host-health.json'
+ health={'host_pid':os.getpid(),'last_renewed_at':None,'last_error':None}
+ last_error_key=None;last_error_logged=0
  while True:
   try:
    state=json.loads(STATE.read_text())
    if not state.get('active'):return
    owner=state.get('host_pid')
    if owner is not None and owner!=os.getpid():return
-   adb('shell',f'echo {int(time.time())+120} > {LEASE}')
-  except Exception as e:print(str(e),flush=True)
+   expiry=int(time.time())+120
+   adb('shell',f'echo {expiry} > {LEASE}')
+   health.update(last_renewed_at=time.time(),lease_expires_at=expiry,last_error=None,renewed=True)
+   last_error_key=None
+  except Exception as e:
+   health.update(last_error=str(e),renewed=False)
+   # A running PID does not prove that ADB or the state file is accessible.
+   # Keep failures visible without appending the same error indefinitely.
+   key=(type(e).__name__,getattr(e,'returncode',None),getattr(e,'stderr',None))
+   now=time.monotonic()
+   if key!=last_error_key or now-last_error_logged>=300:
+    print(str(e),flush=True);last_error_key=key;last_error_logged=now
+  health['observed_at']=time.time()
+  try:
+   temp=health_path.with_name(health_path.name+'.'+str(os.getpid())+'.tmp')
+   temp.write_text(json.dumps(health,indent=2));temp.replace(health_path)
+  except OSError as e:
+   print('Keepawake health write failed: '+str(e),flush=True)
   time.sleep(30)
 
 def stop():

@@ -1,0 +1,432 @@
+--- 17g/24/resident.c
++++ hist-fused/24/resident.c
+@@ -40,6 +40,7 @@
+ #include <time.h>
+ #include <unistd.h>
+ #include "writer_failure.h"
++#include "fused_hist.h"
+ 
+ #define RESIDENT_TOKEN "GROUP13_MODE21C24_PRR_RESIDENT_V1"
+ #define LIVE_DIR "/tmp/x2v-live"
+@@ -233,6 +234,10 @@
+  * per frame. COPY_VIEW: the sums of the RAW rows the viewfinder samples (pv_raw_take). */
+ enum { COPY_WHOLE, COPY_PACK12, COPY_VIEW };
+ static void tools_stats_maybe(const void *, uint64_t);
++static void fused_hist_consume(void);
++static int fused_hist_recording_active(void);
++static struct x2v_hist_meta tools_fused_meta;
++static void fused_hist_write_fields(FILE *,const struct x2v_hist_meta *);
+ static int map_copy(void *frame, void *dst, uint32_t bytes, int how)
+ {
+     void *handle = (void *)(uintptr_t)u64(frame, 0x20), *p = NULL;
+@@ -256,6 +261,7 @@
+ #define TOOLS_FPS 24
+ #include "../tools_frame_trace.inc"
+ #include "../tools_worker.inc"
++#include "fused_runtime.inc"
+ 
+ static int prepare_native(void *frame, int k);
+ static void on_raw(void *frame)
+@@ -464,12 +470,13 @@
+     const uint16_t *src;
+     uint16_t *dst;
+     float black;
++    struct x2v_hist_packet *histogram_packet;
+ } P = { .mu = PTHREAD_MUTEX_INITIALIZER, .go = PTHREAD_COND_INITIALIZER, .done = PTHREAD_COND_INITIALIZER };
+ 
+ static void part_rows(int part)
+ {
+     int h = pre.g.height;
+-    prr_pre_rows(&pre, P.src, P.dst, P.black, h * part / POOL_PARTS, h * (part + 1) / POOL_PARTS);
++    x2v_fused_rows(&fused_pre_ops, &pre, P.src, P.dst, P.black, h * part / POOL_PARTS, h * (part + 1) / POOL_PARTS, P.histogram_packet);
+ }
+ 
+ static void *pool_worker(void *arg)
+@@ -491,10 +498,10 @@
+     return NULL;
+ }
+ 
+-static void preprocess(const uint16_t *src, uint16_t *dst, float black)
++static void preprocess(const uint16_t *src, uint16_t *dst, float black, struct x2v_hist_packet *histogram_packet)
+ {
+     pthread_mutex_lock(&P.mu);
+-    P.src = src; P.dst = dst; P.black = black;
++    P.src = src; P.dst = dst; P.black = black; P.histogram_packet = histogram_packet;
+     P.pending = POOL_PARTS - 1;
+     P.gen++;
+     pthread_cond_broadcast(&P.go);
+@@ -531,10 +538,17 @@
+         static uint32_t wb_clip;
+         uint32_t clip = atomic_load(&S.clip);
+         uint64_t t = now_ns();
+-        tools_stats_maybe(src, u64(frame, 0x30));
+-        float black = prr_pre_black(&pre, src);
++        struct x2v_hist_packet *histogram_packet = NULL;
++        if (atomic_load(&fused_hist_active)) histogram_packet=fused_hist_begin(frame,t);
++        else tools_stats_maybe(src,u64(frame,0x30));
++        float black=x2v_fused_black(&fused_pre_ops,&pre,src,histogram_packet);
++        /* Validate once on callback owner before the four pool workers. */
++        if(histogram_packet&&!x2v_hist_validate_pre(histogram_packet,&pre)){
++            x2v_hist_producer_abort(&fused_hist_engine,histogram_packet);histogram_packet=NULL;
++        }
+         if (clip != wb_clip) { clip_wb(src, 0, black); wb_clip = clip; }
+-        preprocess(src, enc.fr[fs].va, black);
++        preprocess(src, enc.fr[fs].va, black, histogram_packet);
++        if(histogram_packet) (void)x2v_hist_producer_finish(&fused_hist_engine,histogram_packet);
+         tools_trace_pre(t);
+         note_ms(&S.pre_ms_max, t);
+     }
+@@ -1563,11 +1577,14 @@
+                 last_seq = seq;
+                 int st = atomic_load(&S.state);
+                 if (!strcmp(verb, "rec") && (st == ST_IDLE || st == ST_ERROR)) {
++                    if(!atomic_load(&fused_hist_active)) (void)fused_hist_activate();
+                     int mode = !strcmp(arg2, "h264") ? MODE_H264 : !strcmp(arg2, "dng") ? MODE_DNG : MODE_PRR;
+                     int e = arg2[0] && mode == MODE_PRR && strcmp(arg2, "prores_raw") ? EINVAL : begin_clip(arg, mode);
+                     if (e) { S.error = e; atomic_store(&S.state, ST_ERROR); }
+                     fprintf(stderr, "X2V_RESIDENT rec dir=%s codec=%s rc=%d\n", arg, mode_name[mode], e);
+                 } else if (!strcmp(verb, "prep") && st == ST_IDLE) {
++                    int hr=fused_hist_activate();
++                    fprintf(stderr,"X2V_HIST activate rc=%d\n",hr);
+                     int pe = 0; /* AF idle trial: encoder opens on actual record. */
+                     /* AF investigation uses ProRes RAW. Keep the four extra DNG
+                      * slots lazy; begin_dng() still prepares them when requested. */
+@@ -1582,16 +1599,22 @@
+                     if (st == ST_RECORDING) end_clip(seq);
+                     x2v_motion_release();
+                     atomic_store(&released, 1);
++                    fused_hist_revoke();
+                     reference_exposure_stop();
++                    int he=fused_hist_stopped();
++                    if(he){S.error=he;atomic_store(&S.state,ST_ERROR);ack=seq;write_status(ack);continue;}
+                     fprintf(stderr, "X2V_RESIDENT release guard_absorbed=%u\n", x2v_session_guard_absorbed());
+                 } else if (!strcmp(verb, "stop") && st == ST_RECORDING) {
+                     end_clip(seq);
+                 } else if (!strcmp(verb, "quit")) {
+                     atomic_store(&released, 1);
++                    fused_hist_revoke();
+                     reference_exposure_stop();
+                     if (st == ST_RECORDING) end_clip(seq);
+                     x2v_motion_release();
+                     vrec_disarm();
++                    int he=fused_hist_stopped();
++                    if(he){S.error=he;atomic_store(&S.state,ST_ERROR);ack=seq;write_status(ack);return NULL;}
+                     ack = seq;
+                     write_status(ack);
+                     return NULL;
+@@ -1639,6 +1662,9 @@
+ {
+     const char *t = getenv("X2V_RESIDENT");
+     if (!t || strcmp(t, RESIDENT_TOKEN)) return;
++    /* CPU-only packet initialization precedes enabled/callbacks/consumer.
++     * Activation and any stats processing still wait for an owned RAW source. */
++    if(!x2v_hist_engine_init(&fused_hist_engine,(unsigned)getpid())) atomic_store(&fused_hist_initialized,1);
+     int e = hook_bind();
+     mkdir(LIVE_DIR, 0755);
+     for (int i = 0; !e && i < BASE_SLOTS; i++)
+--- 17g/25/resident.c
++++ hist-fused/25/resident.c
+@@ -40,6 +40,7 @@
+ #include <time.h>
+ #include <unistd.h>
+ #include "writer_failure.h"
++#include "fused_hist.h"
+ 
+ #define RESIDENT_TOKEN "GROUP13_MODE21C25_PRR_AF_V1"
+ #define LIVE_DIR "/tmp/x2v-live"
+@@ -233,6 +234,10 @@
+  * per frame. COPY_VIEW: the sums of the RAW rows the viewfinder samples (pv_raw_take). */
+ enum { COPY_WHOLE, COPY_PACK12, COPY_VIEW };
+ static void tools_stats_maybe(const void *, uint64_t);
++static void fused_hist_consume(void);
++static int fused_hist_recording_active(void);
++static struct x2v_hist_meta tools_fused_meta;
++static void fused_hist_write_fields(FILE *,const struct x2v_hist_meta *);
+ static int map_copy(void *frame, void *dst, uint32_t bytes, int how)
+ {
+     void *handle = (void *)(uintptr_t)u64(frame, 0x20), *p = NULL;
+@@ -255,6 +260,7 @@
+ #include "../tools_frame_trace.inc"
+ #include "../tools_raw_runtime.inc"
+ #include "../tools_worker.inc"
++#include "fused_runtime.inc"
+ 
+ static int prepare_native(void *frame, int k);
+ static void on_raw(void *frame)
+@@ -463,12 +469,13 @@
+     const uint16_t *src;
+     uint16_t *dst;
+     float black;
++    struct x2v_hist_packet *histogram_packet;
+ } P = { .mu = PTHREAD_MUTEX_INITIALIZER, .go = PTHREAD_COND_INITIALIZER, .done = PTHREAD_COND_INITIALIZER };
+ 
+ static void part_rows(int part)
+ {
+     int h = pre.g.height;
+-    prr_pre_rows(&pre, P.src, P.dst, P.black, h * part / POOL_PARTS, h * (part + 1) / POOL_PARTS);
++    x2v_fused_rows(&fused_pre_ops, &pre, P.src, P.dst, P.black, h * part / POOL_PARTS, h * (part + 1) / POOL_PARTS, P.histogram_packet);
+ }
+ 
+ static void *pool_worker(void *arg)
+@@ -490,10 +497,10 @@
+     return NULL;
+ }
+ 
+-static void preprocess(const uint16_t *src, uint16_t *dst, float black)
++static void preprocess(const uint16_t *src, uint16_t *dst, float black, struct x2v_hist_packet *histogram_packet)
+ {
+     pthread_mutex_lock(&P.mu);
+-    P.src = src; P.dst = dst; P.black = black;
++    P.src = src; P.dst = dst; P.black = black; P.histogram_packet = histogram_packet;
+     P.pending = POOL_PARTS - 1;
+     P.gen++;
+     pthread_cond_broadcast(&P.go);
+@@ -530,10 +537,17 @@
+         static uint32_t wb_clip;
+         uint32_t clip = atomic_load(&S.clip);
+         uint64_t t = now_ns();
+-        tools_stats_maybe(src, u64(frame, 0x30));
+-        float black = prr_pre_black(&pre, src);
++        struct x2v_hist_packet *histogram_packet = NULL;
++        if (atomic_load(&fused_hist_active)) histogram_packet=fused_hist_begin(frame,t);
++        else tools_stats_maybe(src,u64(frame,0x30));
++        float black=x2v_fused_black(&fused_pre_ops,&pre,src,histogram_packet);
++        /* Validate once on callback owner before the four pool workers. */
++        if(histogram_packet&&!x2v_hist_validate_pre(histogram_packet,&pre)){
++            x2v_hist_producer_abort(&fused_hist_engine,histogram_packet);histogram_packet=NULL;
++        }
+         if (clip != wb_clip) { clip_wb(src, 0, black); wb_clip = clip; }
+-        preprocess(src, enc.fr[fs].va, black);
++        preprocess(src, enc.fr[fs].va, black, histogram_packet);
++        if(histogram_packet) (void)x2v_hist_producer_finish(&fused_hist_engine,histogram_packet);
+         tools_trace_pre(t);
+         note_ms(&S.pre_ms_max, t);
+     }
+@@ -1562,11 +1576,14 @@
+                 last_seq = seq;
+                 int st = atomic_load(&S.state);
+                 if (!strcmp(verb, "rec") && (st == ST_IDLE || st == ST_ERROR)) {
++                    if(!atomic_load(&fused_hist_active)) (void)fused_hist_activate();
+                     int mode = !strcmp(arg2, "h264") ? MODE_H264 : !strcmp(arg2, "dng") ? MODE_DNG : MODE_PRR;
+                     int e = arg2[0] && mode == MODE_PRR && strcmp(arg2, "prores_raw") ? EINVAL : begin_clip(arg, mode);
+                     if (e) { S.error = e; atomic_store(&S.state, ST_ERROR); }
+                     fprintf(stderr, "X2V_RESIDENT rec dir=%s codec=%s rc=%d\n", arg, mode_name[mode], e);
+                 } else if (!strcmp(verb, "prep") && st == ST_IDLE) {
++                    int hr=fused_hist_activate();
++                    fprintf(stderr,"X2V_HIST activate rc=%d\n",hr);
+                     int pe = 0; /* AF idle trial: encoder opens on actual record. */
+                     /* AF investigation uses ProRes RAW. Keep the four extra DNG
+                      * slots lazy; begin_dng() still prepares them when requested. */
+@@ -1581,16 +1598,22 @@
+                     if (st == ST_RECORDING) end_clip(seq);
+                     x2v_motion_release();
+                     atomic_store(&released, 1);
++                    fused_hist_revoke();
+                     reference_exposure_stop();
++                    int he=fused_hist_stopped();
++                    if(he){S.error=he;atomic_store(&S.state,ST_ERROR);ack=seq;write_status(ack);continue;}
+                     fprintf(stderr, "X2V_RESIDENT release guard_absorbed=%u\n", x2v_session_guard_absorbed());
+                 } else if (!strcmp(verb, "stop") && st == ST_RECORDING) {
+                     end_clip(seq);
+                 } else if (!strcmp(verb, "quit")) {
+                     atomic_store(&released, 1);
++                    fused_hist_revoke();
+                     reference_exposure_stop();
+                     if (st == ST_RECORDING) end_clip(seq);
+                     x2v_motion_release();
+                     vrec_disarm();
++                    int he=fused_hist_stopped();
++                    if(he){S.error=he;atomic_store(&S.state,ST_ERROR);ack=seq;write_status(ack);return NULL;}
+                     ack = seq;
+                     write_status(ack);
+                     return NULL;
+@@ -1638,6 +1661,9 @@
+ {
+     const char *t = getenv("X2V_RESIDENT");
+     if (!t || strcmp(t, RESIDENT_TOKEN)) return;
++    /* CPU-only packet initialization precedes enabled/callbacks/consumer.
++     * Activation and any stats processing still wait for an owned RAW source. */
++    if(!x2v_hist_engine_init(&fused_hist_engine,(unsigned)getpid())) atomic_store(&fused_hist_initialized,1);
+     int e = hook_bind();
+     mkdir(LIVE_DIR, 0755);
+     for (int i = 0; !e && i < BASE_SLOTS; i++)
+--- 17g/30/resident.c
++++ hist-fused/30/resident.c
+@@ -40,6 +40,7 @@
+ #include <time.h>
+ #include <unistd.h>
+ #include "writer_failure.h"
++#include "fused_hist.h"
+ 
+ #define RESIDENT_TOKEN "GROUP13_MODE21D30_PRR_AF_V1"
+ #define LIVE_DIR "/tmp/x2v-live"
+@@ -233,6 +234,10 @@
+  * per frame. COPY_VIEW: the sums of the RAW rows the viewfinder samples (pv_raw_take). */
+ enum { COPY_WHOLE, COPY_PACK12, COPY_VIEW };
+ static void tools_stats_maybe(const void *, uint64_t);
++static void fused_hist_consume(void);
++static int fused_hist_recording_active(void);
++static struct x2v_hist_meta tools_fused_meta;
++static void fused_hist_write_fields(FILE *,const struct x2v_hist_meta *);
+ static int map_copy(void *frame, void *dst, uint32_t bytes, int how)
+ {
+     void *handle = (void *)(uintptr_t)u64(frame, 0x20), *p = NULL;
+@@ -255,6 +260,7 @@
+ #include "../tools_frame_trace.inc"
+ #include "../tools_raw_runtime.inc"
+ #include "../tools_worker.inc"
++#include "fused_runtime.inc"
+ 
+ static int prepare_native(void *frame, int k);
+ static void on_raw(void *frame)
+@@ -463,12 +469,13 @@
+     const uint16_t *src;
+     uint16_t *dst;
+     float black;
++    struct x2v_hist_packet *histogram_packet;
+ } P = { .mu = PTHREAD_MUTEX_INITIALIZER, .go = PTHREAD_COND_INITIALIZER, .done = PTHREAD_COND_INITIALIZER };
+ 
+ static void part_rows(int part)
+ {
+     int h = pre.g.height;
+-    prr_pre_rows(&pre, P.src, P.dst, P.black, h * part / POOL_PARTS, h * (part + 1) / POOL_PARTS);
++    x2v_fused_rows(&fused_pre_ops, &pre, P.src, P.dst, P.black, h * part / POOL_PARTS, h * (part + 1) / POOL_PARTS, P.histogram_packet);
+ }
+ 
+ static void *pool_worker(void *arg)
+@@ -490,10 +497,10 @@
+     return NULL;
+ }
+ 
+-static void preprocess(const uint16_t *src, uint16_t *dst, float black)
++static void preprocess(const uint16_t *src, uint16_t *dst, float black, struct x2v_hist_packet *histogram_packet)
+ {
+     pthread_mutex_lock(&P.mu);
+-    P.src = src; P.dst = dst; P.black = black;
++    P.src = src; P.dst = dst; P.black = black; P.histogram_packet = histogram_packet;
+     P.pending = POOL_PARTS - 1;
+     P.gen++;
+     pthread_cond_broadcast(&P.go);
+@@ -530,10 +537,17 @@
+         static uint32_t wb_clip;
+         uint32_t clip = atomic_load(&S.clip);
+         uint64_t t = now_ns();
+-        tools_stats_maybe(src, u64(frame, 0x30));
+-        float black = prr_pre_black(&pre, src);
++        struct x2v_hist_packet *histogram_packet = NULL;
++        if (atomic_load(&fused_hist_active)) histogram_packet=fused_hist_begin(frame,t);
++        else tools_stats_maybe(src,u64(frame,0x30));
++        float black=x2v_fused_black(&fused_pre_ops,&pre,src,histogram_packet);
++        /* Validate once on callback owner before the four pool workers. */
++        if(histogram_packet&&!x2v_hist_validate_pre(histogram_packet,&pre)){
++            x2v_hist_producer_abort(&fused_hist_engine,histogram_packet);histogram_packet=NULL;
++        }
+         if (clip != wb_clip) { clip_wb(src, 0, black); wb_clip = clip; }
+-        preprocess(src, enc.fr[fs].va, black);
++        preprocess(src, enc.fr[fs].va, black, histogram_packet);
++        if(histogram_packet) (void)x2v_hist_producer_finish(&fused_hist_engine,histogram_packet);
+         tools_trace_pre(t);
+         note_ms(&S.pre_ms_max, t);
+     }
+@@ -1562,11 +1576,14 @@
+                 last_seq = seq;
+                 int st = atomic_load(&S.state);
+                 if (!strcmp(verb, "rec") && (st == ST_IDLE || st == ST_ERROR)) {
++                    if(!atomic_load(&fused_hist_active)) (void)fused_hist_activate();
+                     int mode = !strcmp(arg2, "h264") ? MODE_H264 : !strcmp(arg2, "dng") ? MODE_DNG : MODE_PRR;
+                     int e = arg2[0] && mode == MODE_PRR && strcmp(arg2, "prores_raw") ? EINVAL : begin_clip(arg, mode);
+                     if (e) { S.error = e; atomic_store(&S.state, ST_ERROR); }
+                     fprintf(stderr, "X2V_RESIDENT rec dir=%s codec=%s rc=%d\n", arg, mode_name[mode], e);
+                 } else if (!strcmp(verb, "prep") && st == ST_IDLE) {
++                    int hr=fused_hist_activate();
++                    fprintf(stderr,"X2V_HIST activate rc=%d\n",hr);
+                     int pe = 0; /* AF idle trial: encoder opens on actual record. */
+                     /* AF investigation uses ProRes RAW. Keep the four extra DNG
+                      * slots lazy; begin_dng() still prepares them when requested. */
+@@ -1581,16 +1598,22 @@
+                     if (st == ST_RECORDING) end_clip(seq);
+                     x2v_motion_release();
+                     atomic_store(&released, 1);
++                    fused_hist_revoke();
+                     reference_exposure_stop();
++                    int he=fused_hist_stopped();
++                    if(he){S.error=he;atomic_store(&S.state,ST_ERROR);ack=seq;write_status(ack);continue;}
+                     fprintf(stderr, "X2V_RESIDENT release guard_absorbed=%u\n", x2v_session_guard_absorbed());
+                 } else if (!strcmp(verb, "stop") && st == ST_RECORDING) {
+                     end_clip(seq);
+                 } else if (!strcmp(verb, "quit")) {
+                     atomic_store(&released, 1);
++                    fused_hist_revoke();
+                     reference_exposure_stop();
+                     if (st == ST_RECORDING) end_clip(seq);
+                     x2v_motion_release();
+                     vrec_disarm();
++                    int he=fused_hist_stopped();
++                    if(he){S.error=he;atomic_store(&S.state,ST_ERROR);ack=seq;write_status(ack);return NULL;}
+                     ack = seq;
+                     write_status(ack);
+                     return NULL;
+@@ -1638,6 +1661,9 @@
+ {
+     const char *t = getenv("X2V_RESIDENT");
+     if (!t || strcmp(t, RESIDENT_TOKEN)) return;
++    /* CPU-only packet initialization precedes enabled/callbacks/consumer.
++     * Activation and any stats processing still wait for an owned RAW source. */
++    if(!x2v_hist_engine_init(&fused_hist_engine,(unsigned)getpid())) atomic_store(&fused_hist_initialized,1);
+     int e = hook_bind();
+     mkdir(LIVE_DIR, 0755);
+     for (int i = 0; !e && i < BASE_SLOTS; i++)
+--- 17g/tools_raw_runtime.inc
++++ hist-fused/tools_raw_runtime.inc
+@@ -9,15 +9,24 @@
+ 
+ static void tools_stats_maybe(const void *raw, uint64_t source_ts)
+ {
++    /* RAW-view PRR preview map_copy must not duplicate queued fused sampling. */
++    if(fused_hist_recording_active())return;
+     uint64_t now = now_ns();
+     if (!atomic_load(&tools_stats_enabled) || now - atomic_load(&tools_stats_at) < 200000000ull) return;
+     if (pthread_mutex_trylock(&tools_stats_mu)) return;
++    uint64_t current_at=atomic_load(&tools_stats_at);
++    /* Recheck after preemption before trylock: an asynchronous newer sample
++     * or a PRR mode switch may have won since the original early gate. */
++    if(fused_hist_recording_active() || !source_ts || (tools_stats_ts && source_ts<=tools_stats_ts) || now<current_at || now-current_at<200000000ull){
++        pthread_mutex_unlock(&tools_stats_mu);return;
++    }
+     static const struct prr_pre_geom geom = PRR_PRE_GEOM_MODE21;
+     struct timespec realtime;
+     clock_gettime(CLOCK_REALTIME, &realtime);
+     tools_raw_collect(&tools_stats, raw, &geom, SENSOR_WHITE, TOOLS_FPS == 30);
+     tools_stats_epoch = (uint64_t)realtime.tv_sec * 1000 + realtime.tv_nsec / 1000000;
+     tools_stats_ts = source_ts;
++    memset(&tools_fused_meta,0,sizeof tools_fused_meta);
+     tools_stats_seq++;
+     atomic_store(&tools_stats_at, now);
+     pthread_mutex_unlock(&tools_stats_mu);
+@@ -38,15 +47,17 @@
+         if (f) { (void)fgets(codec, sizeof codec, f); fclose(f); }
+         atomic_store(&tools_stats_prr, !strncmp(codec, "prores_raw", 10));
+     }
++    fused_hist_consume();
+     if (!atomic_load(&tools_stats_enabled)) return;
+     static unsigned published;
+     struct tools_raw_stats data;
+     uint64_t at, ts, epoch;
++    struct x2v_hist_meta fused_meta;
+     unsigned seq;
+     pthread_mutex_lock(&tools_stats_mu);
+     seq = tools_stats_seq;
+     if (!seq || seq == published) { pthread_mutex_unlock(&tools_stats_mu); return; }
+-    data = tools_stats; ts = tools_stats_ts; epoch = tools_stats_epoch;
++    data = tools_stats; ts = tools_stats_ts; epoch = tools_stats_epoch; fused_meta=tools_fused_meta;
+     at = atomic_load(&tools_stats_at);
+     pthread_mutex_unlock(&tools_stats_mu);
+     FILE *f = fopen(LIVE_DIR "/exposure-raw.json.tmp", "w");
+@@ -72,6 +83,6 @@
+     }
+     for (int i=0;i<256;i++)
+         fprintf(f, "%s%u", i ? "," : "", peak>0 ? (unsigned)(density[i]*255/peak+.5) : 0);
+-    fputs("]}\n", f);
++    fputs("]",f); fused_hist_write_fields(f,&fused_meta); fputs("}\n",f);
+     if (!fclose(f) && !rename(LIVE_DIR "/exposure-raw.json.tmp", LIVE_DIR "/exposure-raw.json")) published=seq;
+ }

@@ -1,0 +1,35 @@
+{
+  "status": "HOST_PACKAGE_PREPARED",
+  "archive": "releases/x2v-20261117q-dynamicrows/x2v-20261117q-permanent.tar",
+  "archive_sha256": "bdf2c6074d91d4f791b8e7f85db0b54e6de41c3ab32ecc8ec676639b5e24fee2",
+  "archive_bytes": 337920,
+  "manifest_sha256": "3763741492d16584418e0dff1b059328988a10d1c15f5299f870539d33b4c73c",
+  "dependencies_sha256": "b2a3d9051cf99127661d115fb5c1ec33e60544bd79f8d403a0c9aa048c97b9c3",
+  "host_test_sha256": "006623ca15ace334f923aa53959768626a5e3b63938054316f1836b556bf4335",
+  "host_tests": {
+    "status": "PASS",
+    "tests": [
+      "stage/publish only on q/unpublish/b-handoff/restore",
+      "missing_i24: preserved 17b selector and old g30",
+      "low_space: preserved 17b selector and old g30",
+      "old_mapped: preserved 17b selector and old g30",
+      "fail_q_write: preserved 17b selector and old g30",
+      "bad_q_script: preserved 17b selector and old g30"
+    ],
+    "cases": 6,
+    "runner": "mksh + isolated filesystem + mocked statfs/mount/restorecon/pidof",
+    "scripts_sha256": {
+      "common.sh": "736584be0006efeec08d2d3179bdf39d977047c9e94d107b73c03971352c6cbe",
+      "publish.sh": "50429f91353a7f97de9b712e22bdd8803700be8edc56767e9e448cb5458b701a",
+      "rollback.sh": "6a9edd8083b4f5359169c9d14b2c7371d6df88f4827199601995312bd9583c17",
+      "stage.sh": "17bdf10807f6ce1a754ea8a91d7ff1d6a2e129123fb8d22e4638e495c691968a"
+    },
+    "device_tested": false,
+    "exitcode": 0
+  },
+  "archive_roundtrip": "PASS",
+  "installed": false,
+  "boot_published": false,
+  "camera_operations": false,
+  "device_acceptance_for_permanent_package": "NOT RUN"
+}

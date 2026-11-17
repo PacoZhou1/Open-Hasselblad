@@ -1,0 +1,10 @@
+{
+  "status": "PASS actual stage completed after transport timeout",
+  "first_tool_error_preserved": "stage-report.json",
+  "completion_receipt": "STAGED 045d365d4e77fe2b6ae2d09198388d03d0ca4766a5941b2016dcca822c1722f6 b2a3d9051cf99127661d115fb5c1ec33e60544bd79f8d403a0c9aa048c97b9c3\n43 4096\n/dev/block/mmcblk0p16 /system ext4 ro,seclabel,relatime 0 0",
+  "reran_stage": false,
+  "repeated_dependency_batch": false,
+  "boot_published": false,
+  "retired_file": "/system/lib64/libx2v_vot30_writerfix_20261117g.so",
+  "i24_removed": false
+}

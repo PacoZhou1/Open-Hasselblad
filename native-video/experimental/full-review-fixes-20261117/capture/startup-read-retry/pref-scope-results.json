@@ -1,0 +1,36 @@
+{
+  "layer": "actual installed dependency source, mocked atomic subprocess; shell variable scope only",
+  "source": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/releases/x2v-20261116c/files/system/etc/x2v/x2v_vot_preference_20261113b.sh",
+  "source_sha256": "c11ac5ee82086aa26b572078dedc603b4e753c10918f6c65e55444f8d167570d",
+  "tests": [
+    {
+      "original": "false",
+      "atomic_rc": 0,
+      "status": "PASS",
+      "exitcode": 0,
+      "output": "0\n",
+      "stderr": "",
+      "atomic_calls": ""
+    },
+    {
+      "original": "true",
+      "atomic_rc": 0,
+      "status": "PASS",
+      "exitcode": 0,
+      "output": "0\n",
+      "stderr": "",
+      "atomic_calls": "store true false 1\n"
+    },
+    {
+      "original": "true",
+      "atomic_rc": 1,
+      "status": "PASS",
+      "exitcode": 0,
+      "output": "1\n",
+      "stderr": "",
+      "atomic_calls": "store true false 1\n"
+    }
+  ],
+  "passed": 3,
+  "failed": 0
+}

@@ -1,0 +1,33 @@
+{
+  "overall": "WAITING FOR ACTUAL USB PHOCUS CHOICE; no source entry",
+  "normal_restart": {
+    "status": "PASS vendor normal reboot, not physical power-cycle",
+    "request_count": 1,
+    "reply": "Ok",
+    "boot_before": "60bc21ee-25c3-4ddf-9ab2-1d85c8ff55a1",
+    "boot_after": "67986cee-fabe-41f0-a7e7-1899afdddac3"
+  },
+  "boot_chain": {
+    "status": "PASS actual automatic q runtime after changed bootID",
+    "selector": "/system/etc/x2v/x2v_product_boot_20261117q.sh",
+    "runtime": "/system/bin/sh /blackbox/x2v-dynamicrows-20261117q/supervisor_q.sh",
+    "hashes": "5961e287647da32e0dd13a41056d15764182073fdfdc00d9e062d47679031347  /system/etc/x2v/x2v_product_boot_20261117q.sh\n93a3a193fd350c08cf065342e67a40d797a9f7b30945296a65c142ddfe971482  /system/etc/x2v/x2v_video_supervisor_20261117q.sh",
+    "GUI_loader": "17h actual mapped"
+  },
+  "health": {
+    "status": "BLOCKED USB40 prompt",
+    "native": "active_error = true\nCouldn't convert variant: QVariant(QVariantMap, QMap((\"ACTION\", QVariant(int, 1))(\"CAT\", QVariant(int, 5))(\"CODE\", QVariant(int, 40))(\"METADATA\", QVariant(QDBusArgument, ))(\"TIMEOUT\", QVariant(int, 0))(\"UID\", QVariant(int, 1))))\ncurrent_error = Item {ACTION = 1, CAT = 5, CODE = 40, METADATA = Item {}, TIMEOUT = 0, UID = 1}\nsystem_state = E_SystemState_Active(1)\ntemperature_status = E_TemperatureStatus_Low(1)",
+    "GUI_stock": "usb_connected",
+    "mode": "photo",
+    "source_pid": 0
+  },
+  "keepawake": {
+    "status": "PASS restored existing lease no debug global wake acquired",
+    "watchdog_pid": 3932,
+    "host_pid": 2146,
+    "lease": "1794931532\n1794931391"
+  },
+  "post_reboot_recording": "NOT RUN pending actual Phocus selection and errorfalse",
+  "connection": "released",
+  "updated_at": 1794931464.3015292
+}

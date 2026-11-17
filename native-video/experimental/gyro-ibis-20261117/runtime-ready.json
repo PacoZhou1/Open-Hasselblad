@@ -1,0 +1,6 @@
+{
+  "gui": "/Users/paco/Documents/ChatGPT/\u54c8\u82cf/native-video/experimental/gyro-ibis-20261117/gui-tracking-20261117m",
+  "loader_string_replacements": 1,
+  "mode": "temporary candidate; permanent boot remains 20261116c",
+  "motion_sensor_rate": "native 200Hz requested; on-camera observed approximately 199.2Hz at 24/25/30fps"
+}
