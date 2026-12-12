@@ -1,0 +1,85 @@
+{
+  "version": "20261212a",
+  "sha256": "7c3929f1f66095dee0a0f2702a296719953840cd4c2cb92ccb9e91d06cca49a5",
+  "device_checks": {
+    "photo_menu_open_and_return": true,
+    "physical_shutter": [
+      {
+        "format": "ProRes RAW",
+        "fourcc": "aprn",
+        "width": 3888,
+        "height": 2912,
+        "fps": 24,
+        "frames": 151,
+        "dropped": 0,
+        "lost": 0,
+        "error": 0,
+        "duration": 6.292,
+        "input_route": 3,
+        "accepted_phases": [
+          "idle",
+          "recording"
+        ]
+      },
+      {
+        "format": "ProRes RAW",
+        "fourcc": "aprn",
+        "width": 3888,
+        "height": 2912,
+        "fps": 25,
+        "frames": 313,
+        "dropped": 0,
+        "lost": 0,
+        "error": 0,
+        "duration": 12.52,
+        "input_route": 3,
+        "accepted_phases": [
+          "idle",
+          "recording"
+        ]
+      },
+      {
+        "format": "ProRes RAW",
+        "fourcc": "aprn",
+        "width": 3888,
+        "height": 2912,
+        "fps": 30,
+        "frames": 288,
+        "dropped": 0,
+        "lost": 0,
+        "error": 0,
+        "duration": 9.6,
+        "input_route": 3,
+        "accepted_phases": [
+          "idle",
+          "recording"
+        ]
+      }
+    ],
+    "manual_to_aperture_to_manual_fps": 25,
+    "playback_fps": 24,
+    "packaged_30fps_extra": {
+      "frames": 302,
+      "seen": 303,
+      "miss_seconds": [
+        0.666684
+      ],
+      "native_ids_contiguous": true,
+      "steady_drops": 0,
+      "decoded_bytes": 22643712,
+      "first_bayer_sha256": "f10e2e9dd1fa581776277c897ec2d4c869de0e5a17d2510ae25f4c8880f44e14"
+    }
+  },
+  "reboot": {
+    "boot_id_changed": true,
+    "selector": "/system/etc/x2v/x2v_product_boot_20261212a.sh",
+    "supervisor": "/blackbox/x2v-input-release-20261212a/supervisor.sh",
+    "loader": "/system/lib64/libx2v_gui_motion_20261212a.so",
+    "read_only": true,
+    "photo_ready": true,
+    "source_pid": 0,
+    "input_route": 0,
+    "active_error": false,
+    "stock_screen": "control_screen"
+  }
+}

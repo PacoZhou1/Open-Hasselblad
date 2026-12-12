@@ -1,0 +1,21 @@
+{
+  "version": "20261209a",
+  "base": "20261118r",
+  "base_commit": "a24f7f17f",
+  "local_device_test_source_digests": {
+    "af-watch.sh": "be2cf83e0823c582361366559e2d5a4146041285937fd34f5e0feaf9cef30083",
+    "session.sh": "8e4cbf5675942e391e02287c926e91438d303133ed7eb6ac7c27dc05cfdb8b50",
+    "supervisor.sh": "f9c942f5b25c37107c7ab5c4c4be3c1f2af878eecf79f4af789dd61e00f8ce60"
+  },
+  "files": {
+    "payload/blackbox/x2v-standby-20261209a/af-watch.sh": "be2cf83e0823c582361366559e2d5a4146041285937fd34f5e0feaf9cef30083",
+    "payload/blackbox/x2v-standby-20261209a/session.sh": "fd17853de1605120fd66a50c03aae7f17605948d7c5c98afdf116b6cf2e4b958",
+    "payload/blackbox/x2v-standby-20261209a/supervisor.sh": "47aba290d3c7f9a809a167ff47efb8f1c6bb0fb870fe3142794f7c18384e1bf4",
+    "payload/system/etc/x2v/x2v_video_supervisor_20261209a.sh": "aedb72ea8a26841516c3dffc1ad0b3745557d39ea91f24cc41552f57e9d2fc0c",
+    "payload/system/etc/x2v/x2v_product_boot_20261209a.sh": "c2e4dc344dfa2bd108d5e3ed8da8c0461f0ff5dfb92a7b3fa9cadc5b4f4cd2fd"
+  },
+  "permanent_scope": "AF standby guard, same-process video wake and bounded native recovery",
+  "inherits_original_recorders_and_gui": true,
+  "isp_denoising_included": false,
+  "bad_pixel_trial_included": false
+}

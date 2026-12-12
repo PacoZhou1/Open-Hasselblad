@@ -1,0 +1,382 @@
+--- a/gui/main.qml
++++ b/gui/main.qml
+@@ -73,31 +73,29 @@
+     // The owned native service absorbs still capture and publishes one full-press edge.
+     // Qt receives no separate recording action, so one body press cannot toggle twice.
+     property bool nativeShutter: false
+-    // While the video service owns the graph, let the vendor's half-only
+-    // override forward the key to Qt without starting the still/ToF path.
+-    // Native full press still uses the same recorder counter.
+-    readonly property int videoShutterOverride: rec.session !== "up" ? 0 :
+-        nativeShutter ? HblmTypes.E_CameraKeyOption_OverrideHalfPress :
+-        recorder.videoMode && !drive.driveVisible ? 3 : 0
+-
+-    function ensureVideoHalfOverride() {
+-        if (rec.session !== "up" || !nativeShutter || !rec.fresh ||
+-                root.publishedSourcePid <= 0 || rec.mode !== "video") return;
+-        // KeyFocusHandler normally applies the nearest override. Some vendor
+-        // popups explicitly request None or Listen; reassert half-only after
+-        // the focus change while leaving a stricter native override alone.
+-        var camera = FocusProxy.Camera;
+-        var current = camera.forward_input_events;
+-        if (current === HblmTypes.E_CameraKeyOption_None ||
+-                current === HblmTypes.E_CameraKeyOption_Listen) {
+-            camera.forward_input_events = HblmTypes.E_CameraKeyOption_OverrideHalfPress;
+-        }
+-    }
+-    onVideoShutterOverrideChanged: Qt.callLater(root.ensureVideoHalfOverride)
+-    onActiveFocusItemChanged: Qt.callLater(root.ensureVideoHalfOverride)
++    // The session (not a preference, popup or frame rate) owns both detents.
++    // OverrideHalfPress still permits the OEM still shutter on a video graph.
++    readonly property int videoShutterOverride: rec.session === "up" ? HblmTypes.E_CameraKeyOption_Override : 0
++    readonly property int inputRoute: FocusProxy.Camera.forward_input_events
++    readonly property bool guardWritable: videoShutterOverride !== 0 && rec.fresh &&
++        publishedSourcePid > 0 && rec.mode === "video" && !rec.usbHold &&
++        FocusProxy.System.system_state === HblmTypes.E_SystemState_Active
++    function ensureVideoKeys() {
++        if (!guardWritable || inputRoute === videoShutterOverride) return;
++        FocusProxy.Camera.forward_input_events = videoShutterOverride;
++        uiLog("video_key_rearm", {pid:publishedSourcePid, route:inputRoute});
++    }
++    onGuardWritableChanged: Qt.callLater(root.ensureVideoKeys)
++    onInputRouteChanged: Qt.callLater(root.ensureVideoKeys)
++    onActiveFocusItemChanged: Qt.callLater(root.ensureVideoKeys)
++    // Also recover if a popup changed the route during an asynchronous acknowledgement.
++    Timer { interval: 450; repeat: true; running: root.guardWritable && root.inputRoute !== root.videoShutterOverride
++            onTriggered: root.ensureVideoKeys() }
+     function pollNativeShutter() {
++        var epoch = shutterEpoch;
+         FileRequests.read("native-shutter", "file:///tmp/x2v-live/fullpress", function(status, text) {
+-            var on = String(text || "").trim() === "1";
++            if (epoch !== root.shutterEpoch || !root.publishedSourcePid || rec.session !== "up") return;
++            var on = (status === 0 || status === 200) && String(text || "").trim() === "1";
+             if (on !== root.nativeShutter) { root.nativeShutter = on; uiLog("native_shutter", {on: on}); }
+             });
+     }
+@@ -130,19 +128,21 @@
+     function handleVideoFullPress(event, released) {
+         if (!event) return false;
+         if (!released) logKey("viewfinder", event);
+-        if (!recorder.videoMode || !bodyKeys.isFullPressEvent(event)) return false;
++        if (!root.videoShutterOverride || !bodyKeys.isFullPressEvent(event)) return false;
+         // The native counter is authoritative, including on a long-held press.
+         bodyKeys.semanticShutterInput("full_press", released);
+         event.accepted = true;
+         return true;
+     }
+     function consumeVideoHalfPress(event, released) {
+-        if (!event || root.videoShutterOverride !== HblmTypes.E_CameraKeyOption_OverrideHalfPress ||
+-                !recorder.videoMode || root.stockState() !== "liveview" || !bodyKeys.isHalfPressEvent(event))
+-            return false;
++        if (!event || !root.videoShutterOverride || !bodyKeys.isHalfPressEvent(event)) return false;
+         if (!event.isAutoRepeat) root.uiLog("video_half_press", {released:released, sourcePid:root.publishedSourcePid});
+         event.accepted = true;
+         return true;
++    }
++    function consumeVideoKey(event, released) {
++        if (!event || !root.videoShutterOverride) return false;
++        return consumeVideoHalfPress(event, released) || handleVideoFullPress(event, released);
+     }
+     function handleVideoZoom(event, released) {
+         if (!event || released || event.isAutoRepeat || !recorder.videoMode || rec.session !== "up")
+@@ -251,7 +251,7 @@
+         source: "X2VLiveViewImage.qml"
+         onLoaded: {
+             item.videoMenuRequested.connect(root.beginVideoMenu);
+-            item.videoHalfPressHandler = root.consumeVideoHalfPress;
++            item.videoHalfPressHandler = root.consumeVideoKey;
+             item.touchTracking.trialEnabled=Qt.binding(function() { return root.votState.enabled===true && root.arbitraryIntentHookReady; });
+             item.touchTracking.videoMode=Qt.binding(function() { return recorder.videoMode && rec.session==="up"; });
+             // 17f sessions for these profiles install the matching shared ML
+@@ -277,7 +277,7 @@
+                 if (action==="recovery_required") { root.votRecoveryHold=true;root.writeAfContext(); }
+             });
+             item.videoAfNavigation = Qt.binding(function() { return recorder.videoMode && rec.session === "up" && root.nativeShutter; });
+-            mainContentLoader.setSource("X2VMainContent.qml", {liveviewLoader: liveviewLoader,
++            mainContentLoader.setSource("X2VMainContent.qml", {liveviewLoader: liveviewLoader, videoKeyHandler:root.consumeVideoKey,
+                 videoHandoffControlled:Qt.binding(function() { return modeTransition.active; })});
+         }
+         Keys.onPressed: (event) => {
+@@ -379,7 +379,6 @@
+             item.videoHandoffLiveViewSuppressed.connect(function(requested,count) {
+                 root.uiLog("mode_liveview_gui_suppressed",{enabled:requested,count:count});
+             });
+-            root.installKeyHook();
+             root.uiLog("stock_root_loaded", {status: status});
+         }
+     }
+@@ -425,6 +424,7 @@
+         property string profileId: ""
+         property string mode: "photo"
+         property string session: "down"
++        property bool usbHold: false
+         property real seconds: 0
+         property int frames: 0
+         property double seenAt: 0
+@@ -443,6 +443,7 @@
+             if (typeof v.phase === "string") phase = v.phase;
+             detail = typeof v.detail === "string" ? v.detail : "";
+             if (v.mode === "video" || v.mode === "photo") mode = v.mode;
++            usbHold = v.usb_hold === true;
+             if (typeof v.session === "string") session = v.session;
+             seconds = typeof v.seconds === "number" ? v.seconds : 0;
+             frames = typeof v.frames === "number" ? v.frames : 0;
+@@ -621,7 +622,8 @@
+         id: bodyKeys
+         recorder: recorder
+         recordingProfiles: profileSelection
+-        hardwareShutterReady: rec.backendReady && root.nativeShutter && root.shutterCounterReady
++        hardwareShutterReady: root.guardWritable && root.inputRoute === root.videoShutterOverride &&
++                              root.nativeShutter && root.shutterCounterReady
+         viewfinderReady: rec.session === "up" && root.stockState() === "liveview" &&
+                          !modeTransition.active && !root.videoMenuPending && !root.isoWbShown
+         galleryOpen: videoGallery.visible
+@@ -730,49 +732,8 @@
+         });
+         root.uiLog("browse_hook", {installed: true});
+     }
+-    property var keyHookItem: null
+-    property bool keyHooked: false
+-    function installKeyHook() {
+-        var stock = mainContentLoader.item;
+-        if (!stock || stock === keyHookItem || typeof stock.keyPressed !== "function") return;
+-        // Once per stock item: where keyPressed is a declared QML function it is read-only,
+-        // and every retry from the timer below only threw again.
+-        keyHookItem = stock;
+-        keyHooked = false;
+-        var origPressed = stock.keyPressed;
+-        var origReleased = stock.keyReleased;
+-        try {
+-            hookKeys(stock, origPressed, origReleased);
+-            keyHooked = true;
+-        } catch (e) {
+-            root.uiLog("key_hook", {installed: false, error: String(e)});
+-        }
+-    }
+-    function hookKeys(stock, origPressed, origReleased) {
+-        stock.keyPressed = function (event) {
+-            if (bodyKeys.isPlayEvent(event)) {
+-                root.handlePlay();
+-                event.accepted = true;
+-                return;
+-            }
+-            if (root.handleVideoZoom(event, false)) return;
+-            if (recorder.videoMode && bodyKeys.isFullPressEvent(event)) {
+-                root.shutterTrigger("stock_hook", {key: event.key});
+-                event.accepted = true;
+-                return;
+-            }
+-            origPressed(event);
+-        };
+-        if (typeof origReleased === "function") {
+-            stock.keyReleased = function (event) {
+-                if (recorder.videoMode && bodyKeys.isFullPressEvent(event)) {
+-                    event.accepted = true;
+-                    return;
+-                }
+-                origReleased(event);
+-            };
+-        }
+-    }
++    readonly property bool keyHooked: !!mainContentLoader.item &&
++        typeof mainContentLoader.item.videoKeyHandler === "function"
+
+     PrrFrameSurface {
+         id: rgbSurface
+@@ -1195,6 +1156,8 @@
+         root.resetRawExposure();
+         root.cancelPendingExposureRecord("source");
+         resetShutterCounter();
++        nativeShutter = false;
++        if (publishedSourcePid > 0) Qt.callLater(root.pollNativeShutter);
+         votState=({});votQuietToken="";votPendingFrame=null;
+         if (publishedSourcePid>0) votRecoveryHold=false;
+     }
+@@ -1399,6 +1362,9 @@
+                  histogramEnabled: root.rawHistogramEnabled, histogramVisible: exposureAssist.visible, rawHistogramValid: root.rawExposureStatus.valid, rawHighValid: root.rawExposureStatus.highValid, rawHigh: root.rawExposureStatus.high, gallery: videoGallery.visible, clips: playbackController.clips.length, playing: playbackController.active,
+                  firstClip: playbackController.clips.length ? playbackController.clips[0].id : "",
+                  settings: !!root.settingsOpen, drive: drive.driveVisible, stock: root.stockState(),
++                 menuEntry: experimentalUiLoader.item ? experimentalUiLoader.item.entryShown : false,
++                 gridCount: experimentalUiLoader.item && experimentalUiLoader.item.stockGrid ? experimentalUiLoader.item.stockGrid.count : -1,
++                 inputRoute: root.inputRoute, guardWritable: root.guardWritable, bodyReady: bodyKeys.hardwareShutterReady,
+                  keyHooked: root.keyHooked, browseHooked: root.browseHookItem !== null, preferenceHooked: root.arbitraryIntentHookReady,
+                  nativeShutter: root.nativeShutter, keyOverride: root.videoShutterOverride,
+                  focusMagnify: root.focusMagnify, playbackPhase: playbackController.phase,
+@@ -1530,6 +1496,6 @@
+     Timer { interval: 100; repeat: true; running: rec.phase === "recording" || recorder.shownSeconds > 0; onTriggered: recorder.tick() }
+     Component.onCompleted: { root.readGyroExportPreference(); root.readVideoIbisPreference(); root.readHistogramPreference(); root.writeCmd("hello"); Qt.callLater(root.logKeymap); }
+     // Playback goes through toggle_screen, not keyPressed: its hook needs no key hook.
+-    Timer { interval: 800; running: !!mainContentLoader.item; repeat: true; onTriggered: { root.installKeyHook(); root.installBrowseHook(); root.installArbitraryIntentHook(); root.patchLiveviewZoom(); } }
++    Timer { interval: 800; running: !!mainContentLoader.item; repeat: true; onTriggered: { root.installBrowseHook(); root.installArbitraryIntentHook(); root.patchLiveviewZoom(); } }
+     Timer { interval: 2500; running: true; onTriggered: root.screenshot("prr-gui-live") }
+ }
+--- a/gui/X2VMainContent.qml
++++ b/gui/X2VMainContent.qml
+@@ -37,6 +37,7 @@
+     // We assume that this loader has finished successful and assigned from start
+     property Loader liveviewLoader: null
+     property bool videoHandoffControlled: false
++    property var videoKeyHandler: null
+     readonly property int handoffSuppressedCount: stateMachineViewModel.suppressedCount
+     signal videoHandoffLiveViewSuppressed(bool requested, int count)
+
+@@ -81,6 +82,7 @@
+
+     function keyPressed(event: KeyEvent)
+     {
++        if (videoKeyHandler && videoKeyHandler(event, false)) return;
+         if (event.isAutoRepeat) {
+             return
+         }
+@@ -110,6 +112,7 @@
+
+     function keyReleased(event: KeyEvent)
+     {
++        if (videoKeyHandler && videoKeyHandler(event, true)) return;
+         if (MKeys.isCustomButton(event)) {
+             stateMachineViewModel.customButton(MKeys.getCustomButton(event), false)
+         } else if (MKeys.pressedFnAcc(KeyFn.Afd, event)) {
+--- a/gui/ExperimentalMenuEntry.qml
++++ b/gui/ExperimentalMenuEntry.qml
+@@ -3,12 +3,16 @@
+ Item {
+     id:root;objectName:"x2vExperimentalMenuEntry"
+     property var stockGrid:null
+-    property bool layoutVerified:false
+     signal openRequested()
+-    width:stockGrid?stockGrid.cellWidth:0;height:stockGrid?stockGrid.cellHeight:0
+-    x:3*width;y:2*height
+-    visible:layoutVerified && !!stockGrid && stockGrid.count===11 && stockGrid.numCols===4 &&
+-        !!stockGrid.parent.mainMenu && stockGrid.parent.mainMenu.state!=="menu"
++    readonly property var menu: stockGrid && stockGrid.parent ? stockGrid.parent.mainMenu : null
++    width: stockGrid ? stockGrid.cellWidth : 0
++    height: stockGrid ? stockGrid.cellHeight : 0
++    x: stockGrid ? (stockGrid.numCols - 1) * width : 0
++    y: stockGrid ? (stockGrid.numRows - 1) * height : 0
++    // Native favourites fill from index zero. Never cover a populated final slot.
++    visible: !!menu && menu.state !== "menu" && stockGrid.count > 0 &&
++             (stockGrid.numCols === 4 || stockGrid.numCols === 3) && stockGrid.numRows === 3 &&
++             stockGrid.count < stockGrid.numCols * stockGrid.numRows && width > 0 && height > 0
+     NativeButtons.FramedImage {
+         anchors.horizontalCenter:parent.horizontalCenter;anchors.top:parent.top
+         width:parent.width;highlightWidth:136;highlightHeight:102
+--- a/gui/ExperimentalVideoUi.qml
++++ b/gui/ExperimentalVideoUi.qml
+@@ -25,35 +25,46 @@
+     signal histogramRequested(bool enabled)
+     function toggleHistogram() { return settings.toggleHistogram(); }
+     property bool experimentalOpen:false
+-    readonly property var defaultMenus:["exposureMenu","focusMenu","qualityMenu","cropModesMenu","flashMenu","displayMenu","powerMenu","storageMenu","ibisMenu","connectionMenu","generalMenu"]
++    readonly property bool entryShown: !!menuAttachment && menuAttachment.visible
++    function syncMenu() {
++        var grid = findNamed("MainScreen_grid");
++        var host = grid ? grid.contentItem : null;
++        if (menuAttachment && (grid !== stockGrid || menuAttachment.parent !== host)) {
++            menuAttachment.visible = false;
++            menuAttachment.destroy();
++            menuAttachment = null;
++        }
++        stockGrid = grid;
++        if (host && !menuAttachment)
++            menuAttachment = entryComponent.createObject(host, {stockGrid:grid});
++    }
+     function findNamed(name) {
+-        var todo=[stockRoot];
+-        for(var n=0;todo.length && n<4096;++n){var item=todo.shift();if(!item)continue;if(item.objectName===name)return item;for(var i=0;i<item.children.length;++i)todo.push(item.children[i]);}
+-        return null;
++        var todo=[stockRoot], fallback=null;
++        for (var n=0; n<todo.length && n<4096; ++n) {
++            var item=todo[n];
++            if (!item) continue;
++            if (item.objectName===name) {
++                if (item.visible) return item;
++                if (!fallback) fallback=item;
++            }
++            for (var i=0;i<item.children.length;++i) todo.push(item.children[i]);
++        }
++        return fallback;
+     }
+     function findBelow(parent,name) {
+         var todo=[parent];for(var n=0;todo.length && n<1024;++n){var x=todo.shift();if(!x)continue;if(x.objectName===name)return x;for(var i=0;i<x.children.length;++i)todo.push(x.children[i]);}return null;
+     }
+-    function verifyLayout(grid) {
+-        if(!grid || grid.count!==11 || grid.numCols!==4 || !grid.contentItem)return false;
+-        var found=[];
+-        for(var i=0;i<grid.contentItem.children.length;++i){var x=grid.contentItem.children[i];if(x.menuName!==undefined && x.index!==undefined)found[x.index]=x.menuName;}
+-        if(found.length!==11)return false;
+-        for(var ix=0;ix<11;++ix)if(found[ix]!==defaultMenus[ix])return false;
+-        return true;
+-    }
+     function scan() {
++        syncMenu();
+         var overlay=findNamed("LiveViewOverlay_root");
+         if(!overlay && liveviewRoot)overlay=findBelow(liveviewRoot,"LiveViewOverlay_root");
+         stockBottomArea=overlay?findBelow(overlay,"bottom_area"):null;
+         stockAfIndicator=overlay?findBelow(overlay,"AfIndicator_root"):null;
+         stockMfAssist=overlay?findBelow(overlay,"MfAssistIndicator_root"):null;
+-        var grid=findNamed("MainScreen_grid");
+-        if(grid!==stockGrid){if(menuAttachment)menuAttachment.destroy();menuAttachment=null;stockGrid=grid;if(grid && grid.contentItem)menuAttachment=entryComponent.createObject(grid.contentItem,{stockGrid:grid});}
+-        if(menuAttachment)menuAttachment.layoutVerified=verifyLayout(grid);
+     }
+-    onStockRootChanged:scan()
+-    onLiveviewRootChanged:scan()
++    Component.onCompleted: Qt.callLater(root.scan)
++    onStockRootChanged: Qt.callLater(root.scan)
++    onLiveviewRootChanged: Qt.callLater(root.scan)
+     Timer { interval:300;repeat:true;running:!!root.stockRoot;onTriggered:root.scan() }
+     Component { id:entryComponent;ExperimentalMenuEntry { onOpenRequested:root.experimentalOpen=true } }
+     ExposureTouchTabs {
+@@ -81,7 +92,7 @@
+     ExperimentalVideoSettings { id:settings;gyroExportEnabled:root.gyroExportEnabled;onGyroExportRequested:(enabled)=>root.gyroExportRequested(enabled);videoIbisEnabled:root.videoIbisEnabled;onVideoIbisRequested:(enabled)=>root.videoIbisRequested(enabled);histogramEnabled:root.histogramEnabled;onHistogramRequested:(enabled)=>root.histogramRequested(enabled);profiles:root.recordingProfiles;anchors.fill:parent;visible:root.experimentalOpen;onClose:root.experimentalOpen=false }
+     Connections {
+         target:root.stockRoot;ignoreUnknownSignals:true
+-        function onStateChanged(){root.experimentalOpen=false;tabs.selectedParameter="";}
++        function onStateChanged(){root.experimentalOpen=false;tabs.selectedParameter="";Qt.callLater(root.syncMenu);}
+     }
+     Connections {
+         target:root.stockGrid && root.stockGrid.parent?root.stockGrid.parent.mainMenu:null
+--- a/session.sh
++++ b/session.sh
+@@ -565,10 +565,10 @@
+ }
+
+ # Only used on entry after the owned camera service has been verified.
+-arm_video_half_press() {
++arm_video_keys() {
+     [ -f "$LIVE/fullpress" ] && [ "$(cat "$LIVE/fullpress")" = 1 ] || return 1
+-    timeout 3 odindb-send -s camera -p forward_input_events -- 2 >/dev/null 2>&1 &&
+-        wait_field forward_input_events 'E_CameraKeyOption_OverrideHalfPress\(2\)' 3
++    timeout 3 odindb-send -s camera -p forward_input_events -- 3 >/dev/null 2>&1 &&
++        wait_field forward_input_events 'E_CameraKeyOption_Override\(3\)' 3
+ }
+ enter() {
+     ENTERING=1; ENTER_CANCELLED=0
+@@ -658,13 +658,13 @@
+         op teardown_current_dcam_stream_group && wait_idle || ok=0
+     fi
+     [ "$ok" = 1 ] && wait_field stream_group 'E_StreamGroup_Max\(255\)' 8 || ok=0
+-    # Claim the native half-only route in the owned service before building
++    # Claim the native half and full override in the owned service before building
+     # the video graph, then recheck before publishing session readiness.
+     if [ "$ok" = 1 ]; then
+-        if arm_video_half_press; then
+-            log half_press_guard_armed
++        if arm_video_keys; then
++            log video_keys_guard_armed
+         else
+-            log half_press_guard_failed_no_ack; ok=0
++            log video_keys_guard_failed_no_ack; ok=0
+         fi
+     fi
+     [ "$ok" = 1 ] && op setup_dcam_stream_group 13 && wait_idle &&
+@@ -703,8 +703,8 @@
+     fi
+     # A GUI focus change during entry can replace the requested mode. Do not
+     # announce ready unless the owned input policy is again acknowledged.
+-    if ! arm_video_half_press; then
+-        log half_press_guard_failed_before_publish
++    if ! arm_video_keys; then
++        log video_keys_guard_failed_before_publish
+         restore_stock
+         return 6
+     fi

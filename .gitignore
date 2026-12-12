@@ -26,6 +26,10 @@ native-video/outputs/
 **/evidence/accept/
 
 # Device lock and local test dumps
+local-verification/input-menu-20261212/
+local-verification/keepawake-launch.sh
+local-verification/gyro-ibis-20261117/camera-serial.lock
+native-video/product/__pycache__/
 local-verification/camera-testing.lock/
 local-verification/camera-testing-requests/
 local-verification/camera-testing-release-*.json

@@ -1,0 +1,11 @@
+{
+  "branch": "main",
+  "version": "20261212a",
+  "tag": "x2v-20261212a",
+  "model": "X2D II 100C",
+  "firmware": "1.3.16.2",
+  "release": "releases/x2v-20261212a-input",
+  "package": "x2v-20261212a-package.tar",
+  "sha256": "7c3929f1f66095dee0a0f2702a296719953840cd4c2cb92ccb9e91d06cca49a5",
+  "fallback": "20261209a"
+}
