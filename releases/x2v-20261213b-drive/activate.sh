@@ -1,0 +1,83 @@
+#!/system/bin/sh
+# Requires 13a; publish selector LAST. No stock or previous release files changed.
+set -eu
+D=/blackbox/x2v-shutter-20261213b
+STATE=/tmp/x2v-product/state.json
+SP=/system/etc/x2v/x2v_product_boot_20261213a.sh
+BOOT=/system/etc/x2v/x2v_product_boot_20261213b.sh
+STUB=/system/etc/x2v/x2v_video_supervisor_20261213b.sh
+fail() { echo "FAIL $*" >&2; exit 1; }
+current_photo() {
+    v=$(cat "$STATE")
+    echo "$v" | grep -Fq '"usb_hold":false' || fail storage_busy
+    for key in '"mode":"photo"' '"session":"down"' '"source_pid":0,' '"job_kind":""' '"fresh":true' '"photo_ready":true';do echo "$v"|grep -Fq "$key"||fail not_safe_photo;done
+    p=$(printf "%s\n" "$v"|sed -n 's/.*"supervisor_pid":\([0-9]*\).*/\1/p')
+    case "$p" in ""|*[!0-9]*|0|1) fail owner;; esac
+    runtime=$(tr "\000" " " </proc/"$p"/cmdline); [ -n "$runtime" ] || fail owner
+}
+newest() { ls -1 /system/etc/x2v/x2v_product_boot_*.sh | LC_ALL=C sort | tail -1; }
+health() {
+    timeout 4 odindb-send -s error -p active_error|grep -qx "active_error = false" || fail native_error
+    timeout 4 odindb-send -s camera -p stream_group | grep -q E_StreamGroup_Still16bit || fail not_stock_graph
+    grep -q " /system .* ro," /proc/mounts || fail system_not_readonly
+    timeout 3 odindb-send -s system -p system_state | grep -qx 'system_state = E_SystemState_Active(1)' || fail inactive
+    timeout 3 odindb-send -s system -p battery_status | grep -qx 'battery_status = E_BatteryStatus_Normal(0)' || fail battery
+    timeout 3 odindb-send -s system -p temperature_status | grep -Eq 'E_TemperatureStatus_(Low|Moderate)' || fail thermal
+    store=$(timeout 4 odindb-send -s storage -p export_storage_to_pc,ptp_mode_enabled,storage_processing_counter,format_active,remove_active)
+    for k in 'export_storage_to_pc = false' 'ptp_mode_enabled = false' 'storage_processing_counter = 0' 'format_active = false' 'remove_active = false'; do
+        printf '%s\n' "$store" | grep -qx "$k" || fail storage_busy
+    done
+    [ "$(newest)" = "$SP" ] || fail unexpected_selected_boot
+}
+
+G=/blackbox/x2v-native-20261011/gui-tracking-20261213b
+LOADER=/system/lib64/libx2v_gui_motion_20261213b.so
+cd "$D"
+current_photo
+health
+[ ! -f /blackbox/x2v-native-20261011/video/drive-before-video ] || fail restore_pending
+files=
+case "$1" in
+stage)
+    case "$runtime" in *"/blackbox/x2v-shutter-20261213a/supervisor.sh"*) ;; *) fail owner;; esac
+    [ ! -e "$G" ] && [ ! -e "$D/supervisor.sh" ] || fail stage_exists
+    sha256sum -c payload.sha >/dev/null || fail payload
+    mv "payload$G" "$G"
+    mv "payload$D/supervisor.sh" "$D/supervisor.sh"
+    files=$LOADER;;
+publish)
+    case "$runtime" in *"$D/supervisor.sh"*) ;; *) fail owner;; esac
+    [ "$(cat runtime-test)" = READY ] || fail no_trial
+    grep -Fq "$LOADER" /proc/$(pidof camera-gui)/maps || fail gui_not_loaded
+    sha256sum -c runtime.sha >/dev/null || fail runtime
+    sed -n '\|  payload/system/etc/x2v/|p' payload.sha | sha256sum -c - >/dev/null || fail payload
+    files="$STUB $BOOT";;
+*) fail action;;
+esac
+for dest in $files; do
+    [ ! -e "$dest" ] && [ ! -e "$dest.pending" ] || fail unexpected_file
+done
+[ "$(stat -f -c %a /system)" -gt 48 ] || fail system_space
+rw=0
+cleanup() {
+    rc=$?
+    trap - EXIT HUP INT TERM
+    if [ "$rw" = 1 ]; then
+        for dest in $files;do rm -f "$dest.pending";done
+        mount -o remount,ro /system || exit 10
+    fi
+    exit "$rc"
+}
+trap cleanup EXIT
+trap 'exit 128' INT TERM HUP
+mount -o remount,rw /system
+rw=1
+for dest in $files; do
+    cp "payload$dest" "$dest.pending"
+    chmod 755 "$dest.pending"
+    restorecon "$dest.pending"
+    cmp "payload$dest" "$dest.pending"
+    mv "$dest.pending" "$dest"
+done
+if [ "$1" = publish ];then [ "$(newest)" = "$BOOT" ] || fail selector;fi
+echo "OK 20261213b $1"

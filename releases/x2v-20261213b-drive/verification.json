@@ -1,0 +1,38 @@
+{
+  "version": "20261213b",
+  "model": "X2D II 100C",
+  "firmware": "1.3.16.2",
+  "installed": true,
+  "direct_fallback": "20261213a",
+  "requires": [
+    "20261212b",
+    "20261213a"
+  ],
+  "packages": {
+    "releases/x2v-20261212b-quality/x2v-20261212b-package.tar": "c359894b526b26ce4b1a6938f4ceea61c248214daa2ab48252918ced793c011e",
+    "releases/x2v-20261213a-shutter/x2v-20261213a-package.tar": "eb420e07bba97f6c9afed8da2f2029bafb00726aa17ebe3cdb7a508e3fab2fb6",
+    "releases/x2v-20261213b-drive/x2v-20261213b-package.tar": "8d2956ea6751dc5b840d00f79ab70243c1903c0b71c9e6558a1d5bf5810dba02"
+  },
+  "startup": {
+    "new_boot_id": true,
+    "selected_boot": "20261213b",
+    "supervisor": "20261213b",
+    "loaded_gui": "20261213b",
+    "player": "20261212b",
+    "runtime_sha_match": true,
+    "system_read_only": true,
+    "error": false,
+    "lens": "XCD 90V",
+    "drive": "Single",
+    "keys": "None",
+    "live_view": "Active",
+    "state": "photo",
+    "video_rate": 30
+  },
+  "ui": {
+    "host": "photo/timer, video, recreated control page, timer restoration, single, late timer; pixel check",
+    "physical": "90V: live view timer removed; control page PNG and press accepted by user"
+  },
+  "shutter": "Recorder, drive guard and AF watch identical to 20261213a. 30 fps physical checks documented there. No additional recording in UI-only update.",
+  "nr": "Unchanged 12b OEM short DPC, no global RAW NR or new per-body map."
+}

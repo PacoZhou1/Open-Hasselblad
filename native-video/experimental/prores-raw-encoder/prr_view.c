@@ -25,7 +25,11 @@ void prr_view_setup(struct prr_view *v, const struct prr_dec_meta *meta, int wid
     v->out_w = width / v->scale;
     v->out_h = height / v->scale;
     float wb[3] = { meta->wb_red > 0 ? meta->wb_red : 1, 1, meta->wb_blue > 0 ? meta->wb_blue : 1 };
-    float k = powf(2.0f, ev) / RANGE;
+    float metadata_gain = 1.0f;
+#ifdef X2V_GALLERY_METADATA
+    if (isfinite(meta->gain) && meta->gain > 0) metadata_gain = meta->gain;
+#endif
+    float k = powf(2.0f, ev) * metadata_gain / RANGE;
     int identity = 1;
     for (int i = 0; i < 9; i++)
         if (meta->matrix[i] != 0)

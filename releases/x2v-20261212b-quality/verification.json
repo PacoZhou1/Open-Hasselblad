@@ -1,0 +1,124 @@
+{
+  "version": "20261212b",
+  "requires": "20261212a",
+  "sha256": "c359894b526b26ce4b1a6938f4ceea61c248214daa2ab48252918ced793c011e",
+  "package": "x2v-20261212b-package.tar",
+  "device_checks": {
+    "automatic_clips": [
+      {
+        "fps": 24,
+        "frames": 152,
+        "error": 0,
+        "lost": 0,
+        "dropped": 0,
+        "duration": 6.333,
+        "seen": 152,
+        "width": 3888,
+        "height": 2912,
+        "format": "ProRes RAW",
+        "slot_wait_count": null,
+        "mapped": 5091,
+        "first_frame_repaired": 117,
+        "preview_spots": 82,
+        "input_route": 3,
+        "return_to_photo": true
+      },
+      {
+        "fps": 25,
+        "frames": 157,
+        "error": 0,
+        "lost": 0,
+        "dropped": 0,
+        "duration": 6.28,
+        "seen": 157,
+        "width": 3888,
+        "height": 2912,
+        "format": "ProRes RAW",
+        "slot_wait_count": null,
+        "mapped": 5091,
+        "first_frame_repaired": 118,
+        "preview_spots": 94,
+        "input_route": 3,
+        "return_to_photo": true
+      },
+      {
+        "fps": 30,
+        "frames": 244,
+        "error": 0,
+        "lost": 0,
+        "dropped": 0,
+        "duration": 8.133,
+        "seen": 244,
+        "width": 3888,
+        "height": 2912,
+        "format": "ProRes RAW",
+        "slot_wait_count": 0,
+        "mapped": 5091,
+        "first_frame_repaired": 102,
+        "preview_spots": 51,
+        "input_route": 3,
+        "return_to_photo": true
+      }
+    ],
+    "frame_trace_30": {
+      "frames": 244,
+      "native_ids_contiguous": true,
+      "max_interval_us": 33350
+    },
+    "playback": {
+      "count": 288,
+      "duration": 9.6,
+      "fps": 30.0,
+      "playback_skipped": 125,
+      "generation": 163,
+      "elapsed_ms": 9700.89,
+      "phase": "ended",
+      "display_repairs": 17,
+      "previous_wall_s": 15.0602,
+      "output_fps": 16.8,
+      "lcd_observed": false
+    },
+    "earlier_30fps_trials": [
+      {
+        "wait_budget_ms": 2,
+        "frames": 326,
+        "seen": 329,
+        "dropped": 3,
+        "slot_wait_timeout": 3,
+        "prepare_ae_video_iso": 12672
+      },
+      {
+        "wait_budget_ms": 8,
+        "frames": 272,
+        "seen": 273,
+        "dropped": 1,
+        "slot_wait_timeout": 1,
+        "prepare_ae_video_iso": 12672
+      }
+    ],
+    "final_30fps_budget_ms": 16,
+    "final_30fps_full_queue_exercised": false
+  },
+  "reboot": {
+    "boot_id_changed": true,
+    "selector": "/system/etc/x2v/x2v_product_boot_20261212b.sh",
+    "supervisor": "/blackbox/x2v-input-release-20261212b/supervisor.sh",
+    "loader": "/system/lib64/libx2v_gui_motion_20261212b.so",
+    "player": "/system/bin/x2v_prr_play_20261212b",
+    "photo_ready": true,
+    "read_only": true,
+    "active_error": false,
+    "source_pid": 0,
+    "input_route": 0,
+    "player_oem_sites": 5091,
+    "live_view": "Still16bit Active"
+  },
+  "live_view_requested_after_boot": true,
+  "broad_noise_reduction": false,
+  "physical_shutter_retested": false,
+  "limitations": [
+    "Short automatic clips only. No long-duration high-ISO stability claim.",
+    "Playback output skips display frames to keep time.",
+    "Original media untouched. Bayer correction for new ProRes RAW, not DNG."
+  ]
+}

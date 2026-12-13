@@ -33,7 +33,7 @@ def run(cmd, log):
         sys.exit(r.stderr)
 
 
-def build(name, sources, log):
+def build(name, sources, log, extra_cflags=()):
     objects = []
     for src in sources:
         obj = B / (src + '.o')
@@ -41,7 +41,7 @@ def build(name, sources, log):
             run([sys.executable, '-m', 'ziglang', 'cc', '-target', 'aarch64-linux-gnu', '-std=c11', '-O2', '-Wall',
                  '-Wextra', '-Werror', '-fPIE', '-DX2V_ANDROID', '-D_GNU_SOURCE', '-fno-builtin-memcmp',
                  '-fno-stack-protector', '-ffunction-sections', '-fdata-sections', '-include', P / 'android_errno.h',
-                 '-c', P / src, '-o', obj], log)
+                 *extra_cflags, '-c', P / src, '-o', obj], log)
             built.add(obj)
         objects.append(obj)
     vm = B / 'exports.map'

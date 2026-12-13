@@ -1,0 +1,41 @@
+{
+  "version": "20261213a",
+  "installed": true,
+  "firmware": "1.3.16.2",
+  "requires": "20261212b",
+  "fallback": "20261212b",
+  "primary": "/blackbox/x2v-shutter-20261213a/supervisor.sh",
+  "physical_30": [
+    {
+      "lens": "XCD 55V",
+      "stage": "12b with guarded drive manually set",
+      "frames": 180,
+      "duration": 6,
+      "dropped": 0,
+      "lost": 0
+    },
+    {
+      "lens": "XCD 90V",
+      "stage": "13a permanent after power cycle",
+      "focus": "MF",
+      "zoom": "full",
+      "exposure": "M",
+      "frames": 155,
+      "duration": 5.167,
+      "dropped": 0,
+      "lost": 0,
+      "forwarded_edges": 2,
+      "source_unchanged": true
+    }
+  ],
+  "script_30": {
+    "frames": 189,
+    "dropped": 0,
+    "lost": 0,
+    "photo_drive_restored": true
+  },
+  "reboot_verified": true,
+  "system_readonly": true,
+  "scope": "25 entered and exited, recording skipped; 24 skipped per explicit user request. Synthetic GUI key injection is not counted.",
+  "known": "OEM self-timer indicator exposed in live view and control page; timer does not fire."
+}
