@@ -1,0 +1,17 @@
+{
+  "scope": "Host generated Bayer; compare sparse redraw with repair then full render. No device speed claim.",
+  "scale": 8,
+  "width": 486,
+  "height": 364,
+  "orders": 4,
+  "strides": [
+    3888,
+    3968
+  ],
+  "patched": 29432,
+  "changed_rgb_components": 33692,
+  "compared_components": 4245696,
+  "mismatch": 0,
+  "input_changed": false,
+  "invalid_sync_and_length_rejected": true
+}

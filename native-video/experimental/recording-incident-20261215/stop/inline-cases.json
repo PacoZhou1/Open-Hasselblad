@@ -1,0 +1,6 @@
+{
+  "pairs": 112,
+  "acknowledged": 31,
+  "errors": 81,
+  "scope": "old vs inline bytes and return code, shell fragment only; synthetic status"
+}

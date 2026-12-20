@@ -1,0 +1,179 @@
+{
+  "version": "20261216d2",
+  "firmware": "1.3.16.2",
+  "package": "90b7775fa1c54109d0e4af73878b26c987c85aed2729627570e24861297612b1",
+  "fallback": "20261215z6",
+  "prepared_at": "2026-12-17T00:29:51+08:00",
+  "on_device_gate": "issued",
+  "record_trigger": "software",
+  "hdr_video_enabled": false,
+  "six_capture_requested": false,
+  "photo_restore_ratio": "65:24",
+  "photo_video_test_frames": 138,
+  "source_slots_50": 8,
+  "slot_timeout_ms_50": 32,
+  "standard": [
+    {
+      "fps": 24,
+      "frames": 212,
+      "source_frames": 212,
+      "native_continuous": true,
+      "frame_loss": 0,
+      "complete_source_ids": true,
+      "high_iso_frames": 212,
+      "afc_person_before_and_after": true,
+      "seconds": 8.8333
+    },
+    {
+      "fps": 25,
+      "frames": 227,
+      "source_frames": 227,
+      "native_continuous": true,
+      "frame_loss": 0,
+      "complete_source_ids": true,
+      "high_iso_frames": 227,
+      "afc_person_before_and_after": true,
+      "seconds": 9.08
+    },
+    {
+      "fps": 30,
+      "frames": 632,
+      "source_frames": 632,
+      "native_continuous": true,
+      "frame_loss": 0,
+      "complete_source_ids": true,
+      "high_iso_frames": 632,
+      "afc_person_before_and_after": true,
+      "seconds": 21.0667
+    }
+  ],
+  "experimental_50p": [
+    {
+      "fps": 50,
+      "seconds": 125.56,
+      "observed_fps": 49.9984,
+      "native_continuous": true,
+      "frames": 6278,
+      "source_frames": 6278,
+      "native_period_max_us": 20017,
+      "video_iso": [
+        12672,
+        12672
+      ],
+      "spatial_nr": false,
+      "repaired_sites_over_sequence": 319763,
+      "input_waits": 26,
+      "input_recovered": 26,
+      "wait_max_us": 15910,
+      "write_max_ms": 76,
+      "sampled_frames": [
+        0,
+        1,
+        3139,
+        6277
+      ],
+      "status_capture": "post-stop only"
+    },
+    {
+      "fps": 50,
+      "seconds": 125.04,
+      "observed_fps": 49.9984,
+      "native_continuous": true,
+      "frames": 6252,
+      "source_frames": 6252,
+      "native_period_max_us": 20017,
+      "video_iso": [
+        12672,
+        12672
+      ],
+      "spatial_nr": false,
+      "repaired_sites_over_sequence": 360166,
+      "input_waits": 0,
+      "input_recovered": 0,
+      "wait_max_us": 0,
+      "write_max_ms": 384,
+      "sampled_frames": [
+        0,
+        1,
+        3126,
+        6251
+      ],
+      "status_capture": "active and saved"
+    }
+  ],
+  "boots": [
+    {
+      "mode": "photo",
+      "automatic_start": true,
+      "selector_verified": true,
+      "fallback_verified": true,
+      "live_view": true,
+      "usb_default": true,
+      "six_ready": true
+    },
+    {
+      "mode": "video",
+      "automatic_start": true,
+      "selector_verified": true,
+      "fallback_verified": true,
+      "live_view": true,
+      "usb_default": true,
+      "six_ready": false,
+      "advance": {
+        "raw_total": [
+          199,
+          223
+        ],
+        "preview_seen": [
+          155,
+          180
+        ]
+      },
+      "afc_running": true
+    }
+  ],
+  "first_after_video_reboot": {
+    "rate": 30,
+    "span": 155,
+    "received": 155,
+    "written": 155,
+    "coverage": 155,
+    "all_ids": true,
+    "missing_before_receive": 0,
+    "events": 0,
+    "interior_missing": 0,
+    "lost_after_receive": 0,
+    "first_discontinuity": null
+  },
+  "playback": {
+    "clip_seconds": 5.1667,
+    "displayed_fps": 18.31,
+    "swaps": 98,
+    "first_ms": 285,
+    "duration_ms": 5298,
+    "max_gap_ms": 150,
+    "seek_available": true,
+    "decode_errors": 0,
+    "finished": true,
+    "returned_live": true,
+    "video_hdr": false
+  },
+  "handback": {
+    "at": "2026-12-17T00:28:22+08:00",
+    "photo_idle": true,
+    "ui_ready": true,
+    "auto_phocus": true,
+    "stock_keys": true,
+    "active_error": false,
+    "system_readonly": true
+  },
+  "boot_approved": true,
+  "limits": [
+    "Wired service restarts. No physical shutter or unplugged power-cycle on this exact package.",
+    "Six-frame capture deferred by operator; entry readiness is not a successful 400 MP capture.",
+    "Two indoor dim 50p runs; no daylight, long thermal soak or 50p spatial NR claim.",
+    "Playback follows media time, not full source frame rate. Touch seek not manually graded.",
+    "Normal video playback only. No dynamic HDR panel experiment in this package.",
+    "IBIS operating state is not a measured stabilization benefit."
+  ]
+}

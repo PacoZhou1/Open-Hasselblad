@@ -1,0 +1,51 @@
+// SDR Rec.709 primaries after the display transform, before sharpening.
+// Same frame only. Preserve encoded Y' and keep out-of-range centres untouched.
+// Radius 2, no external profile, no frame history and no resizing.
+DEFINE_UI_PARAMS(x2vMix, Chroma strength, DCTLUI_SLIDER_FLOAT, 0.55, 0.0, 1.0, 0.01)
+DEFINE_UI_PARAMS(x2vGate, Colour range, DCTLUI_SLIDER_FLOAT, 0.075, 0.015, 0.180, 0.005)
+
+__DEVICE__ float x2v_luma(float r,float g,float b) {
+    return 0.2126f*r + 0.7152f*g + 0.0722f*b;
+}
+
+__DEVICE__ float x2v_keep(float value,float change) {
+    if (change>0.0f && value+change>1.0f) return (1.0f-value)/change;
+    if (change<0.0f && value+change<0.0f) return -value/change;
+    return 1.0f;
+}
+
+__DEVICE__ float3 transform(int p_Width, int p_Height, int p_X, int p_Y,
+    __TEXTURE__ p_TexR, __TEXTURE__ p_TexG, __TEXTURE__ p_TexB) {
+    float r=_tex2D(p_TexR,p_X,p_Y);
+    float g=_tex2D(p_TexG,p_X,p_Y);
+    float b=_tex2D(p_TexB,p_X,p_Y);
+    if (x2vMix<=0.0f || r<0.0f || g<0.0f || b<0.0f || r>1.0f || g>1.0f || b>1.0f)
+        return make_float3(r,g,b);
+    float y=x2v_luma(r,g,b);
+    float sumR=0.0f, sumB=0.0f, total=1.0f;
+    for (int j=-2;j<=2;++j) {
+        int yy=p_Y+j;
+        if(yy<0 || yy>=p_Height) continue;
+        for(int i=-2;i<=2;++i) {
+            int xx=p_X+i;
+            int dist=i*i+j*j;
+            if (xx<0 || xx>=p_Width || dist==0 || dist>4) continue;
+            float rn=_tex2D(p_TexR,xx,yy);
+            float gn=_tex2D(p_TexG,xx,yy);
+            float bn=_tex2D(p_TexB,xx,yy);
+            if(rn<0.0f || gn<0.0f || bn<0.0f || rn>1.0f || gn>1.0f || bn>1.0f)continue;
+            float delta=x2v_luma(rn,gn,bn)-y;
+            float dr=(rn-r)-delta, db=(bn-b)-delta;
+            float u=(dr*dr+db*db+2.25f*delta*delta)/(x2vGate*x2vGate);
+            if (u>=1.0f) continue;
+            float w=(dist==1?1.0f:(dist==2?0.8f:0.55f))*(1.0f-u)*(1.0f-u);
+            sumR+=w*dr;
+            sumB+=w*db;
+            total+=w;
+        }
+    }
+    float cr=x2vMix*sumR/total, cb=x2vMix*sumB/total;
+    float cg=-(0.2126f*cr+0.0722f*cb)/0.7152f;
+    float h=_fminf(x2v_keep(r,cr),_fminf(x2v_keep(g,cg),x2v_keep(b,cb)));
+    return make_float3(r+cr*h,g+cg*h,b+cb*h);
+}

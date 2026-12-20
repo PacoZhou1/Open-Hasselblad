@@ -1,0 +1,65 @@
+{
+  "test": "host, same valid route/seq=1; old send with stubbed device ack versus new pre-key admission only; external stale ack injected even for isolated builds",
+  "versions": {
+    "14h": {
+      "normal": "sent_2",
+      "injected_helper_zero": "sent_2",
+      "owner_isolated": false,
+      "supervisor_sha256": "eded46b81f1b838e933aed0ba1641afb8bc11defe718fc04095d9ca7799fd52c"
+    },
+    "14j": {
+      "normal": "sent_2",
+      "injected_helper_zero": "sent_2",
+      "owner_isolated": false,
+      "supervisor_sha256": "69244f147f8a7426d6094f6e05f759ed383abfb627c8c1ba716d016b3ef98cfe"
+    },
+    "turng": {
+      "normal": "sent_2",
+      "injected_helper_zero": "sent_2",
+      "owner_isolated": false,
+      "supervisor_sha256": "b93e4c107e09360e7597cc824ebe65bfa1af9dc9b4628a7661b09848345b583d"
+    },
+    "turnh": {
+      "normal": "advance_to_key_check",
+      "injected_helper_zero": "rejected_session",
+      "owner_isolated": false,
+      "supervisor_sha256": "ee40901c6a6e1e6ff3d54e758a1e480581134aa5b4d493b7c5e25f79bdcbb65f"
+    },
+    "turnq": {
+      "normal": "advance_to_key_check",
+      "injected_helper_zero": "rejected_session",
+      "owner_isolated": false,
+      "supervisor_sha256": "54fb2cca466f4f20b0b62a7b9774ba80b5930b73274cff05fb5aed32401a95be"
+    },
+    "15q": {
+      "normal": "advance_to_key_check",
+      "injected_helper_zero": "rejected_session",
+      "owner_isolated": false,
+      "supervisor_sha256": "c6b67dc5e794e0d51557915a488dff431551fcde43eb6f5eeb3b4f4bf378c7d5"
+    },
+    "15s": {
+      "normal": "advance_to_key_check",
+      "injected_helper_zero": "rejected_session",
+      "owner_isolated": false,
+      "supervisor_sha256": "13afd719ccae0fbb4b6f420ddbb7bc02b1568f90e689a55e52141e4dce35b40c"
+    },
+    "15t": {
+      "normal": "advance_to_key_check",
+      "injected_helper_zero": "rejected_session",
+      "owner_isolated": true,
+      "supervisor_sha256": "339446073427ef429d8770f260e3679ae46405de29c9a738f6fab1cd0889b992"
+    },
+    "15y": {
+      "normal": "advance_to_key_check",
+      "injected_helper_zero": "rejected_session",
+      "owner_isolated": true,
+      "supervisor_sha256": "7709bf08630a61d6d4a8a1aecef7938be7794a72b7c13fec9ee5687aa447f3cb"
+    },
+    "15z": {
+      "normal": "advance_to_key_check",
+      "injected_helper_zero": "rejected_session",
+      "owner_isolated": true,
+      "supervisor_sha256": "5f927ac66ecdc25fd7cf0baa783219d708b7be334d1c4ce350f3159157ddb0cf"
+    }
+  }
+}

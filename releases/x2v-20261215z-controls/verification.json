@@ -1,0 +1,238 @@
+{
+  "version": "20261215z",
+  "model": "X2D II 100C",
+  "firmware": "1.3.16.2",
+  "package_sha256": "b91c056fb9baac8be27420607e50a7e6cf7f1d62f885078a7807654d71684d22",
+  "direct_fallback": "20261215s",
+  "previous_package_sha256": "3dc7554be628392d6f2153f8ff6b1a835d9fb5cfdcfce125d5c617a6e4f47a19",
+  "installed": true,
+  "permanent_selector_verified_at": "2026-12-15T12:53:27.417154+08:00",
+  "system_read_only": true,
+  "boot_and_stub_verified": true,
+  "runtime_checksums": true,
+  "fallback_checksums": true,
+  "automated": [
+    {
+      "fps": 24,
+      "source_fps": 23.99949,
+      "actual": 209,
+      "span": 209,
+      "first": 290,
+      "last": 498,
+      "continuous": true,
+      "source_gap_count": 0,
+      "size": 1352810634,
+      "file_seconds": 8.7083,
+      "write_peak_ms": 34,
+      "slots_rejected": null,
+      "dpc_sites": 5133,
+      "iso_range": [
+        12672,
+        12672
+      ],
+      "noise_filtered": 209,
+      "low_iso_bypass": 0,
+      "actual_repairs": 38918,
+      "restored": true,
+      "decoded_bayer": 2,
+      "distinct": true,
+      "apple": "Decoded 1200 898",
+      "apple_rc": 0
+    },
+    {
+      "fps": 25,
+      "source_fps": 24.99948,
+      "actual": 221,
+      "span": 221,
+      "first": 311,
+      "last": 531,
+      "continuous": true,
+      "source_gap_count": 0,
+      "size": 1430990688,
+      "file_seconds": 8.84,
+      "write_peak_ms": 31,
+      "slots_rejected": null,
+      "dpc_sites": 5133,
+      "iso_range": [
+        12672,
+        12672
+      ],
+      "noise_filtered": 221,
+      "low_iso_bypass": 0,
+      "actual_repairs": 40470,
+      "restored": true,
+      "decoded_bayer": 2,
+      "distinct": true,
+      "apple": "Decoded 1200 898",
+      "apple_rc": 0
+    },
+    {
+      "fps": 30,
+      "source_fps": 29.99929,
+      "actual": 654,
+      "span": 654,
+      "first": 362,
+      "last": 1015,
+      "continuous": true,
+      "source_gap_count": 0,
+      "size": 4244832017,
+      "file_seconds": 21.8,
+      "write_peak_ms": 102,
+      "slots_rejected": 0,
+      "dpc_sites": 5133,
+      "iso_range": [
+        12672,
+        12672
+      ],
+      "noise_filtered": 654,
+      "low_iso_bypass": 0,
+      "actual_repairs": 106598,
+      "restored": true,
+      "decoded_bayer": 2,
+      "distinct": true,
+      "apple": "Decoded 1200 898",
+      "apple_rc": 0
+    }
+  ],
+  "body": {
+    "physical": true,
+    "source": "body forwarded full-press; device test + UI timestamps, not external screen capture",
+    "one_recorder": true,
+    "owner_evidence": "same_boot_process_before_rotation",
+    "retained_video": true,
+    "takes": [
+      {
+        "fps": 30,
+        "frames": 278,
+        "source_first": 102563,
+        "source_last": 102840,
+        "actual_s": 9.267,
+        "missing": 0,
+        "write_peak_ms": 50,
+        "accepted_to_red_ms": 850,
+        "press_to_stop_ms": 9252
+      }
+    ],
+    "display": {
+      "first_REC_ms": 837,
+      "swaps_ms": [
+        850
+      ],
+      "warnings_ms": [],
+      "starts_at_zero": true,
+      "seconds_in_order": true,
+      "seconds_displayed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "single_red_without_warning": true
+    },
+    "operator_report": "First press recorded, red outline timely and count normal. Operator confirmation on 30p trial.",
+    "intake_estimate": {
+      "fps": 30,
+      "file_frames": 278,
+      "first_callback_after_accepted_s": [
+        0.589,
+        0.761
+      ],
+      "REC_badge_after_accepted_s": 0.837,
+      "callbacks_before_badge": [
+        3,
+        8
+      ],
+      "end_of_capture_after_stop_press_s": [
+        0.596,
+        0.768
+      ]
+    },
+    "dpc_sites": 5133,
+    "filtered": 278,
+    "bypassed": 0,
+    "video_iso_readback": 12672,
+    "mov_sample_table_verified": true,
+    "prefix_decode": {
+      "decoded_bayer": 2,
+      "distinct": true,
+      "different_samples": 11279651,
+      "apple": "Decoded 1200 898",
+      "apple_rc": 0
+    }
+  },
+  "af_mode": "AF-C SpotPlus with person recognition ON; safety and histogram controls retained",
+  "personal_site_table_in_package": false,
+  "post_boot_verified": true,
+  "scope": "Three automated short captures: original frame IDs/intervals, MOV offsets and sample count; two complete Bayer samples per clip in FFmpeg and first frame by Apple. Separately: 30p hardware presses, UI events, source cadence and MOV sample table; the same two-Bayer and Apple prefix checks passed on the physical take. No assertion of full clip decode or sustained performance.",
+  "limitations": [
+    "A native auxiliary camera-test startup/exit issue was observed on some transitions. Separate from recording exits.",
+    "No guarantee of perfect high ISO or high-temperature 30p."
+  ],
+  "required_30p": "AF-C, person recognition and full high-ISO noise filtering together; do not disable one to pass.",
+  "different_boot": true,
+  "verified_at": "2026-12-15T13:03:14.671562+08:00",
+  "selector": "/system/etc/x2v/x2v_product_boot_20261215z.sh",
+  "supervisor": "/system/bin/sh /blackbox/x2v-shutter-20261215z/supervisor.sh",
+  "personal_table_matched": true,
+  "post_boot_initial_status": "drive_mode = E_DriveModes_Single(0)\nexp_mode = E_ExpMode_AperturePriority(1)\nfocus_mode = E_FocusModes_Afc(4)\nforward_input_events = E_CameraKeyOption_None(0)\nlive_view_state = E_LiveViewState_Off(0)\nobject_detection = E_ObjectDetection_Human(1)\nstream_group = E_StreamGroup_Max(255)\ndo_exposure_active = false",
+  "post_boot_photo_resume": "Stock set_live_view(true) after USB hold ended; observed Active(1), Still16bit(0); no forced change during USB hold.",
+  "cold_physical": {
+    "physical": true,
+    "source": "body forwarded full-press; device test + UI timestamps, not external screen capture",
+    "one_recorder": true,
+    "owner_evidence": "current_log",
+    "retained_video": true,
+    "takes": [
+      {
+        "fps": 30,
+        "frames": 214,
+        "source_first": 402,
+        "source_last": 615,
+        "actual_s": 7.133,
+        "missing": 0,
+        "write_peak_ms": 45,
+        "accepted_to_red_ms": 957,
+        "press_to_stop_ms": 7157
+      }
+    ],
+    "display": {
+      "first_REC_ms": 943,
+      "swaps_ms": [
+        957
+      ],
+      "warnings_ms": [],
+      "starts_at_zero": true,
+      "seconds_in_order": true,
+      "seconds_displayed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "single_red_without_warning": true
+    },
+    "filtered": 214,
+    "bypassed": 0,
+    "person_recognition": true,
+    "dpc_sites": 5133,
+    "operator_confirmed": true,
+    "scope": "Physical first clip after normal reboot and Drive Mode selection. Source IDs, clock, write counts and file metadata verified; no media transfer or clip decode on this take."
+  },
+  "user_settings_verified": true,
+  "handback": {
+    "time": "2026-12-15T13:06:31.395935+08:00",
+    "mode": "video",
+    "phase": "saved",
+    "recording": false,
+    "fps": 30,
+    "checks": "Last observed at successful cold stop. Kept in video for immediate departure."
+  }
+}

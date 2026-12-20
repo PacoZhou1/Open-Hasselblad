@@ -1,14 +1,18 @@
 """Development keep-awake lease. Stop restores the captured 300-second timeout.
 The camera watchdog restores settings within 120 seconds if the host worker dies.
 """
-import argparse,json,os,signal,subprocess,sys,time
+import argparse,json,os,shutil,signal,subprocess,sys,time
 from pathlib import Path
 ROOT=Path(__file__).resolve().parent
 STATE=ROOT/'keepawake-state.json'
 REMOTE='/blackbox/x2v-native-20261011'
 SCRIPT=REMOTE+'/keepawake.sh';LEASE=REMOTE+'/keepawake.lease'
 LAUNCHER=REMOTE+'/keepawake-launch.sh';GATE=REMOTE+'/keepawake.go'
-def adb(*args):return subprocess.run(['adb','-s','123456789ABCDEF',*args],capture_output=True,text=True,timeout=8,check=True).stdout
+def adb(*args):
+ # launchd does not normally inherit the interactive shell's Homebrew PATH.
+ tool=shutil.which('adb') or shutil.which('adb',path='/opt/homebrew/bin:/usr/local/bin')
+ if not tool:raise FileNotFoundError('adb not found in PATH or Homebrew')
+ return subprocess.run([tool,'-s','123456789ABCDEF',*args],capture_output=True,text=True,timeout=8,check=True).stdout
 
 def launch_watchdog(reader):
  # Move the launcher before it forks native D-Bus clients. Moving only the

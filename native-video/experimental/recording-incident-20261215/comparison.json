@@ -1,0 +1,755 @@
+{
+  "scope": "same body, different times and take lengths, not pixel-identical illumination; timing starts at accepted event; drop counters do not include upstream gaps",
+  "physical": {
+    "14h": {
+      "first_prepare_ms": 45.716,
+      "fps": 30,
+      "span": 342,
+      "callbacks": 341,
+      "written": 341,
+      "upstream": [
+        {
+          "next": 4622,
+          "n": 1,
+          "offset_s": 4.8
+        }
+      ],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 47,
+      "pre_mean_ms": 25.27,
+      "pre_p95_ms": 36.01,
+      "pre_over_period_pct": 6.5,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 231268340,
+      "gain": [
+        2.117188,
+        2.117188
+      ],
+      "accepted_to_REC_badge_ms": 5041,
+      "supervisor_stale_ms_from_press": [],
+      "first_badges": [
+        {
+          "ms": 5041,
+          "display": "REC  00:00"
+        },
+        {
+          "ms": 5144,
+          "display": "REC  00:02"
+        },
+        {
+          "ms": 5571,
+          "display": "REC  00:03"
+        },
+        {
+          "ms": 7160,
+          "display": "REC  00:04"
+        }
+      ]
+    },
+    "T": {
+      "first_prepare_ms": 52.716,
+      "fps": 30,
+      "span": 414,
+      "callbacks": 412,
+      "written": 412,
+      "upstream": [
+        {
+          "next": 5789,
+          "n": 1,
+          "offset_s": 1.367
+        },
+        {
+          "next": 5824,
+          "n": 1,
+          "offset_s": 2.533
+        }
+      ],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 193,
+      "pre_mean_ms": 28.15,
+      "pre_p95_ms": 39.83,
+      "pre_over_period_pct": 18.9,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 192538746,
+      "gain": [
+        1.921631,
+        2.117188
+      ],
+      "accepted_to_REC_badge_ms": 1185,
+      "supervisor_stale_ms_from_press": [
+        8134
+      ],
+      "first_badges": [
+        {
+          "ms": 1185,
+          "display": "REC  00:00"
+        },
+        {
+          "ms": 5077,
+          "display": "REC  00:02"
+        },
+        {
+          "ms": 8806,
+          "display": "REC  00:02"
+        },
+        {
+          "ms": 8809,
+          "display": "REC  00:05"
+        }
+      ]
+    },
+    "Z_body": {
+      "first_prepare_ms": 38.281,
+      "fps": 30,
+      "span": 278,
+      "callbacks": 278,
+      "written": 278,
+      "upstream": [],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 50,
+      "pre_mean_ms": 26.87,
+      "pre_p95_ms": 39.34,
+      "pre_over_period_pct": 10.4,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 193207825,
+      "gain": [
+        2.117188,
+        2.117188
+      ],
+      "accepted_to_REC_badge_ms": 837,
+      "supervisor_stale_ms_from_press": [],
+      "first_badges": [
+        {
+          "ms": 837,
+          "display": "REC  00:00"
+        },
+        {
+          "ms": 2405,
+          "display": "REC  00:01"
+        },
+        {
+          "ms": 2807,
+          "display": "REC  00:02"
+        },
+        {
+          "ms": 3807,
+          "display": "REC  00:03"
+        }
+      ]
+    },
+    "Z_cold": {
+      "first_prepare_ms": 23.03,
+      "fps": 30,
+      "span": 214,
+      "callbacks": 214,
+      "written": 214,
+      "upstream": [],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 45,
+      "pre_mean_ms": 25.92,
+      "pre_p95_ms": 38.5,
+      "pre_over_period_pct": 8.9,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 119410116,
+      "gain": [
+        1.344727,
+        1.344727
+      ],
+      "accepted_to_REC_badge_ms": 943,
+      "supervisor_stale_ms_from_press": [],
+      "first_badges": [
+        {
+          "ms": 943,
+          "display": "REC  00:00"
+        },
+        {
+          "ms": 2258,
+          "display": "REC  00:01"
+        },
+        {
+          "ms": 3057,
+          "display": "REC  00:02"
+        },
+        {
+          "ms": 4058,
+          "display": "REC  00:03"
+        }
+      ]
+    }
+  },
+  "automatic": {
+    "14h": {
+      "first_prepare_ms": 43.172,
+      "fps": 30,
+      "span": 741,
+      "callbacks": 741,
+      "written": 740,
+      "upstream": [],
+      "prepare_failures": [
+        {
+          "frame": 1883,
+          "rc": 11,
+          "at_s": 18.04
+        }
+      ],
+      "reported_drop": 1,
+      "reported_lost": 0,
+      "write_max_ms": 157,
+      "pre_mean_ms": 24.69,
+      "pre_p95_ms": 32.6,
+      "pre_over_period_pct": 4.6,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 229910142,
+      "gain": [
+        2.117188,
+        2.117188
+      ]
+    },
+    "T": {
+      "first_prepare_ms": 47.339,
+      "fps": 30,
+      "span": 809,
+      "callbacks": 809,
+      "written": 809,
+      "upstream": [],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 96,
+      "pre_mean_ms": 25.61,
+      "pre_p95_ms": 36.65,
+      "pre_over_period_pct": 7.3,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 194621998,
+      "gain": [
+        2.117188,
+        2.117188
+      ]
+    },
+    "u-compare": {
+      "first_prepare_ms": 45.101,
+      "fps": 30,
+      "span": 710,
+      "callbacks": 709,
+      "written": 709,
+      "upstream": [
+        {
+          "next": 1150,
+          "n": 1,
+          "offset_s": 19.967
+        }
+      ],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 50,
+      "pre_mean_ms": 26.67,
+      "pre_p95_ms": 39.68,
+      "pre_over_period_pct": 9.6,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 193492769,
+      "gain": [
+        2.117188,
+        2.117188
+      ]
+    },
+    "u-sched": {
+      "first_prepare_ms": 50.996,
+      "fps": 30,
+      "span": 750,
+      "callbacks": 750,
+      "written": 750,
+      "upstream": [],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 148,
+      "pre_mean_ms": 26.54,
+      "pre_p95_ms": 38.31,
+      "pre_over_period_pct": 11.6,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 193589707,
+      "gain": [
+        2.117188,
+        2.117188
+      ]
+    },
+    "u-stat2": {
+      "first_prepare_ms": 56.823,
+      "fps": 30,
+      "span": 959,
+      "callbacks": 959,
+      "written": 959,
+      "upstream": [],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 54,
+      "pre_mean_ms": 26.56,
+      "pre_p95_ms": 39.59,
+      "pre_over_period_pct": 12.8,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 193940486,
+      "gain": [
+        2.117188,
+        2.117188
+      ]
+    },
+    "V24": {
+      "first_prepare_ms": 53.847,
+      "fps": 24,
+      "span": 212,
+      "callbacks": 212,
+      "written": 212,
+      "upstream": [],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 51,
+      "pre_mean_ms": 30.36,
+      "pre_p95_ms": 38.12,
+      "pre_over_period_pct": 3.3,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 153679009,
+      "gain": [
+        2.117188,
+        2.117188
+      ]
+    },
+    "V25": {
+      "first_prepare_ms": 47.454,
+      "fps": 25,
+      "span": 260,
+      "callbacks": 260,
+      "written": 260,
+      "upstream": [],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 47,
+      "pre_mean_ms": 30.68,
+      "pre_p95_ms": 40.04,
+      "pre_over_period_pct": 5.0,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 160464897,
+      "gain": [
+        2.117188,
+        2.117188
+      ]
+    },
+    "V30": {
+      "first_prepare_ms": 50.192,
+      "fps": 30,
+      "span": 737,
+      "callbacks": 736,
+      "written": 736,
+      "upstream": [
+        {
+          "next": 365,
+          "n": 1,
+          "offset_s": 0.267
+        }
+      ],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 40,
+      "pre_mean_ms": 26.31,
+      "pre_p95_ms": 38.46,
+      "pre_over_period_pct": 9.5,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 193401338,
+      "gain": [
+        2.117188,
+        2.117188
+      ]
+    },
+    "W24": {
+      "first_prepare_ms": 28.622,
+      "fps": 24,
+      "span": 241,
+      "callbacks": 241,
+      "written": 241,
+      "upstream": [],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 31,
+      "pre_mean_ms": 29.73,
+      "pre_p95_ms": 37.11,
+      "pre_over_period_pct": 2.5,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 154134935,
+      "gain": [
+        2.117188,
+        2.117188
+      ]
+    },
+    "W25": {
+      "first_prepare_ms": 33.496,
+      "fps": 25,
+      "span": 294,
+      "callbacks": 294,
+      "written": 294,
+      "upstream": [],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 78,
+      "pre_mean_ms": 29.36,
+      "pre_p95_ms": 39.26,
+      "pre_over_period_pct": 4.8,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 160981729,
+      "gain": [
+        2.117188,
+        2.117188
+      ]
+    },
+    "W30": {
+      "first_prepare_ms": 41.995,
+      "fps": 30,
+      "span": 735,
+      "callbacks": 731,
+      "written": 731,
+      "upstream": [
+        {
+          "next": 397,
+          "n": 1,
+          "offset_s": 1.333
+        },
+        {
+          "next": 505,
+          "n": 1,
+          "offset_s": 4.933
+        },
+        {
+          "next": 755,
+          "n": 1,
+          "offset_s": 13.267
+        },
+        {
+          "next": 903,
+          "n": 1,
+          "offset_s": 18.2
+        }
+      ],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 55,
+      "pre_mean_ms": 26.01,
+      "pre_p95_ms": 38.16,
+      "pre_over_period_pct": 10.7,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 192320638,
+      "gain": [
+        2.117188,
+        2.117188
+      ]
+    },
+    "X24": {
+      "first_prepare_ms": 27.804,
+      "fps": 24,
+      "span": 238,
+      "callbacks": 238,
+      "written": 238,
+      "upstream": [],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 46,
+      "pre_mean_ms": 30.53,
+      "pre_p95_ms": 40.33,
+      "pre_over_period_pct": 3.8,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 154450872,
+      "gain": [
+        2.117188,
+        2.117188
+      ]
+    },
+    "X25": {
+      "first_prepare_ms": 28.835,
+      "fps": 25,
+      "span": 232,
+      "callbacks": 232,
+      "written": 232,
+      "upstream": [],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 38,
+      "pre_mean_ms": 29.84,
+      "pre_p95_ms": 40.66,
+      "pre_over_period_pct": 5.2,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 160717559,
+      "gain": [
+        2.117188,
+        2.117188
+      ]
+    },
+    "X30": {
+      "first_prepare_ms": 38.211,
+      "fps": 30,
+      "span": 700,
+      "callbacks": 698,
+      "written": 698,
+      "upstream": [
+        {
+          "next": 378,
+          "n": 1,
+          "offset_s": 0.633
+        },
+        {
+          "next": 781,
+          "n": 1,
+          "offset_s": 14.067
+        }
+      ],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 43,
+      "pre_mean_ms": 28.76,
+      "pre_p95_ms": 39.99,
+      "pre_over_period_pct": 20.1,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 193554862,
+      "gain": [
+        2.117188,
+        2.117188
+      ]
+    },
+    "Y24": {
+      "first_prepare_ms": 37.938,
+      "fps": 24,
+      "span": 210,
+      "callbacks": 210,
+      "written": 210,
+      "upstream": [],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 35,
+      "pre_mean_ms": 31.03,
+      "pre_p95_ms": 38.53,
+      "pre_over_period_pct": 4.3,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 154104779,
+      "gain": [
+        2.117188,
+        2.117188
+      ]
+    },
+    "Y25": {
+      "first_prepare_ms": 29.747,
+      "fps": 25,
+      "span": 289,
+      "callbacks": 289,
+      "written": 289,
+      "upstream": [],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 35,
+      "pre_mean_ms": 30.93,
+      "pre_p95_ms": 38.71,
+      "pre_over_period_pct": 4.8,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 160437127,
+      "gain": [
+        2.117188,
+        2.117188
+      ]
+    },
+    "Y30": {
+      "first_prepare_ms": 26.026,
+      "fps": 30,
+      "span": 619,
+      "callbacks": 619,
+      "written": 619,
+      "upstream": [],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 47,
+      "pre_mean_ms": 25.91,
+      "pre_p95_ms": 37.79,
+      "pre_over_period_pct": 9.0,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 194101366,
+      "gain": [
+        2.117188,
+        2.117188
+      ]
+    },
+    "Z24": {
+      "first_prepare_ms": 28.895,
+      "fps": 24,
+      "span": 209,
+      "callbacks": 209,
+      "written": 209,
+      "upstream": [],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 34,
+      "pre_mean_ms": 30.18,
+      "pre_p95_ms": 37.95,
+      "pre_over_period_pct": 2.9,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 154535840,
+      "gain": [
+        2.117188,
+        2.117188
+      ]
+    },
+    "Z25": {
+      "first_prepare_ms": 32.42,
+      "fps": 25,
+      "span": 221,
+      "callbacks": 221,
+      "written": 221,
+      "upstream": [],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 31,
+      "pre_mean_ms": 31.08,
+      "pre_p95_ms": 43.77,
+      "pre_over_period_pct": 6.8,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 161092723,
+      "gain": [
+        2.117188,
+        2.117188
+      ]
+    },
+    "Z30": {
+      "first_prepare_ms": 43.109,
+      "fps": 30,
+      "span": 654,
+      "callbacks": 654,
+      "written": 654,
+      "upstream": [],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 102,
+      "pre_mean_ms": 26.66,
+      "pre_p95_ms": 38.16,
+      "pre_over_period_pct": 10.4,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 194475777,
+      "gain": [
+        2.117188,
+        2.117188
+      ]
+    },
+    "V_steady": {
+      "first_prepare_ms": 55.054,
+      "fps": 30,
+      "span": 822,
+      "callbacks": 821,
+      "written": 821,
+      "upstream": [
+        {
+          "next": 773,
+          "n": 1,
+          "offset_s": 0.3
+        }
+      ],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 87,
+      "pre_mean_ms": 25.61,
+      "pre_p95_ms": 37.19,
+      "pre_over_period_pct": 8.0,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 193214294,
+      "gain": [
+        2.117188,
+        2.117188
+      ]
+    },
+    "x-plain": {
+      "first_prepare_ms": 22.853,
+      "fps": 30,
+      "span": 752,
+      "callbacks": 752,
+      "written": 752,
+      "upstream": [],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 49,
+      "pre_mean_ms": 25.29,
+      "pre_p95_ms": 36.52,
+      "pre_over_period_pct": 8.1,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 194132197,
+      "gain": [
+        2.117188,
+        2.117188
+      ]
+    },
+    "x-human": {
+      "first_prepare_ms": 30.584,
+      "fps": 30,
+      "span": 861,
+      "callbacks": 856,
+      "written": 856,
+      "upstream": [
+        {
+          "next": 799,
+          "n": 1,
+          "offset_s": 1.567
+        },
+        {
+          "next": 910,
+          "n": 1,
+          "offset_s": 5.267
+        },
+        {
+          "next": 1007,
+          "n": 1,
+          "offset_s": 8.5
+        },
+        {
+          "next": 1012,
+          "n": 1,
+          "offset_s": 8.667
+        },
+        {
+          "next": 1354,
+          "n": 1,
+          "offset_s": 20.067
+        }
+      ],
+      "prepare_failures": [],
+      "reported_drop": 0,
+      "reported_lost": 0,
+      "write_max_ms": 50,
+      "pre_mean_ms": 28.61,
+      "pre_p95_ms": 40.17,
+      "pre_over_period_pct": 20.2,
+      "frames_above_period_are_not_dropped_frames": true,
+      "bytes_per_second": 193103249,
+      "gain": [
+        2.117188,
+        2.117188
+      ]
+    }
+  }
+}

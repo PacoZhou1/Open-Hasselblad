@@ -1,0 +1,548 @@
+{
+  "kind": "model from actual MOV sizes; not simulated drop counts or proof of device headroom",
+  "largest_observed_ms": 687,
+  "failed_prepare_ids_and_ms": [
+    [
+      477,
+      559.2
+    ],
+    [
+      478,
+      593.8
+    ],
+    [
+      479,
+      626.0
+    ],
+    [
+      480,
+      659.2
+    ],
+    [
+      481,
+      691.9
+    ],
+    [
+      482,
+      727.8
+    ],
+    [
+      483,
+      759.6
+    ]
+  ],
+  "windows": {
+    "200": {
+      "r-plain": {
+        "rate": 30,
+        "frames": 680,
+        "window": 7,
+        "windows": 674,
+        "max_encoded_frame": 3820288,
+        "observed_queue": 7393666,
+        "observed_stall_ms": 34,
+        "observed_drops": 0,
+        "first_MiB": 25.36,
+        "max_MiB": 25.49,
+        "over": {
+          "32": 0,
+          "48": 0,
+          "64": 0,
+          "72": 0,
+          "80": 0,
+          "96": 0,
+          "112": 0
+        }
+      },
+      "r-human": {
+        "rate": 30,
+        "frames": 1046,
+        "window": 7,
+        "windows": 1040,
+        "max_encoded_frame": 3610533,
+        "observed_queue": 7220138,
+        "observed_stall_ms": 44,
+        "observed_drops": 0,
+        "first_MiB": 23.88,
+        "max_MiB": 24.09,
+        "over": {
+          "32": 0,
+          "48": 0,
+          "64": 0,
+          "72": 0,
+          "80": 0,
+          "96": 0,
+          "112": 0
+        }
+      },
+      "r-isolated": {
+        "rate": 30,
+        "frames": 582,
+        "window": 7,
+        "windows": 576,
+        "max_encoded_frame": 3554258,
+        "observed_queue": 31934017,
+        "observed_stall_ms": 687,
+        "observed_drops": 7,
+        "first_MiB": 23.69,
+        "max_MiB": 23.71,
+        "over": {
+          "32": 0,
+          "48": 0,
+          "64": 0,
+          "72": 0,
+          "80": 0,
+          "96": 0,
+          "112": 0
+        }
+      },
+      "s/acceptance/24": {
+        "rate": 24,
+        "frames": 214,
+        "window": 5,
+        "windows": 210,
+        "max_encoded_frame": 3610674,
+        "observed_queue": 3614597,
+        "observed_stall_ms": 51,
+        "observed_drops": 0,
+        "first_MiB": 17.2,
+        "max_MiB": 17.21,
+        "over": {
+          "32": 0,
+          "48": 0,
+          "64": 0,
+          "72": 0,
+          "80": 0,
+          "96": 0,
+          "112": 0
+        }
+      },
+      "s/acceptance/25": {
+        "rate": 25,
+        "frames": 278,
+        "window": 6,
+        "windows": 273,
+        "max_encoded_frame": 3622923,
+        "observed_queue": 7238098,
+        "observed_stall_ms": 39,
+        "observed_drops": 0,
+        "first_MiB": 20.7,
+        "max_MiB": 20.71,
+        "over": {
+          "32": 0,
+          "48": 0,
+          "64": 0,
+          "72": 0,
+          "80": 0,
+          "96": 0,
+          "112": 0
+        }
+      },
+      "s/acceptance/30": {
+        "rate": 30,
+        "frames": 720,
+        "window": 7,
+        "windows": 714,
+        "max_encoded_frame": 3587544,
+        "observed_queue": 7171625,
+        "observed_stall_ms": 43,
+        "observed_drops": 0,
+        "first_MiB": 23.92,
+        "max_MiB": 23.93,
+        "over": {
+          "32": 0,
+          "48": 0,
+          "64": 0,
+          "72": 0,
+          "80": 0,
+          "96": 0,
+          "112": 0
+        }
+      }
+    },
+    "337": {
+      "r-plain": {
+        "rate": 30,
+        "frames": 680,
+        "window": 11,
+        "windows": 670,
+        "max_encoded_frame": 3820288,
+        "observed_queue": 7393666,
+        "observed_stall_ms": 34,
+        "observed_drops": 0,
+        "first_MiB": 39.85,
+        "max_MiB": 40.06,
+        "over": {
+          "32": 670,
+          "48": 0,
+          "64": 0,
+          "72": 0,
+          "80": 0,
+          "96": 0,
+          "112": 0
+        }
+      },
+      "r-human": {
+        "rate": 30,
+        "frames": 1046,
+        "window": 11,
+        "windows": 1036,
+        "max_encoded_frame": 3610533,
+        "observed_queue": 7220138,
+        "observed_stall_ms": 44,
+        "observed_drops": 0,
+        "first_MiB": 37.53,
+        "max_MiB": 37.85,
+        "over": {
+          "32": 1036,
+          "48": 0,
+          "64": 0,
+          "72": 0,
+          "80": 0,
+          "96": 0,
+          "112": 0
+        }
+      },
+      "r-isolated": {
+        "rate": 30,
+        "frames": 582,
+        "window": 11,
+        "windows": 572,
+        "max_encoded_frame": 3554258,
+        "observed_queue": 31934017,
+        "observed_stall_ms": 687,
+        "observed_drops": 7,
+        "first_MiB": 37.22,
+        "max_MiB": 37.25,
+        "over": {
+          "32": 572,
+          "48": 0,
+          "64": 0,
+          "72": 0,
+          "80": 0,
+          "96": 0,
+          "112": 0
+        }
+      },
+      "s/acceptance/24": {
+        "rate": 24,
+        "frames": 214,
+        "window": 9,
+        "windows": 206,
+        "max_encoded_frame": 3610674,
+        "observed_queue": 3614597,
+        "observed_stall_ms": 51,
+        "observed_drops": 0,
+        "first_MiB": 30.95,
+        "max_MiB": 30.97,
+        "over": {
+          "32": 0,
+          "48": 0,
+          "64": 0,
+          "72": 0,
+          "80": 0,
+          "96": 0,
+          "112": 0
+        }
+      },
+      "s/acceptance/25": {
+        "rate": 25,
+        "frames": 278,
+        "window": 9,
+        "windows": 270,
+        "max_encoded_frame": 3622923,
+        "observed_queue": 7238098,
+        "observed_stall_ms": 39,
+        "observed_drops": 0,
+        "first_MiB": 31.05,
+        "max_MiB": 31.06,
+        "over": {
+          "32": 0,
+          "48": 0,
+          "64": 0,
+          "72": 0,
+          "80": 0,
+          "96": 0,
+          "112": 0
+        }
+      },
+      "s/acceptance/30": {
+        "rate": 30,
+        "frames": 720,
+        "window": 11,
+        "windows": 710,
+        "max_encoded_frame": 3587544,
+        "observed_queue": 7171625,
+        "observed_stall_ms": 43,
+        "observed_drops": 0,
+        "first_MiB": 37.59,
+        "max_MiB": 37.6,
+        "over": {
+          "32": 710,
+          "48": 0,
+          "64": 0,
+          "72": 0,
+          "80": 0,
+          "96": 0,
+          "112": 0
+        }
+      }
+    },
+    "500": {
+      "r-plain": {
+        "rate": 30,
+        "frames": 680,
+        "window": 16,
+        "windows": 665,
+        "max_encoded_frame": 3820288,
+        "observed_queue": 7393666,
+        "observed_stall_ms": 34,
+        "observed_drops": 0,
+        "first_MiB": 58.03,
+        "max_MiB": 58.25,
+        "over": {
+          "32": 665,
+          "48": 665,
+          "64": 0,
+          "72": 0,
+          "80": 0,
+          "96": 0,
+          "112": 0
+        }
+      },
+      "r-human": {
+        "rate": 30,
+        "frames": 1046,
+        "window": 16,
+        "windows": 1031,
+        "max_encoded_frame": 3610533,
+        "observed_queue": 7220138,
+        "observed_stall_ms": 44,
+        "observed_drops": 0,
+        "first_MiB": 54.59,
+        "max_MiB": 55.05,
+        "over": {
+          "32": 1031,
+          "48": 1031,
+          "64": 0,
+          "72": 0,
+          "80": 0,
+          "96": 0,
+          "112": 0
+        }
+      },
+      "r-isolated": {
+        "rate": 30,
+        "frames": 582,
+        "window": 16,
+        "windows": 567,
+        "max_encoded_frame": 3554258,
+        "observed_queue": 31934017,
+        "observed_stall_ms": 687,
+        "observed_drops": 7,
+        "first_MiB": 54.15,
+        "max_MiB": 54.18,
+        "over": {
+          "32": 567,
+          "48": 567,
+          "64": 0,
+          "72": 0,
+          "80": 0,
+          "96": 0,
+          "112": 0
+        }
+      },
+      "s/acceptance/24": {
+        "rate": 24,
+        "frames": 214,
+        "window": 13,
+        "windows": 202,
+        "max_encoded_frame": 3610674,
+        "observed_queue": 3614597,
+        "observed_stall_ms": 51,
+        "observed_drops": 0,
+        "first_MiB": 44.71,
+        "max_MiB": 44.72,
+        "over": {
+          "32": 202,
+          "48": 0,
+          "64": 0,
+          "72": 0,
+          "80": 0,
+          "96": 0,
+          "112": 0
+        }
+      },
+      "s/acceptance/25": {
+        "rate": 25,
+        "frames": 278,
+        "window": 13,
+        "windows": 266,
+        "max_encoded_frame": 3622923,
+        "observed_queue": 7238098,
+        "observed_stall_ms": 39,
+        "observed_drops": 0,
+        "first_MiB": 44.84,
+        "max_MiB": 44.86,
+        "over": {
+          "32": 266,
+          "48": 0,
+          "64": 0,
+          "72": 0,
+          "80": 0,
+          "96": 0,
+          "112": 0
+        }
+      },
+      "s/acceptance/30": {
+        "rate": 30,
+        "frames": 720,
+        "window": 16,
+        "windows": 705,
+        "max_encoded_frame": 3587544,
+        "observed_queue": 7171625,
+        "observed_stall_ms": 43,
+        "observed_drops": 0,
+        "first_MiB": 54.67,
+        "max_MiB": 54.69,
+        "over": {
+          "32": 705,
+          "48": 705,
+          "64": 0,
+          "72": 0,
+          "80": 0,
+          "96": 0,
+          "112": 0
+        }
+      }
+    },
+    "687": {
+      "r-plain": {
+        "rate": 30,
+        "frames": 680,
+        "window": 21,
+        "windows": 660,
+        "max_encoded_frame": 3820288,
+        "observed_queue": 7393666,
+        "observed_stall_ms": 34,
+        "observed_drops": 0,
+        "first_MiB": 76.22,
+        "max_MiB": 76.44,
+        "over": {
+          "32": 660,
+          "48": 660,
+          "64": 660,
+          "72": 600,
+          "80": 0,
+          "96": 0,
+          "112": 0
+        }
+      },
+      "r-human": {
+        "rate": 30,
+        "frames": 1046,
+        "window": 21,
+        "windows": 1026,
+        "max_encoded_frame": 3610533,
+        "observed_queue": 7220138,
+        "observed_stall_ms": 44,
+        "observed_drops": 0,
+        "first_MiB": 71.65,
+        "max_MiB": 72.24,
+        "over": {
+          "32": 1026,
+          "48": 1026,
+          "64": 1026,
+          "72": 987,
+          "80": 0,
+          "96": 0,
+          "112": 0
+        }
+      },
+      "r-isolated": {
+        "rate": 30,
+        "frames": 582,
+        "window": 21,
+        "windows": 562,
+        "max_encoded_frame": 3554258,
+        "observed_queue": 31934017,
+        "observed_stall_ms": 687,
+        "observed_drops": 7,
+        "first_MiB": 71.06,
+        "max_MiB": 71.11,
+        "over": {
+          "32": 562,
+          "48": 562,
+          "64": 562,
+          "72": 0,
+          "80": 0,
+          "96": 0,
+          "112": 0
+        }
+      },
+      "s/acceptance/24": {
+        "rate": 24,
+        "frames": 214,
+        "window": 17,
+        "windows": 198,
+        "max_encoded_frame": 3610674,
+        "observed_queue": 3614597,
+        "observed_stall_ms": 51,
+        "observed_drops": 0,
+        "first_MiB": 58.48,
+        "max_MiB": 58.48,
+        "over": {
+          "32": 198,
+          "48": 198,
+          "64": 0,
+          "72": 0,
+          "80": 0,
+          "96": 0,
+          "112": 0
+        }
+      },
+      "s/acceptance/25": {
+        "rate": 25,
+        "frames": 278,
+        "window": 18,
+        "windows": 261,
+        "max_encoded_frame": 3622923,
+        "observed_queue": 7238098,
+        "observed_stall_ms": 39,
+        "observed_drops": 0,
+        "first_MiB": 62.09,
+        "max_MiB": 62.11,
+        "over": {
+          "32": 261,
+          "48": 261,
+          "64": 0,
+          "72": 0,
+          "80": 0,
+          "96": 0,
+          "112": 0
+        }
+      },
+      "s/acceptance/30": {
+        "rate": 30,
+        "frames": 720,
+        "window": 21,
+        "windows": 700,
+        "max_encoded_frame": 3587544,
+        "observed_queue": 7171625,
+        "observed_stall_ms": 43,
+        "observed_drops": 0,
+        "first_MiB": 71.76,
+        "max_MiB": 71.78,
+        "over": {
+          "32": 700,
+          "48": 700,
+          "64": 700,
+          "72": 0,
+          "80": 0,
+          "96": 0,
+          "112": 0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-14",
+  "test": "temporary usbl",
+  "boot": "20261214h",
+  "trial_sha": "6836bc4b78eed4bc09bb5ec8621d9dfde459841afd2023c5e8ac639e06d95ad3",
+  "prior_k": "USB pending; fresh receipt, manual ack required",
+  "stock_reenumeration": {
+    "chooser_uid": "5",
+    "elapsed_ms": 621,
+    "ui_processing_count": null,
+    "native_processing_count": 0,
+    "acknowledged": true,
+    "ssd_export": false,
+    "ptp": false,
+    "after": "control_screen"
+  },
+  "body_replug": {
+    "chooser_uid": "7",
+    "elapsed_ms": 757,
+    "ui_processing_count": null,
+    "native_processing_count": 0,
+    "acknowledged": true,
+    "ssd_export": false,
+    "ptp": false,
+    "after": "control_screen"
+  },
+  "owner_confirmed": "chooser went away and body keys worked",
+  "video_30p": {
+    "oem_chooser_seen": false,
+    "auto_ack_seen": false,
+    "video_session_preserved": true,
+    "owner_confirmed": "normal liveview; brief haptic sensation, exact cause unproven",
+    "post_replug_frames": [
+      197,
+      137
+    ],
+    "missing": 0,
+    "phocus_app_hosts": 0
+  }
+}

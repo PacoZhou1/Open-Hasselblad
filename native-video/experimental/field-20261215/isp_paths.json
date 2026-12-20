@@ -1,0 +1,124 @@
+{
+  "normal": {
+    "still_pre_x2d_calibration": [
+      null,
+      [
+        "x2d_cal_still"
+      ]
+    ],
+    "still_calibrated_small_raw": [
+      "x2d_cal_still",
+      []
+    ],
+    "still_calibrated_big_raw": [
+      "x2d_cal_still",
+      []
+    ],
+    "still_after_dbpc_rdns": [
+      "reprocess_jpeg_hevc_1_1",
+      [
+        "state_notify_jpeg_hevc_calibrated_raw_1_1"
+      ]
+    ],
+    "still_after_dbpc": [
+      "reprocess_jpeg_hevc_2_1",
+      [
+        "state_notify_jpeg_hevc_calibrated_raw_2_1"
+      ]
+    ]
+  },
+  "cht": {
+    "cap_calibrated_raw": [
+      "x2d_cal_1",
+      [
+        "rdns_grain",
+        "shadow_2"
+      ]
+    ],
+    "cap_low_noise_raw": [
+      "rdns_grain",
+      [
+        "stats_packer"
+      ]
+    ],
+    "cap_grain_raw": [
+      "rdns_grain",
+      [
+        "dsp_deconv_blend_jpeg"
+      ]
+    ],
+    "cap_packed_stats_raw": [
+      "stats_packer",
+      [
+        "reprocess_2"
+      ]
+    ],
+    "raw_shadow": [
+      "shadow_2",
+      [
+        "dng_md",
+        "packer_raw"
+      ]
+    ],
+    "package_raw": [
+      "packer_raw",
+      []
+    ]
+  },
+  "cht_bypass": true,
+  "plugin": [
+    "dsp_cores=6;",
+    "dsp_platform=async_dsp_frwk;"
+  ],
+  "contract": [
+    "params->input_count == 1",
+    "params->output_count == 2"
+  ],
+  "playback": {
+    "dims": [
+      [
+        11836,
+        8842
+      ],
+      [
+        11656,
+        8742
+      ]
+    ],
+    "preempt": true,
+    "continuous": false
+  },
+  "online_proven": false,
+  "raw_test": {
+    "file_name": [
+      "ISO25600_B00437.raw"
+    ],
+    "width": [
+      4140
+    ],
+    "height": [
+      3104
+    ],
+    "width_alignment": [
+      1
+    ],
+    "height_alignment": [
+      1
+    ],
+    "depth": [
+      16
+    ],
+    "stride": [
+      8280
+    ],
+    "format": [
+      "raw"
+    ],
+    "black_level": [
+      257
+    ],
+    "white_level": [
+      65535
+    ]
+  }
+}

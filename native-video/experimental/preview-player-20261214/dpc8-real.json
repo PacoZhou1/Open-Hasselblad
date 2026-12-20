@@ -1,0 +1,66 @@
+{
+  "scope": "Prior short camera recordings, 4 decoded frames per condition. Fixed WB and gain for display comparison only. No claim of playback throughput or complete removal of visible defects.",
+  "sites": 5091,
+  "clips": [
+    {
+      "rate": 24,
+      "source_correction": "off",
+      "decoded_checked": 4,
+      "planned_sites_total": 280,
+      "scale4_max_delta": 0,
+      "scale8_max_delta": 0,
+      "scale8_mismatch_count": 0,
+      "scale8_changed_components": 280
+    },
+    {
+      "rate": 24,
+      "source_correction": "on",
+      "decoded_checked": 4,
+      "planned_sites_total": 4,
+      "scale4_max_delta": 0,
+      "scale8_max_delta": 0,
+      "scale8_mismatch_count": 0,
+      "scale8_changed_components": 4
+    },
+    {
+      "rate": 25,
+      "source_correction": "off",
+      "decoded_checked": 4,
+      "planned_sites_total": 256,
+      "scale4_max_delta": 0,
+      "scale8_max_delta": 0,
+      "scale8_mismatch_count": 0,
+      "scale8_changed_components": 256
+    },
+    {
+      "rate": 25,
+      "source_correction": "on",
+      "decoded_checked": 4,
+      "planned_sites_total": 0,
+      "scale4_max_delta": 0,
+      "scale8_max_delta": 0,
+      "scale8_mismatch_count": 0,
+      "scale8_changed_components": 0
+    },
+    {
+      "rate": 30,
+      "source_correction": "off",
+      "decoded_checked": 4,
+      "planned_sites_total": 245,
+      "scale4_max_delta": 0,
+      "scale8_max_delta": 0,
+      "scale8_mismatch_count": 0,
+      "scale8_changed_components": 245
+    },
+    {
+      "rate": 30,
+      "source_correction": "on",
+      "decoded_checked": 4,
+      "planned_sites_total": 1,
+      "scale4_max_delta": 0,
+      "scale8_max_delta": 0,
+      "scale8_mismatch_count": 0,
+      "scale8_changed_components": 1
+    }
+  ]
+}

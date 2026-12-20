@@ -1,0 +1,311 @@
+{
+  "scope": "host-only: forced control responses on last stage, no device",
+  "hashes": [
+    "655906b18de513c80711da14c3d9a34eb9c45288bd8db4665e9fd493377540bb",
+    "0c9634e22ff0333d455adcd6524c5d245231f5863656ed514978d80c027f284b"
+  ],
+  "old_negative_cases_reaching_up": [
+    "inactive",
+    "unready",
+    "ignored",
+    "no_status",
+    "prompt",
+    "lost",
+    "shutting",
+    "replaced",
+    "malformed",
+    "broken",
+    "blank",
+    "stale",
+    "keys",
+    "other_rate",
+    "old_recording",
+    "late_raw",
+    "inactive_guard",
+    "no_isp"
+  ],
+  "patched": {
+    "24": {
+      "ok": {
+        "published": true,
+        "rc": 0
+      },
+      "native13": {
+        "published": true,
+        "rc": 0
+      },
+      "cold": {
+        "published": true,
+        "rc": 0
+      },
+      "inactive": {
+        "published": false,
+        "rc": 6
+      },
+      "unready": {
+        "published": false,
+        "rc": 6
+      },
+      "ignored": {
+        "published": false,
+        "rc": 6
+      },
+      "no_status": {
+        "published": false,
+        "rc": 6
+      },
+      "prompt": {
+        "published": false,
+        "rc": 10
+      },
+      "no_colour": {
+        "published": false,
+        "rc": 6
+      },
+      "unarmed": {
+        "published": false,
+        "rc": 6
+      },
+      "lost": {
+        "published": false,
+        "rc": 6
+      },
+      "shutting": {
+        "published": false,
+        "rc": 12
+      },
+      "replaced": {
+        "published": false,
+        "rc": 6
+      },
+      "malformed": {
+        "published": false,
+        "rc": 6
+      },
+      "broken": {
+        "published": false,
+        "rc": 6
+      },
+      "blank": {
+        "published": false,
+        "rc": 6
+      },
+      "stale": {
+        "published": false,
+        "rc": 6
+      },
+      "keys": {
+        "published": false,
+        "rc": 6
+      },
+      "other_rate": {
+        "published": false,
+        "rc": 6
+      },
+      "old_recording": {
+        "published": false,
+        "rc": 6
+      },
+      "late_raw": {
+        "published": false,
+        "rc": 6
+      },
+      "inactive_guard": {
+        "published": false,
+        "rc": 6
+      },
+      "no_isp": {
+        "published": false,
+        "rc": 6
+      }
+    },
+    "25": {
+      "ok": {
+        "published": true,
+        "rc": 0
+      },
+      "native13": {
+        "published": true,
+        "rc": 0
+      },
+      "cold": {
+        "published": true,
+        "rc": 0
+      },
+      "inactive": {
+        "published": false,
+        "rc": 6
+      },
+      "unready": {
+        "published": false,
+        "rc": 6
+      },
+      "ignored": {
+        "published": false,
+        "rc": 6
+      },
+      "no_status": {
+        "published": false,
+        "rc": 6
+      },
+      "prompt": {
+        "published": false,
+        "rc": 10
+      },
+      "no_colour": {
+        "published": false,
+        "rc": 6
+      },
+      "unarmed": {
+        "published": false,
+        "rc": 6
+      },
+      "lost": {
+        "published": false,
+        "rc": 6
+      },
+      "shutting": {
+        "published": false,
+        "rc": 12
+      },
+      "replaced": {
+        "published": false,
+        "rc": 6
+      },
+      "malformed": {
+        "published": false,
+        "rc": 6
+      },
+      "broken": {
+        "published": false,
+        "rc": 6
+      },
+      "blank": {
+        "published": false,
+        "rc": 6
+      },
+      "stale": {
+        "published": false,
+        "rc": 6
+      },
+      "keys": {
+        "published": false,
+        "rc": 6
+      },
+      "other_rate": {
+        "published": false,
+        "rc": 6
+      },
+      "old_recording": {
+        "published": false,
+        "rc": 6
+      },
+      "late_raw": {
+        "published": false,
+        "rc": 6
+      },
+      "inactive_guard": {
+        "published": false,
+        "rc": 6
+      },
+      "no_isp": {
+        "published": false,
+        "rc": 6
+      }
+    },
+    "30": {
+      "ok": {
+        "published": true,
+        "rc": 0
+      },
+      "native13": {
+        "published": true,
+        "rc": 0
+      },
+      "cold": {
+        "published": true,
+        "rc": 0
+      },
+      "inactive": {
+        "published": false,
+        "rc": 6
+      },
+      "unready": {
+        "published": false,
+        "rc": 6
+      },
+      "ignored": {
+        "published": false,
+        "rc": 6
+      },
+      "no_status": {
+        "published": false,
+        "rc": 6
+      },
+      "prompt": {
+        "published": false,
+        "rc": 10
+      },
+      "no_colour": {
+        "published": false,
+        "rc": 6
+      },
+      "unarmed": {
+        "published": false,
+        "rc": 6
+      },
+      "lost": {
+        "published": false,
+        "rc": 6
+      },
+      "shutting": {
+        "published": false,
+        "rc": 12
+      },
+      "replaced": {
+        "published": false,
+        "rc": 6
+      },
+      "malformed": {
+        "published": false,
+        "rc": 6
+      },
+      "broken": {
+        "published": false,
+        "rc": 6
+      },
+      "blank": {
+        "published": false,
+        "rc": 6
+      },
+      "stale": {
+        "published": false,
+        "rc": 6
+      },
+      "keys": {
+        "published": false,
+        "rc": 6
+      },
+      "other_rate": {
+        "published": false,
+        "rc": 6
+      },
+      "old_recording": {
+        "published": false,
+        "rc": 6
+      },
+      "late_raw": {
+        "published": false,
+        "rc": 6
+      },
+      "inactive_guard": {
+        "published": false,
+        "rc": 6
+      },
+      "no_isp": {
+        "published": false,
+        "rc": 6
+      }
+    }
+  }
+}

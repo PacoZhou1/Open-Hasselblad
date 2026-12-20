@@ -1,0 +1,16 @@
+// Relative scene-linear RGB -> LogC4 transfer only. Primaries unchanged.
+// Equations 1b-1c and 2-2c, ARRI LogC4 Specification, section 4.1.
+// Use on linear data before a display transform. No baked exposure offset.
+__DEVICE__ float x2v_encode(float x) {
+    const float a = 262128.0f / 117.45f;
+    const float b = 928.0f / 1023.0f;
+    const float c = 95.0f / 1023.0f;
+    const float z = _exp2f(6.0f - 14.0f*c/b);
+    const float t = (z - 64.0f)/a;
+    const float s = 14.0f*0.6931471805599453f*z/(a*b);
+    if (x<t) return (x-t)/s;
+    return (_log2f(a*x+64.0f)-6.0f)*(b/14.0f)+c;
+}
+__DEVICE__ float3 transform(int w,int h,int x,int y,float r,float g,float b) {
+    return make_float3(x2v_encode(r),x2v_encode(g),x2v_encode(b));
+}

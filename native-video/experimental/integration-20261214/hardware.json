@@ -1,0 +1,266 @@
+{
+  "model": "X2D II 100C",
+  "firmware": "1.3.16.2",
+  "date": "2026-12-14",
+  "candidate": "20261214j",
+  "package_sha256": "1fdd5434b9c2a3c8b1fc34490cc4ec56cc72e8eb1fff8ece3f58af2d98180c36",
+  "boot_at_start": "20261214h",
+  "trial_only": true,
+  "selected_evidence": {
+    "g3aflong": {
+      "fps": 50,
+      "recorded": 2053,
+      "time_s": 41.06,
+      "peak_write_ms": 76,
+      "file_check": "MOV final sample tables",
+      "source": 2061,
+      "missed": 8,
+      "gaps": 7,
+      "drops": 1,
+      "timing_pass": false,
+      "actual_fps": 49.8044,
+      "monitor_fps_target": 25,
+      "pre_ms": 18.37
+    },
+    "g3afplain": {
+      "fps": 50,
+      "recorded": 1157,
+      "time_s": 23.14,
+      "peak_write_ms": 177,
+      "file_check": "MOV final sample tables",
+      "source": 1157,
+      "missed": 0,
+      "gaps": 0,
+      "drops": 0,
+      "timing_pass": true,
+      "actual_fps": 49.9985,
+      "monitor_fps_target": 25,
+      "pre_ms": 18.215,
+      "decoded": 1157,
+      "distinct_frame_crc": 1157
+    },
+    "g3day": {
+      "fps": 50,
+      "recorded": 908,
+      "time_s": 18.16,
+      "peak_write_ms": 68,
+      "file_check": "MOV final sample tables",
+      "source": 943,
+      "missed": 35,
+      "gaps": 34,
+      "drops": 1,
+      "timing_pass": false,
+      "actual_fps": 48.1428,
+      "monitor_fps_target": 25,
+      "pre_ms": 19.838
+    },
+    "g3mf2": {
+      "fps": 50,
+      "recorded": 654,
+      "time_s": 13.08,
+      "peak_write_ms": 59,
+      "file_check": "MOV final sample tables",
+      "source": 654,
+      "missed": 0,
+      "gaps": 0,
+      "drops": 0,
+      "timing_pass": true,
+      "actual_fps": 49.9985,
+      "monitor_fps_target": 25,
+      "pre_ms": 16.344,
+      "decoded": 654,
+      "distinct_frame_crc": 654
+    },
+    "g3stretch": {
+      "fps": 50,
+      "recorded": 2309,
+      "time_s": 46.18,
+      "peak_write_ms": 185,
+      "file_check": "MOV final sample tables",
+      "source": 2309,
+      "missed": 0,
+      "gaps": 0,
+      "drops": 0,
+      "timing_pass": true,
+      "actual_fps": 49.9985,
+      "monitor_fps_target": 25,
+      "pre_ms": 16.33,
+      "decoded": 2309,
+      "distinct_frame_crc": 2309
+    },
+    "j24map": {
+      "fps": 24,
+      "recorded": 236,
+      "time_s": 9.83333,
+      "peak_write_ms": 32,
+      "file_check": "MOV final sample tables",
+      "af_report": "E_AutoFocusStatus_RunningCont(3)",
+      "source": 236,
+      "missed": 0,
+      "timing_pass": true,
+      "actual_fps": 23.9995,
+      "id_bounds": [
+        960,
+        1195
+      ],
+      "mapped": 5133,
+      "damaged_gt_2048": 0,
+      "damaged_gt_1024": 26,
+      "noise_u16": [
+        47.16,
+        47.93,
+        47.35,
+        46.97
+      ]
+    },
+    "j25map": {
+      "fps": 25,
+      "recorded": 271,
+      "time_s": 10.84,
+      "peak_write_ms": 33,
+      "file_check": "MOV final sample tables",
+      "af_report": "E_AutoFocusStatus_RunningCont(3)",
+      "source": 271,
+      "missed": 0,
+      "timing_pass": true,
+      "actual_fps": 24.9995,
+      "id_bounds": [
+        1006,
+        1276
+      ],
+      "mapped": 5133,
+      "damaged_gt_2048": 0,
+      "damaged_gt_1024": 23,
+      "noise_u16": [
+        47.56,
+        48.4,
+        48.34,
+        47.43
+      ]
+    },
+    "j30first": {
+      "fps": 30,
+      "recorded": 277,
+      "time_s": 9.23333,
+      "peak_write_ms": 24,
+      "file_check": "MOV final sample tables",
+      "af_report": "E_AutoFocusStatus_RunningCont(3)",
+      "source": 277,
+      "missed": 0,
+      "timing_pass": true,
+      "actual_fps": 29.9993,
+      "id_bounds": [
+        1294,
+        1570
+      ]
+    },
+    "j30map": {
+      "fps": 30,
+      "recorded": 382,
+      "time_s": 12.73333,
+      "peak_write_ms": 42,
+      "file_check": "MOV final sample tables",
+      "af_report": "E_AutoFocusStatus_RunningCont(3)",
+      "source": 382,
+      "missed": 0,
+      "timing_pass": true,
+      "actual_fps": 29.9993,
+      "id_bounds": [
+        1619,
+        2000
+      ],
+      "mapped": 5133,
+      "damaged_gt_2048": 0,
+      "damaged_gt_1024": 16,
+      "noise_u16": [
+        50.62,
+        51.45,
+        51.48,
+        50.31
+      ]
+    },
+    "j30oem": {
+      "fps": 30,
+      "recorded": 320,
+      "time_s": 10.66667,
+      "peak_write_ms": 25,
+      "file_check": "MOV final sample tables",
+      "af_report": "E_AutoFocusStatus_RunningCont(3)",
+      "source": 320,
+      "missed": 0,
+      "timing_pass": true,
+      "actual_fps": 29.9993,
+      "id_bounds": [
+        7905,
+        8224
+      ],
+      "mapped": 5091,
+      "damaged_gt_2048": 8,
+      "damaged_gt_1024": 30,
+      "noise_u16": [
+        50.52,
+        51.49,
+        51.37,
+        50.79
+      ]
+    },
+    "j30owner": {
+      "fps": 30,
+      "recorded": 178,
+      "time_s": 5.93333,
+      "peak_write_ms": 19,
+      "file_check": "MOV final sample tables",
+      "source": 178,
+      "missed": 0,
+      "timing_pass": true,
+      "actual_fps": 29.9993,
+      "id_bounds": [
+        4556,
+        4733
+      ]
+    },
+    "j30scene": {
+      "fps": 30,
+      "recorded": 801,
+      "time_s": 26.7,
+      "peak_write_ms": 32,
+      "file_check": "MOV final sample tables",
+      "af_report": "E_AutoFocusStatus_RunningCont(3)",
+      "source": 801,
+      "missed": 0,
+      "timing_pass": true,
+      "actual_fps": 29.9993,
+      "id_bounds": [
+        864,
+        1664
+      ]
+    },
+    "j30warm": {
+      "fps": 30,
+      "recorded": 246,
+      "time_s": 8.2,
+      "peak_write_ms": 27,
+      "file_check": "MOV final sample tables",
+      "af_report": "E_AutoFocusStatus_RunningCont(3)",
+      "source": 246,
+      "missed": 0,
+      "timing_pass": true,
+      "actual_fps": 29.9993,
+      "id_bounds": [
+        2400,
+        2645
+      ]
+    }
+  },
+  "owner_30p_confirmed": [
+    "detection reminder",
+    "00:00",
+    "physical record/stop in video mode"
+  ],
+  "notes": [
+    "J = integrated 14j trial. G50 and Quick are independent comparisons.",
+    "24/25 record source bounds and discontinuities; 30 and 50 record per-frame events.",
+    "Strong dark points: red/blue same-colour neighbour gap over 2048 in 8/10 PRAW frames after skipping two.",
+    "No guarantee for untested longer or hotter shoots."
+  ]
+}

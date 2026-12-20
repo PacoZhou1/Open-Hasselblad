@@ -1,0 +1,95 @@
+{
+  "scope": "Stock camera-test / DBusProxy::onGetAllFinished; rotating files, timestamps not exact fault times. Comparisons assume stable wall clock within this boot. No inferred rate or causation.",
+  "available": 10,
+  "inside_rehearsals": 8,
+  "samples": [
+    {
+      "trial": "V",
+      "rate": 24,
+      "phase": "exit",
+      "file_stamp_after_action_s": [
+        6.06,
+        7.21
+      ]
+    },
+    {
+      "trial": "V",
+      "rate": 25,
+      "phase": "enter",
+      "file_stamp_after_action_s": [
+        6.0,
+        7.15
+      ],
+      "file_stamp_after_source_pid_s": [
+        1.34,
+        2.49
+      ]
+    },
+    {
+      "trial": "W",
+      "rate": 24,
+      "phase": "enter",
+      "file_stamp_after_action_s": [
+        5.55,
+        6.7
+      ],
+      "file_stamp_after_source_pid_s": [
+        1.02,
+        2.17
+      ]
+    },
+    {
+      "trial": "W",
+      "rate": 30,
+      "phase": "enter",
+      "file_stamp_after_action_s": [
+        5.31,
+        6.46
+      ],
+      "file_stamp_after_source_pid_s": [
+        0.93,
+        2.08
+      ]
+    },
+    {
+      "trial": "W",
+      "rate": 30,
+      "phase": "exit",
+      "file_stamp_after_action_s": [
+        6.15,
+        7.3
+      ]
+    },
+    {
+      "trial": "X",
+      "rate": 30,
+      "phase": "exit",
+      "file_stamp_after_action_s": [
+        6.27,
+        7.42
+      ]
+    },
+    {
+      "trial": "Y",
+      "rate": 25,
+      "phase": "enter",
+      "file_stamp_after_action_s": [
+        5.13,
+        6.28
+      ],
+      "file_stamp_after_source_pid_s": [
+        0.57,
+        1.72
+      ]
+    },
+    {
+      "trial": "Y",
+      "rate": 30,
+      "phase": "exit",
+      "file_stamp_after_action_s": [
+        6.16,
+        7.31
+      ]
+    }
+  ]
+}

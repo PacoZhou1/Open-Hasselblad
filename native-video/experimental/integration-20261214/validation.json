@@ -1,0 +1,388 @@
+{
+  "date": "2026-12-14",
+  "unit": "X2D II 100C",
+  "snapshot_at_handback": "20261214h",
+  "offline_candidate": {
+    "version": "20261214j",
+    "sha256": "1fdd5434b9c2a3c8b1fc34490cc4ec56cc72e8eb1fff8ece3f58af2d98180c36",
+    "entries": 47,
+    "boot": false,
+    "installed": false,
+    "tested_as_unit_on_camera": false,
+    "private_map_included": false,
+    "noise_kernel": "v14-still2-fir5-band-body",
+    "checked_rates": [
+      24,
+      25,
+      30
+    ],
+    "auto_phocus_default": false,
+    "player": "x2v_prr_play_20261212b"
+  },
+  "distinct_component_trials": {
+    "front_end_14i": {
+      "clock_sample_ms": 30,
+      "first_source_after_accept_ms": 1211,
+      "accepted_to_rec_ms": 2104,
+      "first_display": "00:00",
+      "first_receipt_written": 2,
+      "physical_interval_ms": 6296,
+      "stop_accepted_to_recorder_off_ms": 1404,
+      "stop_accepted_to_saved_ms": 2812,
+      "caveat": "Wall/uptime alignment estimates callback arrival, not shutter contact or exposure time."
+    },
+    "raw_dark_recordings_before_optional_supplement": {
+      "fir30": {
+        "fps": 30,
+        "iso": 6400,
+        "video_iso": 12672,
+        "written": 560,
+        "expected": 560,
+        "reference": "14h",
+        "sigma_change_pct": [
+          -45.42,
+          -44.62,
+          -44.28,
+          -45.06
+        ],
+        "decoded_supplement_check": {
+          "strict": {
+            "before": 26,
+            "after": 0,
+            "new": 0
+          },
+          "lower_threshold": {
+            "before": 83,
+            "after": 48,
+            "new": 0
+          }
+        }
+      },
+      "fir30mid": {
+        "fps": 30,
+        "iso": 1600,
+        "video_iso": 5000,
+        "written": 423,
+        "expected": 423,
+        "reference": "14h",
+        "sigma_change_pct": [
+          -48.64,
+          -48.2,
+          -48.05,
+          -48.9
+        ],
+        "decoded_supplement_check": {
+          "strict": {
+            "before": 15,
+            "after": 0,
+            "new": 0
+          },
+          "lower_threshold": {
+            "before": 58,
+            "after": 39,
+            "new": 0
+          }
+        }
+      },
+      "fir25": {
+        "fps": 25,
+        "iso": 6400,
+        "video_iso": 12672,
+        "written": 349,
+        "expected": 349,
+        "reference": "light",
+        "sigma_change_pct": [
+          -44.28,
+          -43.98,
+          -44.0,
+          -44.45
+        ],
+        "decoded_supplement_check": {
+          "strict": {
+            "before": 27,
+            "after": 0,
+            "new": 0
+          },
+          "lower_threshold": {
+            "before": 77,
+            "after": 41,
+            "new": 0
+          }
+        }
+      },
+      "fir25mid": {
+        "fps": 25,
+        "iso": 1600,
+        "video_iso": 5000,
+        "written": 389,
+        "expected": 389,
+        "reference": "light",
+        "sigma_change_pct": [
+          -43.35,
+          -43.12,
+          -43.3,
+          -43.54
+        ],
+        "decoded_supplement_check": {
+          "strict": {
+            "before": 16,
+            "after": 0,
+            "new": 0
+          },
+          "lower_threshold": {
+            "before": 55,
+            "after": 36,
+            "new": 0
+          }
+        }
+      },
+      "fir24": {
+        "fps": 24,
+        "iso": 6400,
+        "video_iso": 12672,
+        "written": 334,
+        "expected": 334,
+        "reference": "light",
+        "sigma_change_pct": [
+          -44.43,
+          -44.18,
+          -44.12,
+          -44.49
+        ],
+        "decoded_supplement_check": {
+          "strict": {
+            "before": 29,
+            "after": 0,
+            "new": 0
+          },
+          "lower_threshold": {
+            "before": 83,
+            "after": 48,
+            "new": 0
+          }
+        }
+      },
+      "fir24mid": {
+        "fps": 24,
+        "iso": 1600,
+        "video_iso": 5000,
+        "written": 309,
+        "expected": 309,
+        "reference": "light",
+        "sigma_change_pct": [
+          -43.4,
+          -43.09,
+          -43.26,
+          -43.47
+        ],
+        "decoded_supplement_check": {
+          "strict": {
+            "before": 16,
+            "after": 0,
+            "new": 0
+          },
+          "lower_threshold": {
+            "before": 57,
+            "after": 39,
+            "new": 0
+          }
+        }
+      }
+    },
+    "extra_count": 42,
+    "roomnew_30p": {
+      "written": 497,
+      "video_iso": 400,
+      "metadata_iso": 6400,
+      "filter_band": 1600,
+      "temporal_sigma_off_vs_on": {
+        "dark chair": [
+          27.59,
+          12.92
+        ],
+        "floor": [
+          99.26,
+          85.34
+        ],
+        "ceiling": [
+          43.98,
+          20.51
+        ],
+        "weave": [
+          115.67,
+          97.68
+        ]
+      }
+    },
+    "negative_controls": {
+      "hday": [
+        636,
+        640
+      ],
+      "roomref": [
+        471,
+        474
+      ],
+      "roompair": [
+        668,
+        669
+      ]
+    }
+  },
+  "host_only": {
+    "weave_frames_per_clip": 10,
+    "weave_sines": 104,
+    "teeth24": {
+      "order": [
+        "original",
+        "replay_old",
+        "blue_only"
+      ],
+      "frames": 249,
+      "temporal_pairs": 248,
+      "med_chroma_luma": [
+        [
+          1.839,
+          3.331
+        ],
+        [
+          1.837,
+          3.33
+        ],
+        [
+          1.622,
+          3.329
+        ]
+      ],
+      "temporal_mean": [
+        3.79,
+        3.789,
+        3.126
+      ],
+      "temporal_p95": [
+        5.327,
+        5.325,
+        4.403
+      ],
+      "better_chroma_frames": 249,
+      "bayer_equal_outside_missing_blue": true,
+      "masked_blue_rmse": {
+        "weave": [
+          841.054,
+          357.761
+        ],
+        "shelf": [
+          460.943,
+          243.048
+        ],
+        "red_green_0.08": [
+          99.079,
+          99.079
+        ],
+        "red_green_0.18": [
+          349.321,
+          349.321
+        ],
+        "blue_yellow_0.08": [
+          1496.827,
+          1496.827
+        ],
+        "blue_yellow_0.18": [
+          5280.518,
+          5280.518
+        ],
+        "independent_rgb": [
+          1608.107,
+          1608.107
+        ],
+        "raw_dark_blinds": [
+          269.565,
+          269.565
+        ],
+        "raw_blue_light": [
+          1017.37,
+          1017.37
+        ]
+      }
+    },
+    "star25": {
+      "clip": "sample25.mov",
+      "frames": 103,
+      "order": [
+        "original",
+        "mean_row_blue",
+        "protected_blue"
+      ],
+      "metrics": [
+        "colour",
+        "luma",
+        "inner_colour",
+        "inner_luma"
+      ],
+      "changed_in_crops": 2650488,
+      "median": [
+        [
+          5.996,
+          12.882,
+          8.334,
+          16.978
+        ],
+        [
+          5.994,
+          12.883,
+          8.325,
+          16.978
+        ],
+        [
+          4.615,
+          12.691,
+          6.11,
+          16.644
+        ]
+      ],
+      "unregistered_pair_mean": [
+        1.3587,
+        1.36,
+        1.3702
+      ]
+    },
+    "weave_hf": {
+      "roomref": [
+        8.863,
+        7.983
+      ],
+      "roomfir": [
+        8.24,
+        7.446
+      ],
+      "roomnew": [
+        9.445,
+        8.482
+      ]
+    },
+    "play_guard": "1e5e15da5963679745af172a54cd6c1f1c994c6f2756b946f2dacb4d2d53bf7c",
+    "timing_history": {
+      "guard_to_launch_ms": 110,
+      "stop_to_launch_ms": 130,
+      "enabled_to_arrival_ms": 18.158
+    },
+    "g50_no_device_rate_inferred": {
+      "host_only": true,
+      "labels": [
+        "rb5",
+        "rb3"
+      ],
+      "n": 40,
+      "median_ms": [
+        7.5394,
+        5.5846
+      ],
+      "paired_ratio_p25_p50_p75": [
+        0.6862,
+        0.8255,
+        0.9985
+      ]
+    },
+    "dctl_in_resolve": false
+  }
+}

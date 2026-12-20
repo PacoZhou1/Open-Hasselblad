@@ -1,0 +1,11 @@
+{
+  "stage": "offline ASan+UBSan; no real writes or device allocation",
+  "sources": {
+    "24": "e2bf32b823538c76035199d7bc7bdfdd116c83fa45cd5b88c52740247c8a9701",
+    "25": "6648a5e70c3fc5a1418e38701ae19b3eb5900a6640c764eb2da2edcfe47eb5bc",
+    "30": "337f5556dde3902f7090d8e4ca14b9222cc93f1e6bfc33350ade600b20d1a351"
+  },
+  "shared_routines": "9ac57418b3756341a53460fbbd06b7443440976057e25e40e2a0d5911c2f14b3",
+  "policy": "0908d6b1beb639e02a4444b4c247daf2cc803bbafbcec9cc01bf9d703c598ae3",
+  "checks": "policies=10 offsets=8 pin/alloc fallback, wrap, EINTR, short, EIO, ENOSPC: PASS"
+}

@@ -1,6 +1,7 @@
 const fs = require("fs"), vm = require("vm"), assert = require("node:assert/strict");
 const read = name => fs.readFileSync(process.argv[2]+"/"+name,"utf8");
 const main=read("main.qml"), body=read("BodyKeys.qml"), stock=read("X2VMainContent.qml");
+const menuVersion = main.includes("function videoMenuHalf(");
 function fn(src,name) {
   const start=src.indexOf("function "+name+"(");
   assert.ok(start>=0,name);
@@ -25,6 +26,12 @@ for (const fps of [24,25,30]) {
        [body,"isHalfPressEvent isFnEvent isFullPressKey isFullPressEvent recordToggle"],[stock,"keyPressed keyReleased"]])
       for (const name of names.split(" ")) vm.runInContext(fn(source,name),c);
   c.videoKeyHandler=c.consumeVideoKey;
+  if(menuVersion) {
+    Object.assign(c,{menuGesture:0,menuHeld:false,menuDrain:false});
+    for(const f of ["videoMenuHalf","releaseMenuHalf","skipMenuCounter"])
+      vm.runInContext(fn(main,f),c);
+    require("./shutter/menu_cases")(c,fn(stock,"returnFromVideoMenu"),calls);
+  }
   c.ensureVideoKeys();assert.equal(c.FocusProxy.Camera.forward_input_events,3);
   const edge=n=>{c.pollShutter();calls.shift()(0,String(n));};
   edge(10); // initial counter is a baseline
@@ -42,4 +49,5 @@ for (const fps of [24,25,30]) {
   assert.equal(c.FocusProxy.Camera.forward_input_events,0);
   c.videoShutterOverride=0;c.recorder.videoMode=false;c.keyPressed({key:69});assert.equal(photos,1);
 }
-console.log("PASS: half/full, hold, repeated count, start/stop, late reply, photo return (shared 24/25/30 path)");
+console.log("PASS: half/full, hold, repeated count, start/stop, late reply, photo return (shared 24/25/30 path)" +
+    (menuVersion ? "; menu navigation + modal guards" : ""));

@@ -1,0 +1,108 @@
+{
+  "observations": {
+    "player30": {
+      "ui_ms": 24648,
+      "command_to_job_end_ms": 23670,
+      "stages_ms": {
+        "dispatch": 980,
+        "precheck": 1680,
+        "stop_photo": 3830,
+        "load_service": 2940,
+        "focus_and_stop_still": 7380,
+        "drive_and_keys": 870,
+        "start_graph": 440,
+        "wait_preview": 3950,
+        "final_route": 1300,
+        "publish": 300
+      }
+    },
+    "q30": {
+      "ui_ms": 11711,
+      "command_to_job_end_ms": 11010,
+      "stages_ms": {
+        "dispatch": 700,
+        "precheck": 920,
+        "stop_photo": 2080,
+        "load_service": 1420,
+        "focus_and_stop_still": 2820,
+        "drive_and_keys": 590,
+        "start_graph": 230,
+        "wait_preview": 1570,
+        "final_route": 540,
+        "publish": 140
+      }
+    },
+    "q25": {
+      "ui_ms": 11751,
+      "command_to_job_end_ms": 11070,
+      "stages_ms": {
+        "dispatch": 750,
+        "precheck": 850,
+        "stop_photo": 1970,
+        "load_service": 1640,
+        "focus_and_stop_still": 2590,
+        "drive_and_keys": 640,
+        "start_graph": 220,
+        "wait_preview": 1640,
+        "final_route": 580,
+        "publish": 190
+      }
+    },
+    "q24": {
+      "ui_ms": 12242,
+      "command_to_job_end_ms": 11310,
+      "stages_ms": {
+        "dispatch": 730,
+        "precheck": 810,
+        "stop_photo": 2090,
+        "load_service": 1530,
+        "focus_and_stop_still": 2660,
+        "drive_and_keys": 620,
+        "start_graph": 250,
+        "wait_preview": 1940,
+        "final_route": 610,
+        "publish": 70
+      }
+    },
+    "q24r": {
+      "ui_ms": 12389,
+      "command_to_job_end_ms": 11560,
+      "stages_ms": {
+        "dispatch": 820,
+        "precheck": 1000,
+        "stop_photo": 1940,
+        "load_service": 1480,
+        "focus_and_stop_still": 2810,
+        "drive_and_keys": 570,
+        "start_graph": 280,
+        "wait_preview": 1720,
+        "final_route": 700,
+        "publish": 240
+      }
+    }
+  },
+  "delta_30p_ms": {
+    "dispatch": 280,
+    "precheck": 760,
+    "stop_photo": 1750,
+    "load_service": 1520,
+    "focus_and_stop_still": 4560,
+    "drive_and_keys": 280,
+    "start_graph": 210,
+    "wait_preview": 2380,
+    "final_route": 760,
+    "publish": 160
+  },
+  "q_median_ms": {
+    "dispatch": 740.0,
+    "precheck": 885.0,
+    "stop_photo": 2025.0,
+    "load_service": 1505.0,
+    "focus_and_stop_still": 2735.0,
+    "drive_and_keys": 605.0,
+    "start_graph": 240.0,
+    "wait_preview": 1680.0,
+    "final_route": 595.0,
+    "publish": 165.0
+  }
+}

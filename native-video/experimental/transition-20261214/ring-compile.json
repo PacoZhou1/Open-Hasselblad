@@ -1,0 +1,24 @@
+{
+  "stage": "compile only; default OFF; not in Q",
+  "policy": "0908d6b1beb639e02a4444b4c247daf2cc803bbafbcec9cc01bf9d703c598ae3",
+  "results": {
+    "30": {
+      "parent": "819c934869b9ab7a8fc707499963f8d546eed09de0afe4ac06be1393625a2821",
+      "source": "ecceec517ab779f6797ebd6bc344bf5a3819f5b5fbf5eec215a800a5328d1922",
+      "product": "843caa181f0c81c293660345a64df13c4a1638631c3a1466da49c85a4a335fb9",
+      "imports": []
+    },
+    "24": {
+      "parent": "649fcb9153d9c2ef19926a83014ae6f3e59d0cc86797e42818506070646df4de",
+      "source": "5e7232c1208cecb448adac69c75189de5c8fa0aefba07bb5a56ed8a4c0a520ac",
+      "product": "1ea6e95fdd4faac270eec933acb2ec6d1be83750c21cfba919d5ea5c49c34258",
+      "imports": []
+    },
+    "25": {
+      "parent": "c3dd6e22e2a5f49036cdbf1c442fff3bddd38fa2d72bc2e836e35a66a2694587",
+      "source": "f5888a717e66bbb8adf29b60d8bbfbec0b7f136188e8cb14ed0e81bf605a0cca",
+      "product": "94c298b0de408e6f118daf65ba152148242d46dc033862e54e3e9d1d15438a22",
+      "imports": []
+    }
+  }
+}

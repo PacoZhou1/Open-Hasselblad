@@ -1,0 +1,83 @@
+{
+  "scope": "Mac ARM64, fixed WB; six camera Bayer frames already in memory. Paired alternating execution order. Draw plus DPC only, not a device, decode, video or screen rate.",
+  "runs": [
+    {
+      "threads": 2,
+      "scale": 4,
+      "pairs": 60,
+      "stream3": {
+        "median_ms": 0.6775,
+        "p95_ms": 0.769
+      },
+      "stream4": {
+        "median_ms": 0.694,
+        "p95_ms": 0.823
+      }
+    },
+    {
+      "threads": 2,
+      "scale": 8,
+      "pairs": 60,
+      "stream3": {
+        "median_ms": 0.3925,
+        "p95_ms": 0.52
+      },
+      "stream4": {
+        "median_ms": 0.3965,
+        "p95_ms": 0.45
+      }
+    },
+    {
+      "threads": 3,
+      "scale": 4,
+      "pairs": 60,
+      "stream3": {
+        "median_ms": 0.469,
+        "p95_ms": 0.59
+      },
+      "stream4": {
+        "median_ms": 0.479,
+        "p95_ms": 0.585
+      }
+    },
+    {
+      "threads": 3,
+      "scale": 8,
+      "pairs": 60,
+      "stream3": {
+        "median_ms": 0.293,
+        "p95_ms": 0.378
+      },
+      "stream4": {
+        "median_ms": 0.2885,
+        "p95_ms": 0.382
+      }
+    },
+    {
+      "threads": 4,
+      "scale": 4,
+      "pairs": 60,
+      "stream3": {
+        "median_ms": 0.368,
+        "p95_ms": 0.541
+      },
+      "stream4": {
+        "median_ms": 0.385,
+        "p95_ms": 0.424
+      }
+    },
+    {
+      "threads": 4,
+      "scale": 8,
+      "pairs": 60,
+      "stream3": {
+        "median_ms": 0.245,
+        "p95_ms": 0.298
+      },
+      "stream4": {
+        "median_ms": 0.246,
+        "p95_ms": 0.306
+      }
+    }
+  ]
+}

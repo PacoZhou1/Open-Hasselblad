@@ -1,0 +1,13 @@
+{
+  "branch": "main",
+  "version": "20261213b",
+  "tag": "x2v-20261213b",
+  "model": "X2D II 100C",
+  "firmware": "1.3.16.2",
+  "release": "releases/x2v-20261213b-drive",
+  "package": "x2v-20261213b-package.tar",
+  "sha256": "8d2956ea6751dc5b840d00f79ab70243c1903c0b71c9e6558a1d5bf5810dba02",
+  "fallback": "20261213a",
+  "dependencies": ["releases/x2v-20261212b-quality", "releases/x2v-20261213a-shutter"],
+  "installed_verification": "releases/x2v-20261213b-drive/verification.json"
+}

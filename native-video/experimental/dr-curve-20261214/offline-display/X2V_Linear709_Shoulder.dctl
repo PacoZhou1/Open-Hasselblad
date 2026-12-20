@@ -1,0 +1,27 @@
+// Display-only SDR shoulder. Input: scene-linear Rec.709 / D65 RGB,
+// after RAW decode, white balance, exposure and conversion to Rec.709 primaries.
+// 0.18 is middle grey; 1.0 is the nominal linear display ceiling.
+// Output: LINEAR Rec.709. Apply exactly one output transfer function afterwards.
+// Do NOT feed log, sRGB/Rec.709 gamma-coded, DWG/Intermediate, ACEScct or Bayer.
+// No exposure gain, channel clamp, desaturation or highlight reconstruction.
+// This is separate from the camera player (which also has CFA clipping guards).
+
+DEFINE_UI_PARAMS(enabled, Enable, DCTLUI_CHECK_BOX, 1)
+DEFINE_UI_PARAMS(knee, Knee, DCTLUI_SLIDER_FLOAT, 0.625, 0.25, 0.90, 0.005)
+
+__DEVICE__ float3 transform(int p_Width, int p_Height, int p_X, int p_Y,
+                          float p_R, float p_G, float p_B)
+{
+    float peak = _fmaxf(p_R, _fmaxf(p_G, p_B));
+    if (!enabled || peak <= knee)
+        return make_float3(p_R, p_G, p_B);
+
+    float span = 1.0f - knee;
+    float delta = peak - knee;
+    // Algebraically knee + delta/(1 + delta/span). This arrangement also
+    // avoids one-ULP reversals on very bright neutral float32 gradients.
+    float mapped = 1.0f - span * (span / (delta + span));
+    return make_float3((p_R / peak) * mapped,
+                       (p_G / peak) * mapped,
+                       (p_B / peak) * mapped);
+}

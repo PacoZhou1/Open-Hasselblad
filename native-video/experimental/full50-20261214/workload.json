@@ -1,0 +1,191 @@
+{
+  "scope": "Prior G50. Clock origin per take is fastest actual callback. Late empty-worker tail is a timing proxy, not a proven speedup. No hardware change.",
+  "windows": "50 and 250 consecutive received samples, excluding rejected prepares, not reconstructed missing ones. Peak measured owner duration with a 0/1/2 ms assumed allowance for other work. Budget scenario only.",
+  "takes": {
+    "g3mf2": {
+      "rate": 50,
+      "written": 654,
+      "received": 654,
+      "span": 654,
+      "entry_gaps": 0,
+      "absent_callbacks": 0,
+      "prepare_rejected": 0,
+      "owner_wait_empty_tail_mean_ms": 0.0971,
+      "owner_wait_empty_tail_peak_ms": 28.091,
+      "gaps_after_empty_tail": 0,
+      "peak_lag_ms": 38.48,
+      "peak_of_six_before_gap_ms": [],
+      "median_change_on_gap_ms": null,
+      "windows": {
+        "50": {
+          "worst_owner_ms": 18.201,
+          "pool_at_worst_owner_ms": 15.492,
+          "pool_work_reduction_pct_by_extra_ms": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 1.3
+          }
+        },
+        "250": {
+          "worst_owner_ms": 16.706,
+          "pool_at_worst_owner_ms": 13.899,
+          "pool_work_reduction_pct_by_extra_ms": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0
+          }
+        }
+      }
+    },
+    "g3stretch": {
+      "rate": 50,
+      "written": 2309,
+      "received": 2309,
+      "span": 2309,
+      "entry_gaps": 0,
+      "absent_callbacks": 0,
+      "prepare_rejected": 0,
+      "owner_wait_empty_tail_mean_ms": 0.0325,
+      "owner_wait_empty_tail_peak_ms": 7.038,
+      "gaps_after_empty_tail": 0,
+      "peak_lag_ms": 42.35,
+      "peak_of_six_before_gap_ms": [],
+      "median_change_on_gap_ms": null,
+      "windows": {
+        "50": {
+          "worst_owner_ms": 18.38,
+          "pool_at_worst_owner_ms": 15.613,
+          "pool_work_reduction_pct_by_extra_ms": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 2.44
+          }
+        },
+        "250": {
+          "worst_owner_ms": 17.145,
+          "pool_at_worst_owner_ms": 14.382,
+          "pool_work_reduction_pct_by_extra_ms": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0
+          }
+        }
+      }
+    },
+    "g3afplain": {
+      "rate": 50,
+      "written": 1157,
+      "received": 1157,
+      "span": 1157,
+      "entry_gaps": 0,
+      "absent_callbacks": 0,
+      "prepare_rejected": 0,
+      "owner_wait_empty_tail_mean_ms": 0.0406,
+      "owner_wait_empty_tail_peak_ms": 6.06,
+      "gaps_after_empty_tail": 0,
+      "peak_lag_ms": 60.74,
+      "peak_of_six_before_gap_ms": [],
+      "median_change_on_gap_ms": null,
+      "windows": {
+        "50": {
+          "worst_owner_ms": 20.248,
+          "pool_at_worst_owner_ms": 17.474,
+          "pool_work_reduction_pct_by_extra_ms": {
+            "0": 1.42,
+            "1": 7.14,
+            "2": 12.86
+          }
+        },
+        "250": {
+          "worst_owner_ms": 18.911,
+          "pool_at_worst_owner_ms": 16.054,
+          "pool_work_reduction_pct_by_extra_ms": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 5.67
+          }
+        }
+      }
+    },
+    "g3aflong": {
+      "rate": 50,
+      "written": 2053,
+      "received": 2054,
+      "span": 2061,
+      "entry_gaps": 7,
+      "absent_callbacks": 7,
+      "prepare_rejected": 1,
+      "owner_wait_empty_tail_mean_ms": 0.064,
+      "owner_wait_empty_tail_peak_ms": 15.418,
+      "gaps_after_empty_tail": 0,
+      "peak_lag_ms": 73.27,
+      "peak_of_six_before_gap_ms": [
+        48.22,
+        64.25,
+        67.85,
+        73.27
+      ],
+      "median_change_on_gap_ms": -20.67,
+      "windows": {
+        "50": {
+          "worst_owner_ms": 20.054,
+          "pool_at_worst_owner_ms": 17.481,
+          "pool_work_reduction_pct_by_extra_ms": {
+            "0": 0.31,
+            "1": 6.03,
+            "2": 11.75
+          }
+        },
+        "250": {
+          "worst_owner_ms": 19.432,
+          "pool_at_worst_owner_ms": 16.526,
+          "pool_work_reduction_pct_by_extra_ms": {
+            "0": 0.0,
+            "1": 2.62,
+            "2": 8.67
+          }
+        }
+      }
+    },
+    "g3day": {
+      "rate": 50,
+      "written": 908,
+      "received": 909,
+      "span": 943,
+      "entry_gaps": 34,
+      "absent_callbacks": 34,
+      "prepare_rejected": 1,
+      "owner_wait_empty_tail_mean_ms": 0.0299,
+      "owner_wait_empty_tail_peak_ms": 7.117,
+      "gaps_after_empty_tail": 0,
+      "peak_lag_ms": 93.38,
+      "peak_of_six_before_gap_ms": [
+        61.33,
+        67.93,
+        73.29,
+        93.38
+      ],
+      "median_change_on_gap_ms": -19.2,
+      "windows": {
+        "50": {
+          "worst_owner_ms": 21.31,
+          "pool_at_worst_owner_ms": 18.365,
+          "pool_work_reduction_pct_by_extra_ms": {
+            "0": 7.13,
+            "1": 12.58,
+            "2": 18.02
+          }
+        },
+        "250": {
+          "worst_owner_ms": 20.212,
+          "pool_at_worst_owner_ms": 17.282,
+          "pool_work_reduction_pct_by_extra_ms": {
+            "0": 1.23,
+            "1": 7.01,
+            "2": 12.8
+          }
+        }
+      }
+    }
+  }
+}

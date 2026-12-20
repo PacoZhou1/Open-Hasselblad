@@ -67,8 +67,63 @@ def check_layers(root, base, meta, qa, parts):
     require(any(c.get("forwarded_edges")==2 and c["source_unchanged"] for c in clips), "physical trigger")
     print("PASS: 20261213b, three packages, boot, fallback, UI, 30fps shutter and recovery")
 
-def check(root=ROOT):
-    base = load(root/"BASELINE.json")
+    return runtime
+
+
+def check_field_chain(root, base):
+    """Check the archived predecessor first, then resolve each incremental overlay."""
+    predecessor = load(root / base["previous_archive"])
+    folders = base["dependencies"] + [base["release"]]
+    prefix = predecessor["dependencies"] + [predecessor["release"]]
+    require(folders[:len(prefix)] == prefix, "previous baseline")
+    runtime = check(root, predecessor)
+    prev, prev_sha = predecessor["version"], predecessor["sha256"]
+    for rel in folders[len(prefix):]:
+        path = root / rel
+        m = load(path / "manifest.json")
+        v = m["version"]
+        require(m["requires"] == m["fallback"] == prev, "fallback "+v)
+        if "parent_sha" in m:
+            require(m["parent_sha"] == prev_sha, "parent package "+v)
+        package = path / m["package"]
+        require(digest(package.read_bytes()) == m["sha256"], "archive "+v)
+        for line in (path/"tools.sha").read_text().splitlines():
+            expected, name = line.split("  ", 1)
+            require(digest((path/name).read_bytes()) == expected, v+" "+name)
+        with tarfile.open(package) as tar:
+            names = tar.getnames()
+            require(len(names) == len(set(names)) and set(names) == {"payload"+p for p in m["files"]}, "members "+v)
+            for p, expected in m["files"].items():
+                data = tar.extractfile("payload"+p).read()
+                require(digest(data) == expected, v+" "+p)
+                runtime[p] = data
+        checks = (path/"payload.sha").read_text().splitlines()
+        require(sorted(checks) == sorted(h+"  payload"+p for p,h in m["files"].items()), "installer "+v)
+        boot, stub = runtime[m["boot"]], runtime[m["stub"]]
+        require(m["stub"].encode() in boot and m["supervisor"].encode() in stub, "boot "+v)
+        require(("x2v_product_boot_"+prev+".sh").encode() in stub or
+                ("x2v_video_supervisor_"+prev+".sh").encode() in stub, "fallback script "+v)
+        table = stub.decode().split("<<'X2V_FILES'\n",1)[1].split("\nX2V_FILES",1)[0]
+        require(table.splitlines() == (path/"runtime.sha").read_text().splitlines(), "boot hashes "+v)
+        require({p:h for h,p in (line.split("  ",1) for line in table.splitlines())} == m["runtime"], "runtime "+v)
+        for p, expected in m["runtime"].items():
+            require(p in runtime and digest(runtime[p]) == expected, "inherited "+p)
+        prev, prev_sha = v, m["sha256"]
+    require(base["branch"] == "main" and base["tag"] == "x2v-"+v and base["version"] == v, "branch/tag")
+    require(base["sha256"] == prev_sha and base["package"] == package.name and
+            base["fallback"] == m["fallback"] and base["firmware"] == m["firmware"], "baseline")
+    qa = load(root/base["installed_verification"])
+    require(qa["installed"] and qa["boot_approved"] and qa["version"] == v and qa["package"] == prev_sha
+            and qa["actual_loader"] == m["loader"] and qa["supervisor"] == m["supervisor"], "installed receipt")
+    print(f"PASS: {v}, {len(folders)} archives, {len(m['runtime'])} runtime files, boot, fallback and installed receipt")
+    return runtime
+
+
+def check(root=ROOT, base=None):
+    if base is None:
+        base = load(root/"BASELINE.json")
+    if "previous_archive" in base:
+        return check_field_chain(root, base)
     v = base["version"]
     path = root/base["release"]
     meta = load(path/"manifest.json")

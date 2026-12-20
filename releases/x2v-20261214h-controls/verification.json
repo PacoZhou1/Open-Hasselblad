@@ -1,0 +1,91 @@
+{
+  "version": "20261214h",
+  "model": "X2D II 100C",
+  "firmware": "1.3.16.2",
+  "installed": true,
+  "direct_fallback": "20261213b",
+  "requires": [
+    "20261212b",
+    "20261213a",
+    "20261213b"
+  ],
+  "packages": {
+    "releases/x2v-20261212b-quality/x2v-20261212b-package.tar": "c359894b526b26ce4b1a6938f4ceea61c248214daa2ab48252918ced793c011e",
+    "releases/x2v-20261213a-shutter/x2v-20261213a-package.tar": "eb420e07bba97f6c9afed8da2f2029bafb00726aa17ebe3cdb7a508e3fab2fb6",
+    "releases/x2v-20261213b-drive/x2v-20261213b-package.tar": "8d2956ea6751dc5b840d00f79ab70243c1903c0b71c9e6558a1d5bf5810dba02",
+    "releases/x2v-20261214h-controls/x2v-20261214h-package.tar": "007e84a1cd9b0c9a3d33f2387d9664efc43e286f2a9097962b9e51d07f0b9840"
+  },
+  "publication": {
+    "activation": "OK 20261214h publish",
+    "boot_and_stub_verified": true,
+    "read_only": true,
+    "photo_live": true,
+    "error": false
+  },
+  "rates": {
+    "30": {
+      "af": [
+        "E_AutoFocusStatus_RunningCont(3)",
+        "E_AutoFocusStatus_RunningCont(3)"
+      ],
+      "clock": {
+        "frames": 401,
+        "actual": 29.9993,
+        "from_span": 401,
+        "ok": true,
+        "ids_checked": true,
+        "gaps": 0
+      }
+    },
+    "25": {
+      "af": [
+        "E_AutoFocusStatus_RunningCont(3)",
+        "E_AutoFocusStatus_RunningCont(3)"
+      ],
+      "clock": {
+        "frames": 211,
+        "actual": 24.9995,
+        "from_span": 211,
+        "ok": true,
+        "ids_checked": false
+      }
+    },
+    "24": {
+      "af": [
+        "E_AutoFocusStatus_RunningCont(3)",
+        "E_AutoFocusStatus_RunningCont(3)"
+      ],
+      "clock": {
+        "frames": 194,
+        "actual": 23.9995,
+        "from_span": 194,
+        "ok": true,
+        "ids_checked": false
+      }
+    }
+  },
+  "trigger": "controller",
+  "menu_half": "camera test interface, 30p: liveview > main_menu > liveview, idle",
+  "physical_buttons": false,
+  "owner_feedback": {
+    "af_c": "working",
+    "double_tap_with_subject_detection": "no lock",
+    "double_tap_without_subject_detection": "owner confirmed lock and cancel at 30p with AF-C, SpotPlus and detection off",
+    "reported_start_wait_s": [4, 5],
+    "reported_first_display_s": 3
+  },
+  "startup": {
+    "different_boot_observed": true,
+    "selector": "20261214h",
+    "running_supervisor": "20261214h",
+    "running_gui": "20261214h",
+    "loaded_30p_quality": "20261212b",
+    "video_30p": true,
+    "af_c": "RunningCont",
+    "active_error": false
+  },
+  "additional_checks": {
+    "30p_short_takes_output_over_expected": ["187/190", "171/171", "636/640"],
+    "note": "Installed controls verified; the original 30p path can miss frames during a take. Do not treat the 401-frame result as a sustained guarantee."
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "scope": "Stock camera-test, camera-service, GUI and supervisor, same boot/same PIDs. Idle video AF-C, no clip. KiB. Not evidence for long recording or standby across boots.",
+  "samples": 9,
+  "first_sample_after_entry_s": 1479,
+  "observation_duration_s": 609,
+  "cpu_observation_s": 581,
+  "raw_progress_per_s": 29.96,
+  "preview_progress_per_s": 29.96,
+  "cpu_idle_pct": 28.37,
+  "available": {
+    "start": 375980,
+    "low": 372908,
+    "high": 375980,
+    "end": 375496,
+    "change": -484
+  },
+  "processes": {
+    "video": {
+      "cpu_pct_of_all_cores_excluding_children": 24.12,
+      "RssAnon": {
+        "start": 62908,
+        "low": 62908,
+        "high": 62908,
+        "end": 62908,
+        "change": 0
+      },
+      "VmRSS": {
+        "start": 719356,
+        "low": 719084,
+        "high": 719356,
+        "end": 719084,
+        "change": -272
+      },
+      "VmSwap": {
+        "start": 0,
+        "low": 0,
+        "high": 0,
+        "end": 0,
+        "change": 0
+      },
+      "Threads": {
+        "start": 171,
+        "low": 171,
+        "high": 171,
+        "end": 171,
+        "change": 0
+      }
+    },
+    "control": {
+      "cpu_pct_of_all_cores_excluding_children": 2.21,
+      "RssAnon": {
+        "start": 1276,
+        "low": 1268,
+        "high": 1280,
+        "end": 1268,
+        "change": -8
+      },
+      "VmRSS": {
+        "start": 3904,
+        "low": 3896,
+        "high": 3908,
+        "end": 3896,
+        "change": -8
+      },
+      "VmSwap": {
+        "start": 0,
+        "low": 0,
+        "high": 0,
+        "end": 0,
+        "change": 0
+      },
+      "Threads": {
+        "start": 1,
+        "low": 1,
+        "high": 1,
+        "end": 1,
+        "change": 0
+      }
+    },
+    "ui": {
+      "cpu_pct_of_all_cores_excluding_children": 7.93,
+      "RssAnon": {
+        "start": 79304,
+        "low": 79304,
+        "high": 80888,
+        "end": 79348,
+        "change": 44
+      },
+      "VmRSS": {
+        "start": 173792,
+        "low": 171588,
+        "high": 175092,
+        "end": 171588,
+        "change": -2204
+      },
+      "VmSwap": {
+        "start": 0,
+        "low": 0,
+        "high": 0,
+        "end": 0,
+        "change": 0
+      },
+      "Threads": {
+        "start": 16,
+        "low": 16,
+        "high": 16,
+        "end": 16,
+        "change": 0
+      }
+    },
+    "factory_tool": {
+      "cpu_pct_of_all_cores_excluding_children": 0.12,
+      "RssAnon": {
+        "start": 3824,
+        "low": 3824,
+        "high": 3832,
+        "end": 3828,
+        "change": 4
+      },
+      "VmRSS": {
+        "start": 23836,
+        "low": 23680,
+        "high": 23836,
+        "end": 23680,
+        "change": -156
+      },
+      "VmSwap": {
+        "start": 0,
+        "low": 0,
+        "high": 0,
+        "end": 0,
+        "change": 0
+      },
+      "Threads": {
+        "start": 9,
+        "low": 9,
+        "high": 9,
+        "end": 9,
+        "change": 0
+      }
+    }
+  }
+}

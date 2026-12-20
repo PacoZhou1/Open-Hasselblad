@@ -1,0 +1,481 @@
+{
+  "scope": "Milliseconds from ordered uptime events; includes scheduling and polling, not isolated call duration. Timings alone never qualify a capture as complete.",
+  "runs": [
+    {
+      "phase": "v",
+      "rate": 24,
+      "entry": {
+        "dispatch": 1240,
+        "preflight_and_setup": 690,
+        "stock_state": 560,
+        "photo_quiet_request": 1070,
+        "photo_quiet_check": 130,
+        "photo_process_stop": 570,
+        "video_spawn": 200,
+        "video_service_ready": 1550,
+        "focus_and_preferences": 1570,
+        "owned_still_quiet_request": 750,
+        "owned_still_quiet_check": 170,
+        "drive_and_shutter": 880,
+        "select_stream": 420,
+        "warm_ack": 500,
+        "colour_ready": 610,
+        "verify_and_af": 850,
+        "observed_ready": 790
+      },
+      "record": {
+        "dispatch": 190,
+        "parallel_path_and_shutter": 130,
+        "queue_command": 120,
+        "record_reply": 260,
+        "outer_confirmation": 1480
+      }
+    },
+    {
+      "phase": "v",
+      "rate": 25,
+      "entry": {
+        "dispatch": 1430,
+        "preflight_and_setup": 680,
+        "stock_state": 550,
+        "photo_quiet_request": 1130,
+        "photo_quiet_check": 140,
+        "photo_process_stop": 560,
+        "video_spawn": 170,
+        "video_service_ready": 1510,
+        "focus_and_preferences": 1710,
+        "owned_still_quiet_request": 860,
+        "owned_still_quiet_check": 250,
+        "drive_and_shutter": 1060,
+        "select_stream": 480,
+        "warm_ack": 400,
+        "colour_ready": 840,
+        "verify_and_af": 750,
+        "observed_ready": 780
+      },
+      "record": {
+        "dispatch": 200,
+        "parallel_path_and_shutter": 110,
+        "queue_command": 130,
+        "record_reply": 440,
+        "outer_confirmation": 1840
+      }
+    },
+    {
+      "phase": "v",
+      "rate": 30,
+      "entry": {
+        "dispatch": 1080,
+        "preflight_and_setup": 720,
+        "stock_state": 560,
+        "photo_quiet_request": 1100,
+        "photo_quiet_check": 140,
+        "photo_process_stop": 600,
+        "video_spawn": 170,
+        "video_service_ready": 1570,
+        "focus_and_preferences": 1460,
+        "owned_still_quiet_request": 930,
+        "owned_still_quiet_check": 180,
+        "drive_and_shutter": 820,
+        "select_stream": 470,
+        "warm_ack": 450,
+        "colour_ready": 820,
+        "verify_and_af": 910,
+        "observed_ready": 1000
+      },
+      "record": {
+        "dispatch": 190,
+        "parallel_path_and_shutter": 110,
+        "queue_command": 140,
+        "record_reply": 170,
+        "outer_confirmation": 3390
+      }
+    },
+    {
+      "phase": "w",
+      "rate": 24,
+      "entry": {
+        "dispatch": 1360,
+        "preflight_and_setup": 790,
+        "stock_state": 550,
+        "photo_quiet_request": 1110,
+        "photo_quiet_check": 140,
+        "photo_process_stop": 390,
+        "video_spawn": 190,
+        "video_service_ready": 1660,
+        "focus_and_preferences": 1540,
+        "owned_still_quiet_request": 760,
+        "owned_still_quiet_check": 170,
+        "drive_and_shutter": 940,
+        "select_stream": 400,
+        "warm_ack": 400,
+        "colour_ready": 610,
+        "verify_and_af": 1020,
+        "observed_ready": 760
+      },
+      "record": {
+        "dispatch": 320,
+        "parallel_path_and_shutter": 90,
+        "queue_command": 170,
+        "record_reply": 350,
+        "outer_confirmation": 2300
+      }
+    },
+    {
+      "phase": "w",
+      "rate": 25,
+      "entry": {
+        "dispatch": 1450,
+        "preflight_and_setup": 700,
+        "stock_state": 720,
+        "photo_quiet_request": 1320,
+        "photo_quiet_check": 140,
+        "photo_process_stop": 370,
+        "video_spawn": 230,
+        "video_service_ready": 1360,
+        "focus_and_preferences": 1550,
+        "owned_still_quiet_request": 810,
+        "owned_still_quiet_check": 160,
+        "drive_and_shutter": 800,
+        "select_stream": 500,
+        "warm_ack": 410,
+        "colour_ready": 660,
+        "verify_and_af": 810,
+        "observed_ready": 850
+      },
+      "record": {
+        "dispatch": 280,
+        "parallel_path_and_shutter": 130,
+        "queue_command": 140,
+        "record_reply": 360,
+        "outer_confirmation": 3220
+      }
+    },
+    {
+      "phase": "w",
+      "rate": 30,
+      "entry": {
+        "dispatch": 1370,
+        "preflight_and_setup": 720,
+        "stock_state": 570,
+        "photo_quiet_request": 1020,
+        "photo_quiet_check": 120,
+        "photo_process_stop": 390,
+        "video_spawn": 190,
+        "video_service_ready": 1660,
+        "focus_and_preferences": 1500,
+        "owned_still_quiet_request": 680,
+        "owned_still_quiet_check": 190,
+        "drive_and_shutter": 1330,
+        "select_stream": 640,
+        "warm_ack": 580,
+        "colour_ready": 850,
+        "verify_and_af": 850,
+        "observed_ready": 850
+      },
+      "record": {
+        "dispatch": 140,
+        "parallel_path_and_shutter": 130,
+        "queue_command": 150,
+        "record_reply": 440,
+        "outer_confirmation": 3870
+      }
+    },
+    {
+      "phase": "x",
+      "rate": 24,
+      "entry": {
+        "dispatch": 1050,
+        "preflight_and_setup": 840,
+        "stock_state": 600,
+        "photo_quiet_request": 1040,
+        "photo_quiet_check": 120,
+        "photo_process_stop": 550,
+        "video_spawn": 170,
+        "video_service_ready": 1320,
+        "focus_and_preferences": 1260,
+        "owned_still_quiet_request": 1170,
+        "owned_still_quiet_check": 180,
+        "drive_and_shutter": 930,
+        "select_stream": 410,
+        "warm_ack": 480,
+        "colour_ready": 660,
+        "verify_and_af": 870,
+        "observed_ready": 980
+      },
+      "record": {
+        "dispatch": 450,
+        "parallel_path_and_shutter": 130,
+        "queue_command": 130,
+        "record_reply": 140,
+        "outer_confirmation": 2250
+      }
+    },
+    {
+      "phase": "x",
+      "rate": 25,
+      "entry": {
+        "dispatch": 1330,
+        "preflight_and_setup": 640,
+        "stock_state": 770,
+        "photo_quiet_request": 1220,
+        "photo_quiet_check": 120,
+        "photo_process_stop": 540,
+        "video_spawn": 180,
+        "video_service_ready": 1600,
+        "focus_and_preferences": 1270,
+        "owned_still_quiet_request": 940,
+        "owned_still_quiet_check": 210,
+        "drive_and_shutter": 970,
+        "select_stream": 420,
+        "warm_ack": 480,
+        "colour_ready": 640,
+        "verify_and_af": 760,
+        "observed_ready": 620
+      },
+      "record": {
+        "dispatch": 80,
+        "parallel_path_and_shutter": 150,
+        "queue_command": 120,
+        "record_reply": 240,
+        "outer_confirmation": 1380
+      }
+    },
+    {
+      "phase": "x",
+      "rate": 30,
+      "entry": {
+        "dispatch": 1450,
+        "preflight_and_setup": 1060,
+        "stock_state": 700,
+        "photo_quiet_request": 1060,
+        "photo_quiet_check": 110,
+        "photo_process_stop": 460,
+        "video_spawn": 240,
+        "video_service_ready": 1380,
+        "focus_and_preferences": 1510,
+        "owned_still_quiet_request": 860,
+        "owned_still_quiet_check": 200,
+        "drive_and_shutter": 830,
+        "select_stream": 420,
+        "warm_ack": 550,
+        "colour_ready": 820,
+        "verify_and_af": 930,
+        "observed_ready": 1200
+      },
+      "record": {
+        "dispatch": 270,
+        "parallel_path_and_shutter": 160,
+        "queue_command": 170,
+        "record_reply": 300,
+        "outer_confirmation": 2710
+      }
+    },
+    {
+      "phase": "y",
+      "rate": 24,
+      "entry": {
+        "dispatch": 1550,
+        "preflight_and_setup": 760,
+        "stock_state": 580,
+        "photo_quiet_request": 1220,
+        "photo_quiet_check": 150,
+        "photo_process_stop": 550,
+        "video_spawn": 170,
+        "video_service_ready": 1610,
+        "focus_and_preferences": 1530,
+        "owned_still_quiet_request": 740,
+        "owned_still_quiet_check": 200,
+        "drive_and_shutter": 1060,
+        "select_stream": 410,
+        "warm_ack": 480,
+        "colour_ready": 500,
+        "verify_and_af": 750,
+        "observed_ready": 880
+      },
+      "record": {
+        "dispatch": 220,
+        "parallel_path_and_shutter": 110,
+        "queue_command": 100,
+        "record_reply": 460,
+        "outer_confirmation": 1460
+      }
+    },
+    {
+      "phase": "y",
+      "rate": 25,
+      "entry": {
+        "dispatch": 1080,
+        "preflight_and_setup": 840,
+        "stock_state": 520,
+        "photo_quiet_request": 1180,
+        "photo_quiet_check": 140,
+        "photo_process_stop": 600,
+        "video_spawn": 200,
+        "video_service_ready": 1490,
+        "focus_and_preferences": 1950,
+        "owned_still_quiet_request": 960,
+        "owned_still_quiet_check": 280,
+        "drive_and_shutter": 1000,
+        "select_stream": 580,
+        "warm_ack": 540,
+        "colour_ready": 690,
+        "verify_and_af": 860,
+        "observed_ready": 740
+      },
+      "record": {
+        "dispatch": 80,
+        "parallel_path_and_shutter": 200,
+        "queue_command": 160,
+        "record_reply": 210,
+        "outer_confirmation": 2800
+      }
+    },
+    {
+      "phase": "y",
+      "rate": 30,
+      "entry": {
+        "dispatch": 1370,
+        "preflight_and_setup": 700,
+        "stock_state": 560,
+        "photo_quiet_request": 1170,
+        "photo_quiet_check": 150,
+        "photo_process_stop": 580,
+        "video_spawn": 190,
+        "video_service_ready": 1400,
+        "focus_and_preferences": 1420,
+        "owned_still_quiet_request": 930,
+        "owned_still_quiet_check": 190,
+        "drive_and_shutter": 990,
+        "select_stream": 480,
+        "warm_ack": 460,
+        "colour_ready": 800,
+        "verify_and_af": 710,
+        "observed_ready": 660
+      },
+      "record": {
+        "dispatch": 430,
+        "parallel_path_and_shutter": 130,
+        "queue_command": 130,
+        "record_reply": 220,
+        "outer_confirmation": 2220
+      }
+    },
+    {
+      "phase": "z",
+      "rate": 24,
+      "entry": {
+        "dispatch": 1230,
+        "preflight_and_setup": 700,
+        "stock_state": 560,
+        "photo_quiet_request": 1210,
+        "photo_quiet_check": 160,
+        "photo_process_stop": 620,
+        "video_spawn": 190,
+        "video_service_ready": 1470,
+        "focus_and_preferences": 1480,
+        "owned_still_quiet_request": 820,
+        "owned_still_quiet_check": 160,
+        "drive_and_shutter": 850,
+        "select_stream": 530,
+        "warm_ack": 470,
+        "colour_ready": 710,
+        "verify_and_af": 800,
+        "observed_ready": 990
+      },
+      "record": {
+        "dispatch": 310,
+        "parallel_path_and_shutter": 110,
+        "queue_command": 50,
+        "record_reply": 520,
+        "outer_confirmation": 2010
+      }
+    },
+    {
+      "phase": "z",
+      "rate": 25,
+      "entry": {
+        "dispatch": 1570,
+        "preflight_and_setup": 570,
+        "stock_state": 510,
+        "photo_quiet_request": 1340,
+        "photo_quiet_check": 140,
+        "photo_process_stop": 550,
+        "video_spawn": 180,
+        "video_service_ready": 1520,
+        "focus_and_preferences": 1740,
+        "owned_still_quiet_request": 810,
+        "owned_still_quiet_check": 250,
+        "drive_and_shutter": 900,
+        "select_stream": 410,
+        "warm_ack": 540,
+        "colour_ready": 740,
+        "verify_and_af": 750,
+        "observed_ready": 600
+      },
+      "record": {
+        "dispatch": 270,
+        "parallel_path_and_shutter": 120,
+        "queue_command": 40,
+        "record_reply": 220,
+        "outer_confirmation": 1280
+      }
+    },
+    {
+      "phase": "z",
+      "rate": 30,
+      "entry": {
+        "dispatch": 1350,
+        "preflight_and_setup": 880,
+        "stock_state": 480,
+        "photo_quiet_request": 1160,
+        "photo_quiet_check": 140,
+        "photo_process_stop": 440,
+        "video_spawn": 290,
+        "video_service_ready": 1460,
+        "focus_and_preferences": 1630,
+        "owned_still_quiet_request": 790,
+        "owned_still_quiet_check": 230,
+        "drive_and_shutter": 880,
+        "select_stream": 520,
+        "warm_ack": 490,
+        "colour_ready": 640,
+        "verify_and_af": 780,
+        "observed_ready": 800
+      },
+      "record": {
+        "dispatch": 450,
+        "parallel_path_and_shutter": 290,
+        "queue_command": 80,
+        "record_reply": 310,
+        "outer_confirmation": 2830
+      }
+    }
+  ],
+  "entry": {
+    "dispatch": 1360,
+    "preflight_and_setup": 720,
+    "stock_state": 560,
+    "photo_quiet_request": 1160,
+    "photo_quiet_check": 140,
+    "photo_process_stop": 550,
+    "video_spawn": 190,
+    "video_service_ready": 1510,
+    "focus_and_preferences": 1530,
+    "owned_still_quiet_request": 820,
+    "owned_still_quiet_check": 190,
+    "drive_and_shutter": 930,
+    "select_stream": 470,
+    "warm_ack": 480,
+    "colour_ready": 690,
+    "verify_and_af": 810,
+    "observed_ready": 800
+  },
+  "record": {
+    "dispatch": 270,
+    "parallel_path_and_shutter": 130,
+    "queue_command": 130,
+    "record_reply": 300,
+    "outer_confirmation": 2250
+  }
+}

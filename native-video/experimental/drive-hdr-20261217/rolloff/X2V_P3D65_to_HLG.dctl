@@ -1,0 +1,36 @@
+// Terminal display transform. Input: unbounded scene-linear P3-D65 RGB,
+// 0.18 grey. Output: BT.2020 HLG RGB in [0,1]. Set output tags separately.
+// Includes the shoulder. Do not stack with X2V_Linear_Rolloff or an ODT.
+// Headroom is a fixed choice for the shot, not measured screen luminance.
+DEFINE_UI_PARAMS(x2vHlgStops, Headroom EV, DCTLUI_SLIDER_FLOAT, 2.0, 0.0, 4.0, 0.125)
+
+__DEVICE__ float x2v_hlg_peak(float x)
+{
+    if (x <= 0.5f) return x;
+    float t = 4.0f*x - 1.0f;
+    return 1.0f - (3.0f*x - 1.0f)/(t*t);
+}
+__DEVICE__ float x2v_hlg_code(float x)
+{
+    x = _fminf(1.0f,_fmaxf(x,0.0f));
+    if (x <= 1.0f/12.0f) return _sqrtf(3.0f*x);
+    return 0.17883277f*_logf(12.0f*x-0.28466892f)+0.55991073f;
+}
+__DEVICE__ float3 transform(int p_Width, int p_Height, int p_X, int p_Y,
+                            float p_R, float p_G, float p_B)
+{
+    float x = _fmaxf(p_R, _fmaxf(p_G,p_B));
+    float scale = _exp2f(-x2vHlgStops);
+    if (x > 0.5f) {
+        float base = x2v_hlg_peak(x);
+        float full = (x <= 12.0f) ? x : 8.0f + 8.0f*x2v_hlg_peak((x-8.0f)*0.125f);
+        scale *= (base/x) * _exp2f(0.25f*x2vHlgStops*_log2f(full/base));
+    }
+    float r = _fmaxf(0.0f,p_R)*scale;
+    float g = _fmaxf(0.0f,p_G)*scale;
+    float b = _fmaxf(0.0f,p_B)*scale;
+    return make_float3(
+        x2v_hlg_code( 0.753833034f*r + 0.198597369f*g + 0.047569597f*b),
+        x2v_hlg_code( 0.045743849f*r + 0.941777220f*g + 0.012478931f*b),
+        x2v_hlg_code(-0.001210340f*r + 0.017601717f*g + 0.983608623f*b));
+}

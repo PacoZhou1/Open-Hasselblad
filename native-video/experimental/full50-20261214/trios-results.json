@@ -1,0 +1,44 @@
+{
+  "platform": "host arm64; exact four-worker results; speeds for row work only in one host thread, not device FPS",
+  "address,undefined": "10 rasters, 4 workers: output, padding, 5091 DPC sites + dependents, hist and OB exact",
+  "thread": "10 rasters, 4 workers: output, padding, 5091 DPC sites + dependents, hist and OB exact",
+  "test": "a8c8d4374526e19a3a0e1c4d02f253fc81947f2f256b26fde7ec2c2172093b87",
+  "build": {
+    "replaces_only": "fallback rows when NR inactive",
+    "parent": "0e182e3d4b0c173adee8e4b77138101bfd8fe997513ed91ec044536de001aa29",
+    "output": "61bd14b5b91aac1af3c1cde4a7eca5efb1c3de7c1a8839cb9bd5167b074630ff",
+    "source": "111773d979ad5e286ed1df9bda78570844c3877ad1accb49633da0c53ec34e60",
+    "header": "840fa9da97c1de42e79075005cba8a7b58391e58f2b02197c49cd371258e1167",
+    "conf": "2cbefc94f63fdc5e770da9e11e35c9bb59ff22ff5471e3200454b392b79c0807",
+    "abi_match": true,
+    "installed": false
+  },
+  "benchmark": {
+    "image_only": {
+      "pairs": 40,
+      "median_ms": [
+        0.6905,
+        0.6895
+      ],
+      "paired_p25_p50_p75": [
+        0.93691,
+        0.98617,
+        1.04901
+      ],
+      "faster": 21
+    },
+    "with_hist": {
+      "pairs": 20,
+      "median_ms": [
+        0.695,
+        0.7075
+      ],
+      "paired_p25_p50_p75": [
+        0.9629,
+        1.01791,
+        1.04777
+      ],
+      "faster": 9
+    }
+  }
+}

@@ -1,0 +1,273 @@
+[
+  {
+    "version": "20261215z1",
+    "rollback": "20261215z",
+    "trials": [
+      {
+        "case": "video1",
+        "extension_s": 2.0,
+        "loader_ready_s": 9.12,
+        "start_gui_s": 10.67,
+        "gui_hello_s": 13.2,
+        "usb_probe_s": 15.64,
+        "preference_s": 9.12,
+        "restore_s": 18.5,
+        "graph_start_s": 19.1,
+        "graph_done_s": 28.33,
+        "reason": "fresh_video_frame",
+        "duration_ms": 16118,
+        "first_paint_ms": 159,
+        "usb_auto": true,
+        "boot_gui": "video",
+        "stock": "liveview",
+        "active": false,
+        "native_enter_s": 9.23
+      }
+    ],
+    "post_boot_frames": 148,
+    "rate_frames": [
+      [
+        24,
+        203
+      ],
+      [
+        25,
+        221
+      ],
+      [
+        30,
+        623
+      ]
+    ]
+  },
+  {
+    "version": "20261215z2",
+    "rollback": "20261215z1",
+    "trials": [
+      {
+        "case": "photo2",
+        "extension_s": 1.96,
+        "loader_ready_s": 6.19,
+        "start_gui_s": 8.93,
+        "gui_hello_s": 11.85,
+        "usb_probe_s": 12.91,
+        "preference_s": null,
+        "restore_s": null,
+        "graph_start_s": null,
+        "graph_done_s": null,
+        "usb_auto": true,
+        "boot_gui": "photo",
+        "stock": "control_screen",
+        "active": false,
+        "verified_owner": false,
+        "request_before_poweroff": "photo",
+        "entry_same_as_request": true
+      },
+      {
+        "case": "video1",
+        "extension_s": 1.52,
+        "loader_ready_s": 5.43,
+        "start_gui_s": 8.6,
+        "gui_hello_s": 11.6,
+        "usb_probe_s": 13.41,
+        "preference_s": 12.19,
+        "restore_s": 15.94,
+        "graph_start_s": 16.64,
+        "graph_done_s": 28.06,
+        "reason": "fresh_video_frame",
+        "duration_ms": 17468,
+        "first_paint_ms": 210,
+        "usb_auto": true,
+        "boot_gui": "video",
+        "stock": "liveview",
+        "active": false,
+        "native_enter_s": 11.42,
+        "verified_owner": false,
+        "request_before_poweroff": "video",
+        "entry_same_as_request": true
+      }
+    ],
+    "post_boot_frames": 149,
+    "rate_frames": [
+      [
+        24,
+        193
+      ],
+      [
+        25,
+        218
+      ],
+      [
+        30,
+        689
+      ]
+    ]
+  },
+  {
+    "version": "20261215z4",
+    "rollback": "20261215z2",
+    "trials": [
+      {
+        "case": "photo1",
+        "extension_s": 1.47,
+        "loader_ready_s": 4.57,
+        "start_gui_s": 8.03,
+        "gui_hello_s": 11.22,
+        "usb_probe_s": 12.63,
+        "preference_s": null,
+        "restore_s": null,
+        "graph_start_s": null,
+        "graph_done_s": null,
+        "usb_auto": true,
+        "boot_gui": "photo",
+        "stock": "control_screen",
+        "active": false,
+        "verified_owner": true,
+        "request_before_poweroff": "photo",
+        "entry_same_as_request": true
+      },
+      {
+        "case": "returned",
+        "extension_s": 1.77,
+        "loader_ready_s": 5.12,
+        "start_gui_s": 8.06,
+        "gui_hello_s": 11.65,
+        "usb_probe_s": 13.12,
+        "preference_s": null,
+        "restore_s": null,
+        "graph_start_s": null,
+        "graph_done_s": null,
+        "usb_auto": true,
+        "boot_gui": "photo",
+        "stock": "control_screen",
+        "active": false,
+        "verified_owner": true,
+        "request_before_poweroff": "photo",
+        "entry_same_as_request": true
+      },
+      {
+        "case": "video1",
+        "extension_s": 1.96,
+        "loader_ready_s": 6.69,
+        "start_gui_s": 9.48,
+        "gui_hello_s": 13.31,
+        "usb_probe_s": 14.74,
+        "preference_s": 11.28,
+        "restore_s": 17.52,
+        "graph_start_s": 18.24,
+        "graph_done_s": 28.15,
+        "reason": "fresh_video_frame",
+        "duration_ms": 16117,
+        "first_paint_ms": 165,
+        "usb_auto": true,
+        "boot_gui": "video",
+        "stock": "liveview",
+        "active": false,
+        "native_enter_s": 9.91,
+        "verified_owner": true,
+        "request_before_poweroff": "video",
+        "entry_same_as_request": true
+      }
+    ],
+    "post_boot_frames": 143,
+    "rate_frames": [
+      [
+        24,
+        180
+      ],
+      [
+        25,
+        198
+      ],
+      [
+        30,
+        647
+      ]
+    ]
+  },
+  {
+    "version": "20261215z6",
+    "rollback": "20261215z4",
+    "trials": [
+      {
+        "case": "handback",
+        "extension_s": 2.15,
+        "loader_ready_s": 6.05,
+        "start_gui_s": 9.52,
+        "gui_hello_s": 12.82,
+        "usb_probe_s": 14.33,
+        "preference_s": null,
+        "restore_s": null,
+        "graph_start_s": null,
+        "graph_done_s": null,
+        "usb_auto": true,
+        "boot_gui": "photo",
+        "stock": "control_screen",
+        "active": false,
+        "verified_owner": true,
+        "request_before_poweroff": "photo",
+        "entry_same_as_request": true,
+        "one_gui_start": true
+      },
+      {
+        "case": "photo1",
+        "extension_s": 1.72,
+        "loader_ready_s": 5.56,
+        "start_gui_s": 9.43,
+        "gui_hello_s": 12.54,
+        "usb_probe_s": 13.78,
+        "preference_s": null,
+        "restore_s": null,
+        "graph_start_s": null,
+        "graph_done_s": null,
+        "usb_auto": true,
+        "boot_gui": "photo",
+        "stock": "control_screen",
+        "active": false,
+        "verified_owner": true,
+        "request_before_poweroff": "photo",
+        "entry_same_as_request": true,
+        "one_gui_start": true
+      },
+      {
+        "case": "video1",
+        "extension_s": 1.6,
+        "loader_ready_s": 4.98,
+        "start_gui_s": 8.74,
+        "gui_hello_s": 11.8,
+        "usb_probe_s": 14.67,
+        "preference_s": 11.01,
+        "restore_s": 17.33,
+        "graph_start_s": 17.83,
+        "graph_done_s": 26.9,
+        "reason": "fresh_video_frame",
+        "duration_ms": 16486,
+        "first_paint_ms": 174,
+        "usb_auto": true,
+        "boot_gui": "video",
+        "stock": "liveview",
+        "active": false,
+        "native_enter_s": 9.07,
+        "verified_owner": true,
+        "request_before_poweroff": "video",
+        "entry_same_as_request": true,
+        "one_gui_start": true
+      }
+    ],
+    "post_boot_frames": 137,
+    "rate_frames": [
+      [
+        24,
+        178
+      ],
+      [
+        25,
+        243
+      ],
+      [
+        30,
+        660
+      ]
+    ]
+  }
+]

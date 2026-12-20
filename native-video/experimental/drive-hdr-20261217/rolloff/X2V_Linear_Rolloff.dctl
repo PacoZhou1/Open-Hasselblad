@@ -1,0 +1,28 @@
+// Scene-linear RGB, nominal reference white 1.0, grey 0.18.
+// Output: linear RGB with the SAME primaries and reference white.
+// 0 EV = SDR. H EV permits peaks up to 2^H in float. Output transfer
+// and gamut handling are separate. Do not feed already mapped images.
+// This has no CFA data; it cannot repair a clipped colour channel.
+DEFINE_UI_PARAMS(x2vOn, Enable, DCTLUI_CHECK_BOX, 1)
+DEFINE_UI_PARAMS(x2vStops, Headroom EV, DCTLUI_SLIDER_FLOAT, 0.0, 0.0, 4.0, 0.125)
+
+__DEVICE__ float x2v_sdr(float x)
+{
+    if (x <= 0.5f) return x;
+    float t = 4.0f*x - 1.0f;
+    return 1.0f - (3.0f*x - 1.0f)/(t*t);
+}
+
+__DEVICE__ float3 transform(int p_Width, int p_Height, int p_X, int p_Y,
+                            float p_R, float p_G, float p_B)
+{
+    float peak = _fmaxf(p_R, _fmaxf(p_G,p_B));
+    if (!x2vOn || peak <= 0.5f || (x2vStops >= 4.0f && peak <= 12.0f))
+        return make_float3(p_R,p_G,p_B);
+    float base = x2v_sdr(peak);
+    float full = (peak <= 12.0f) ? peak : 8.0f + 8.0f*x2v_sdr((peak-8.0f)*0.125f);
+    float outputPeak = (x2vStops <= 0.0f) ? base :
+                       (x2vStops >= 4.0f) ? full :
+                       base * _exp2f(0.25f*x2vStops*_log2f(full/base));
+    return make_float3((p_R/peak)*outputPeak, (p_G/peak)*outputPeak, (p_B/peak)*outputPeak);
+}

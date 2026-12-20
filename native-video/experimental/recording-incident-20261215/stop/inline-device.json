@@ -1,0 +1,59 @@
+{
+  "scope": "Isolated serial shell test in scratch directory. Simulated success responses. Centisecond resolution. Not a live recording or GUI test.",
+  "keys": [
+    "start_ms",
+    "stop_ms"
+  ],
+  "samples": [
+    [
+      "old",
+      270,
+      160
+    ],
+    [
+      "new",
+      70,
+      40
+    ],
+    [
+      "new",
+      30,
+      30
+    ],
+    [
+      "old",
+      160,
+      100
+    ],
+    [
+      "new",
+      40,
+      30
+    ],
+    [
+      "old",
+      170,
+      130
+    ],
+    [
+      "old",
+      160,
+      220
+    ],
+    [
+      "new",
+      30,
+      30
+    ]
+  ],
+  "median": {
+    "old": [
+      165.0,
+      145.0
+    ],
+    "new": [
+      35.0,
+      30.0
+    ]
+  }
+}

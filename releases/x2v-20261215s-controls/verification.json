@@ -1,0 +1,153 @@
+{
+  "version": "20261215s",
+  "firmware": "1.3.16.2",
+  "model": "X2D II 100C",
+  "direct_fallback": "20261215q",
+  "package_sha256": "3dc7554be628392d6f2153f8ff6b1a835d9fb5cfdcfce125d5c617a6e4f47a19",
+  "previous_package_sha256": "0b867a98940ed1696ca8582c90a084b27509868a8063333cfbaf2cb32f5e7d73",
+  "permanent_selector_verified_at": "2026-12-15T09:48:10.510945+08:00",
+  "installed": true,
+  "boot_and_stub_verified": true,
+  "system_read_only": true,
+  "runtime_checksums": true,
+  "fallback_checksums": true,
+  "rates_pre_publish": [
+    {
+      "fps": 24,
+      "source_fps": 23.99951,
+      "actual": 214,
+      "span": 214,
+      "first": 275,
+      "last": 488,
+      "continuous": true,
+      "source_gap_count": 0,
+      "size": 764417858,
+      "file_seconds": 8.9167,
+      "write_peak_ms": 51,
+      "slots_rejected": null,
+      "dpc_sites": 5133,
+      "iso_range": [
+        1230,
+        1300
+      ],
+      "noise_filtered": 214,
+      "low_iso_bypass": 0,
+      "actual_repairs": 607,
+      "restored": true,
+      "decoded_bayer": 2,
+      "distinct": true,
+      "apple": "Decoded 1200 898",
+      "apple_rc": 0
+    },
+    {
+      "fps": 25,
+      "source_fps": 24.99947,
+      "actual": 278,
+      "span": 278,
+      "first": 281,
+      "last": 558,
+      "continuous": true,
+      "source_gap_count": 0,
+      "size": 1005536181,
+      "file_seconds": 11.12,
+      "write_peak_ms": 39,
+      "slots_rejected": null,
+      "dpc_sites": 5133,
+      "iso_range": [
+        1210,
+        1210
+      ],
+      "noise_filtered": 278,
+      "low_iso_bypass": 0,
+      "actual_repairs": 818,
+      "restored": true,
+      "decoded_bayer": 2,
+      "distinct": true,
+      "apple": "Decoded 1200 898",
+      "apple_rc": 0
+    },
+    {
+      "fps": 30,
+      "source_fps": 29.99931,
+      "actual": 720,
+      "span": 720,
+      "first": 348,
+      "last": 1067,
+      "continuous": true,
+      "source_gap_count": 0,
+      "size": 2579648878,
+      "file_seconds": 24.0,
+      "write_peak_ms": 43,
+      "slots_rejected": 0,
+      "dpc_sites": 5133,
+      "iso_range": [
+        1220,
+        1220
+      ],
+      "noise_filtered": 720,
+      "low_iso_bypass": 0,
+      "actual_repairs": 983,
+      "restored": true,
+      "decoded_bayer": 2,
+      "distinct": true,
+      "apple": "Decoded 1200 898",
+      "apple_rc": 0
+    }
+  ],
+  "trial_validation": "Software trigger; all source IDs, cadence, receiver totals, MOV tables; only first two complete frames decoded as Bayer and first by Apple. Not a full decode.",
+  "focus": "A, AF-C, SpotPlus, Human",
+  "settings_verified": true,
+  "same_session_ui_trigger_pair": [
+    {
+      "frames": 346,
+      "fps": 30,
+      "duration": 11.533,
+      "source_span": [
+        7875,
+        8220
+      ],
+      "source_breaks": 0,
+      "detailed_frames": 346,
+      "detail_missing": 0,
+      "dropped": 0,
+      "first_callback_ms": 5.9,
+      "request_to_first_receipt_ms": 1082,
+      "request_to_gui_red_swap_ms": 1097,
+      "request_to_normal_ack_ms": 1743
+    },
+    {
+      "frames": 653,
+      "fps": 30,
+      "duration": 21.767,
+      "source_span": [
+        8558,
+        9210
+      ],
+      "source_breaks": 0,
+      "detailed_frames": 653,
+      "detail_missing": 0,
+      "dropped": 0,
+      "first_callback_ms": 27.12,
+      "request_to_first_receipt_ms": 1102,
+      "request_to_gui_red_swap_ms": 1130,
+      "request_to_normal_ack_ms": 1598
+    }
+  ],
+  "physical_shutter_test": true,
+  "post_boot_verified": true,
+  "body_table": {
+    "included_in_package": false,
+    "extra_sites": 42
+  },
+  "limitations": [
+    "Two OEM camera-test process restarts during the three-rate test; stock state returned. Separate pair returned without a restart.",
+    "No claim for thermal soak, all card / storage stalls, actual button timing or long-term stability."
+  ],
+  "different_boot_observed": true,
+  "verified_at": "2026-12-15T09:50:59.735023+08:00",
+  "selector": "/system/etc/x2v/x2v_product_boot_20261215s.sh",
+  "post_boot_initial_liveview": "Off / Max after USB; set_live_view true returned Active / Still16bit",
+  "personal_table_matched": true,
+  "physical_acceptance": "failed: cold first full press refused before capture (rec_refused_session_changed), later two saved, 195 and 435 continuous frames",
+  "stable": false
+}

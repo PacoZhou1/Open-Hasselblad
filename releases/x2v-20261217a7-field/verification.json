@@ -1,0 +1,213 @@
+{
+  "version": "20261217a7",
+  "firmware": "1.3.16.2",
+  "package": "4758d098a513f2bd17e0a36bc1b8d03a4481d5761bf48fe314591f63df26b938",
+  "fallback": "20261216d2",
+  "tested_local": "2026-12-18T00:06:45+08:00",
+  "permanent": true,
+  "boot_approved": true,
+  "restarts": [
+    {
+      "mode": "photo",
+      "new_boot": true,
+      "actual_loader_and_running_supervisor": true,
+      "profile": "raw_3920_2946_30",
+      "boot_clock": "entry=1.12 mount=1.14"
+    },
+    {
+      "mode": "video",
+      "new_boot": true,
+      "actual_loader_and_running_supervisor": true,
+      "profile": "raw_3920_2946_30",
+      "boot_clock": "entry=1.02 mount=1.03"
+    }
+  ],
+  "profile": "raw_3920_2946_30",
+  "preview_verified": true,
+  "hdr_video_enabled": false,
+  "thirty": {
+    "frames": 1599,
+    "source_sessions": 3,
+    "whole_source_frames": 1599,
+    "stress_seen": false,
+    "max_start_us": 33350,
+    "max_write_ms": 63,
+    "decoder_sample_count": 8
+  },
+  "starts": [
+    {
+      "folder": "a7-cold",
+      "frames": 288,
+      "capacity_MiB": 128.0,
+      "peak_MiB": 10.408,
+      "first_two_seconds_peak_us": 33350,
+      "video_iso": [
+        12672,
+        12672
+      ],
+      "source_lost": 0,
+      "recorder_lost": 0,
+      "pressure_ms": 0.0,
+      "decoded_samples": []
+    },
+    {
+      "folder": "a7-restart",
+      "frames": 285,
+      "capacity_MiB": 128.0,
+      "peak_MiB": 10.457,
+      "first_two_seconds_peak_us": 33350,
+      "video_iso": [
+        12672,
+        12672
+      ],
+      "source_lost": 0,
+      "recorder_lost": 0,
+      "pressure_ms": 0.0,
+      "decoded_samples": []
+    },
+    {
+      "folder": "a7-rate30",
+      "frames": 693,
+      "capacity_MiB": 128.0,
+      "peak_MiB": 15.27,
+      "first_two_seconds_peak_us": 33350,
+      "video_iso": [
+        12672,
+        12672
+      ],
+      "source_lost": 0,
+      "recorder_lost": 0,
+      "pressure_ms": 0.0,
+      "decoded_samples": [
+        0,
+        1,
+        11,
+        12,
+        30,
+        59,
+        346,
+        692
+      ]
+    },
+    {
+      "folder": "a7-boot30",
+      "frames": 333,
+      "capacity_MiB": 128.0,
+      "peak_MiB": 15.369,
+      "first_two_seconds_peak_us": 33350,
+      "video_iso": [
+        12672,
+        12672
+      ],
+      "source_lost": 0,
+      "recorder_lost": 0,
+      "pressure_ms": 0.0,
+      "decoded_samples": []
+    }
+  ],
+  "standard": {
+    "24": {
+      "written": 205,
+      "rate": 24,
+      "coverage": 205,
+      "seconds": 8.542,
+      "peak_us": 41684,
+      "active": 205,
+      "all_ids": true,
+      "afc_human_bookends": true,
+      "status": "CONTINUOUS"
+    },
+    "25": {
+      "written": 226,
+      "rate": 25,
+      "coverage": 226,
+      "seconds": 9.04,
+      "peak_us": 40017,
+      "active": 226,
+      "all_ids": true,
+      "afc_human_bookends": true,
+      "status": "CONTINUOUS"
+    },
+    "30": {
+      "written": 693,
+      "rate": 30,
+      "coverage": 693,
+      "seconds": 23.1,
+      "peak_us": 33350,
+      "active": 693,
+      "all_ids": true,
+      "afc_human_bookends": true,
+      "status": "CONTINUOUS"
+    }
+  },
+  "experimental_50": {
+    "rate": 50,
+    "written": 5544,
+    "native_ids": 5544,
+    "seconds": 110.88,
+    "throughput": 49.9985,
+    "continuous": true,
+    "filtered": 0,
+    "repaired": 164996,
+    "peak_source_us": 20017
+  },
+  "fifty_mode": {
+    "automatic_exit_assertion": "FAILED 50 56",
+    "actual_policy": "temporary until restart or explicit selection",
+    "restore": [
+      {
+        "run": "raw_3920_2946_50",
+        "persistent": "raw_3920_2946_30",
+        "profile": "photo",
+        "idle": true
+      },
+      {
+        "run": "raw_3920_2946_30",
+        "persistent": "raw_3920_2946_30",
+        "profile": "photo",
+        "idle": true
+      }
+    ]
+  },
+  "fifty_decode_samples": [
+    0,
+    1,
+    2772,
+    5543
+  ],
+  "actual_keys": {
+    "version": "20261217a6",
+    "identical_video_binary": true,
+    "frames": 203,
+    "red_badges_ms": [
+      994,
+      2185,
+      3002,
+      3985,
+      4987,
+      5985,
+      6983
+    ],
+    "A7_trigger": "software"
+  },
+  "six": {
+    "version": "20261217a7",
+    "menu": true,
+    "kept_selection": true,
+    "first_setup": "Still16bit, Auto6 + RAW only, no capture",
+    "half_return": true,
+    "photo_to_six_to_video": true,
+    "video_to_six_to_single": true,
+    "raw_count_change": 0,
+    "physical_six_shots": false,
+    "merge_tested": false,
+    "owner_scope": "入口和切换，成像机主之后测",
+    "observed": "2026-12-17T23:54:13+08:00"
+  },
+  "limits": [
+    "Native 619ms write stall was replayed on host, not observed on A7. No unlimited throughput guarantee.",
+    "High-resolution mode tested without firing; six real frames, timer behaviour, DNG quality and optical shift pending owner test.",
+    "Factory camera-test restarted during previous USB mode transitions; this does not certify long running stability.",
+    "The separate 50p auxiliary auto-revert expectation failed. Persistent preference remained 30p; explicit return and two normal reboots verified."
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "observed_loops": 110,
+  "steady_candidates": 96,
+  "scope": "Only recorded cycles >=750 ms; cumulative read times in centiseconds. No direct button-latency or camera-speed measurement. Counts by bucket include scheduling.",
+  "all_slow": {
+    "housekeeping": {
+      "total_ms": 23460,
+      "share_pct": 18.38,
+      "peak_ms": 980
+    },
+    "reap_and_load": {
+      "total_ms": 5000,
+      "share_pct": 3.92,
+      "peak_ms": 660
+    },
+    "power_and_usb": {
+      "total_ms": 5490,
+      "share_pct": 4.3,
+      "peak_ms": 220
+    },
+    "thermal_resume_duration": {
+      "total_ms": 7600,
+      "share_pct": 5.96,
+      "peak_ms": 300
+    },
+    "storage_and_error": {
+      "total_ms": 29880,
+      "share_pct": 23.41,
+      "peak_ms": 720
+    },
+    "input": {
+      "total_ms": 2260,
+      "share_pct": 1.77,
+      "peak_ms": 650
+    },
+    "mode_and_catalog": {
+      "total_ms": 1500,
+      "share_pct": 1.18,
+      "peak_ms": 330
+    },
+    "publish": {
+      "total_ms": 52430,
+      "share_pct": 41.08,
+      "peak_ms": 990
+    }
+  },
+  "end_without_job": {
+    "housekeeping": {
+      "total_ms": 21200,
+      "share_pct": 19.34,
+      "peak_ms": 980
+    },
+    "reap_and_load": {
+      "total_ms": 4630,
+      "share_pct": 4.22,
+      "peak_ms": 660
+    },
+    "power_and_usb": {
+      "total_ms": 4700,
+      "share_pct": 4.29,
+      "peak_ms": 220
+    },
+    "thermal_resume_duration": {
+      "total_ms": 6950,
+      "share_pct": 6.34,
+      "peak_ms": 300
+    },
+    "storage_and_error": {
+      "total_ms": 26300,
+      "share_pct": 23.99,
+      "peak_ms": 630
+    },
+    "input": {
+      "total_ms": 320,
+      "share_pct": 0.29,
+      "peak_ms": 30
+    },
+    "mode_and_catalog": {
+      "total_ms": 1430,
+      "share_pct": 1.3,
+      "peak_ms": 330
+    },
+    "publish": {
+      "total_ms": 44110,
+      "share_pct": 40.23,
+      "peak_ms": 990
+    }
+  },
+  "simulated_within_one_loop": {
+    "scope": "Uniform 10ms grid. Downside of checking inputs and CPU contention excluded. Right-censored at end of each measured loop, not an actual latency.",
+    "average_residual_ms_before": 334.5,
+    "average_residual_ms_extra_checkpoints": 231.8,
+    "max_synthetic_difference_ms": 990
+  }
+}

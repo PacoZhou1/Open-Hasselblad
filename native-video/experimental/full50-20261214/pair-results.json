@@ -1,0 +1,11 @@
+{
+  "mode": "host mock of HAL; no device; G50 submission only; no other experimental changes",
+  "address,undefined": "PASS 32 submissions; no early sync on timeout/spurious wake; release, sync, rejection & accepted-busy paths",
+  "thread": "PASS 32 submissions; no early sync on timeout/spurious wake; release, sync, rejection & accepted-busy paths",
+  "compile": {
+    "parent": "0e182e3d4b0c173adee8e4b77138101bfd8fe997513ed91ec044536de001aa29",
+    "build": "f5fcc581a45b83a339b72503f98402fa917db90c08c3bbf216469bf90eaacfa3",
+    "source": "52a32f63fb23f4767926fbade2ecdabf0f5c8633cb8ccec3f138fe359d3b22d5",
+    "abi_match": true
+  }
+}

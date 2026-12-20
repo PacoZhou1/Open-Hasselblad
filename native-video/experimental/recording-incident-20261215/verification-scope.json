@@ -1,0 +1,205 @@
+{
+  "scope": "Historical evidence. Receipt presence is not a current live-device check. ALL continuous flags here refer to short software starts.",
+  "old_cases": {
+    "14h": [
+      {
+        "first_REC_ms": 5041,
+        "swaps_ms": [],
+        "warnings_ms": [],
+        "starts_at_zero": true,
+        "seconds_in_order": false,
+        "seconds_displayed": [
+          0,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "single_red_without_warning": false
+      }
+    ],
+    "t": [
+      {
+        "first_REC_ms": 1185,
+        "swaps_ms": [
+          1210,
+          8835
+        ],
+        "warnings_ms": [
+          8133,
+          8805
+        ],
+        "starts_at_zero": true,
+        "seconds_in_order": false,
+        "seconds_displayed": [
+          0,
+          2,
+          2,
+          5,
+          8,
+          9
+        ],
+        "single_red_without_warning": false
+      }
+    ]
+  },
+  "builds": [
+    {
+      "version": "20261215y",
+      "package": "e0e07ba9e23cf67c8176b638fbd1cf0c7375fd6a00429c6e7d54428828a44382",
+      "rates": [
+        {
+          "fps": 24,
+          "source_fps": 23.99954,
+          "file_seconds": 8.75,
+          "actual": 210,
+          "span": 210,
+          "continuous": true,
+          "write_peak_ms": 35,
+          "noise_filtered": 210,
+          "dpc_sites": 5133,
+          "restored": true
+        },
+        {
+          "fps": 25,
+          "source_fps": 24.99946,
+          "file_seconds": 11.56,
+          "actual": 289,
+          "span": 289,
+          "continuous": true,
+          "write_peak_ms": 35,
+          "noise_filtered": 289,
+          "dpc_sites": 5133,
+          "restored": true
+        },
+        {
+          "fps": 30,
+          "source_fps": 29.9993,
+          "file_seconds": 20.6333,
+          "actual": 619,
+          "span": 619,
+          "continuous": true,
+          "write_peak_ms": 47,
+          "noise_filtered": 619,
+          "dpc_sites": 5133,
+          "restored": true
+        }
+      ],
+      "body_telemetry": [],
+      "body_audit": null,
+      "cold_telemetry": [],
+      "published_receipt": false,
+      "reboot_receipt": false
+    },
+    {
+      "version": "20261215z",
+      "package": "b91c056fb9baac8be27420607e50a7e6cf7f1d62f885078a7807654d71684d22",
+      "rates": [
+        {
+          "fps": 24,
+          "source_fps": 23.99949,
+          "file_seconds": 8.7083,
+          "actual": 209,
+          "span": 209,
+          "continuous": true,
+          "write_peak_ms": 34,
+          "noise_filtered": 209,
+          "dpc_sites": 5133,
+          "restored": true
+        },
+        {
+          "fps": 25,
+          "source_fps": 24.99948,
+          "file_seconds": 8.84,
+          "actual": 221,
+          "span": 221,
+          "continuous": true,
+          "write_peak_ms": 31,
+          "noise_filtered": 221,
+          "dpc_sites": 5133,
+          "restored": true
+        },
+        {
+          "fps": 30,
+          "source_fps": 29.99929,
+          "file_seconds": 21.8,
+          "actual": 654,
+          "span": 654,
+          "continuous": true,
+          "write_peak_ms": 102,
+          "noise_filtered": 654,
+          "dpc_sites": 5133,
+          "restored": true
+        }
+      ],
+      "body_telemetry": [
+        {
+          "first_REC_ms": 837,
+          "swaps_ms": [
+            850
+          ],
+          "warnings_ms": [],
+          "starts_at_zero": true,
+          "seconds_in_order": true,
+          "seconds_displayed": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ],
+          "single_red_without_warning": true
+        }
+      ],
+      "body_audit": {
+        "physical": true,
+        "source": "body forwarded full-press; device test + UI timestamps, not external screen capture",
+        "one_recorder": true,
+        "owner_evidence": "same_boot_process_before_rotation",
+        "retained_video": true,
+        "takes": [
+          {
+            "fps": 30,
+            "frames": 278,
+            "source_first": 102563,
+            "source_last": 102840,
+            "actual_s": 9.267,
+            "missing": 0,
+            "write_peak_ms": 50,
+            "accepted_to_red_ms": 850,
+            "press_to_stop_ms": 9252
+          }
+        ]
+      },
+      "cold_telemetry": [
+        {
+          "first_REC_ms": 943,
+          "swaps_ms": [
+            957
+          ],
+          "warnings_ms": [],
+          "starts_at_zero": true,
+          "seconds_in_order": true,
+          "seconds_displayed": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "single_red_without_warning": true
+        }
+      ],
+      "published_receipt": true,
+      "reboot_receipt": true
+    }
+  ]
+}

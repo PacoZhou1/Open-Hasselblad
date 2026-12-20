@@ -1,0 +1,482 @@
+{
+  "mode": "host / synthetic translations on two historical still textures, no physical Auto6",
+  "cases": {
+    "regular": {
+      "usable": 9,
+      "rejected_tiles": [],
+      "total": 9,
+      "threshold_px": 0.2,
+      "eligible": true,
+      "unstable": [],
+      "dx": 1,
+      "xy": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.0002,
+          -1.0059
+        ],
+        [
+          1.0058,
+          -0.0
+        ],
+        [
+          1.0074,
+          -1.007
+        ],
+        [
+          0.5025,
+          -0.5024
+        ],
+        [
+          0.5038,
+          -1.5106
+        ]
+      ],
+      "max_mismatch": 0.011277015366085026,
+      "max_disagreement": 0.0012886488588566066,
+      "reason": "nominal geometry only"
+    },
+    "reverse_x": {
+      "usable": 9,
+      "rejected_tiles": [],
+      "total": 9,
+      "threshold_px": 0.2,
+      "eligible": true,
+      "unstable": [],
+      "dx": -1,
+      "xy": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.0002,
+          -1.0059
+        ],
+        [
+          -1.0057,
+          -0.0002
+        ],
+        [
+          -1.0072,
+          -1.007
+        ],
+        [
+          -0.5026,
+          -0.5024
+        ],
+        [
+          -0.5042,
+          -1.5106
+        ]
+      ],
+      "max_mismatch": 0.011387866280452151,
+      "max_disagreement": 0.0013207675974151875,
+      "reason": "nominal geometry only"
+    },
+    "order": {
+      "usable": 9,
+      "rejected_tiles": [],
+      "total": 9,
+      "threshold_px": 0.2,
+      "eligible": false,
+      "unstable": [],
+      "dx": 1,
+      "xy": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          1.0056,
+          -0.0002
+        ],
+        [
+          0.0001,
+          -1.0057
+        ],
+        [
+          1.0074,
+          -1.007
+        ],
+        [
+          0.5025,
+          -0.5024
+        ],
+        [
+          0.5038,
+          -1.5106
+        ]
+      ],
+      "max_mismatch": 1.4181801997649497,
+      "max_disagreement": 0.0012886488588566066,
+      "reason": "wrong order or off-grid"
+    },
+    "duplicate": {
+      "usable": 9,
+      "rejected_tiles": [],
+      "total": 9,
+      "threshold_px": 0.2,
+      "eligible": false,
+      "unstable": [],
+      "dx": 1,
+      "xy": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.0002,
+          -1.0059
+        ],
+        [
+          1.0058,
+          -0.0
+        ],
+        [
+          1.0074,
+          -1.007
+        ],
+        [
+          0.5041,
+          -1.5105
+        ],
+        [
+          0.5038,
+          -1.5106
+        ]
+      ],
+      "max_mismatch": 1.0105391699596893,
+      "max_disagreement": 0.0013024242154421315,
+      "reason": "wrong order or off-grid"
+    },
+    "wrong_y": {
+      "usable": 9,
+      "rejected_tiles": [],
+      "total": 9,
+      "threshold_px": 0.2,
+      "eligible": false,
+      "unstable": [],
+      "dx": 1,
+      "xy": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.0002,
+          1.0055
+        ],
+        [
+          1.0058,
+          -0.0
+        ],
+        [
+          1.0075,
+          1.0072
+        ],
+        [
+          0.5024,
+          0.5025
+        ],
+        [
+          0.5038,
+          1.5108
+        ]
+      ],
+      "max_mismatch": 3.0108409979519304,
+      "max_disagreement": 0.0009678973919639694,
+      "reason": "wrong order or off-grid"
+    },
+    "offset": {
+      "usable": 9,
+      "rejected_tiles": [],
+      "total": 9,
+      "threshold_px": 0.2,
+      "eligible": false,
+      "unstable": [],
+      "dx": 1,
+      "xy": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.0002,
+          -1.0059
+        ],
+        [
+          1.0058,
+          -0.0
+        ],
+        [
+          1.0074,
+          -1.007
+        ],
+        [
+          0.7539,
+          -0.3216
+        ],
+        [
+          0.5038,
+          -1.5106
+        ]
+      ],
+      "max_mismatch": 0.310349128419556,
+      "max_disagreement": 0.0012886488588566066,
+      "reason": "wrong order or off-grid"
+    },
+    "flat": {
+      "usable": 0,
+      "rejected_tiles": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "total": 9,
+      "threshold_px": 0.2,
+      "eligible": false,
+      "unstable": [],
+      "reason": "no stable tile"
+    },
+    "local": {
+      "usable": 9,
+      "rejected_tiles": [],
+      "total": 9,
+      "threshold_px": 0.2,
+      "eligible": false,
+      "unstable": [],
+      "dx": 1,
+      "xy": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.0002,
+          -1.0059
+        ],
+        [
+          1.0058,
+          -0.0
+        ],
+        [
+          1.0074,
+          -1.007
+        ],
+        [
+          0.5025,
+          -0.5024
+        ],
+        [
+          0.5038,
+          -1.5106
+        ]
+      ],
+      "max_mismatch": 0.011277015366085026,
+      "max_disagreement": 0.6047328592282855,
+      "reason": "local motion / disagreement"
+    },
+    "shake": {
+      "usable": 9,
+      "rejected_tiles": [],
+      "total": 9,
+      "threshold_px": 0.2,
+      "eligible": false,
+      "unstable": [],
+      "dx": 1,
+      "xy": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.0002,
+          -1.0059
+        ],
+        [
+          1.0058,
+          -0.0
+        ],
+        [
+          1.0074,
+          -1.007
+        ],
+        [
+          0.5025,
+          -0.5023
+        ],
+        [
+          0.5038,
+          -1.5106
+        ]
+      ],
+      "max_mismatch": 0.011277015366085026,
+      "max_disagreement": 0.48416440148738676,
+      "reason": "local motion / disagreement"
+    },
+    "one_column": {
+      "usable": 3,
+      "rejected_tiles": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8
+      ],
+      "total": 9,
+      "threshold_px": 0.2,
+      "eligible": false,
+      "unstable": [],
+      "dx": 1,
+      "xy": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.0002,
+          -1.0057
+        ],
+        [
+          1.0061,
+          0.0002
+        ],
+        [
+          1.0074,
+          -1.0069
+        ],
+        [
+          0.5026,
+          -0.5024
+        ],
+        [
+          0.5041,
+          -1.5098
+        ]
+      ],
+      "max_mismatch": 0.010648245264669912,
+      "max_disagreement": 0.0014328840649662222,
+      "reason": "insufficient coverage"
+    },
+    "occlusion": {
+      "usable": 8,
+      "rejected_tiles": [
+        4
+      ],
+      "total": 9,
+      "threshold_px": 0.2,
+      "eligible": false,
+      "unstable": [
+        4
+      ],
+      "dx": 1,
+      "xy": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.0002,
+          -1.0058
+        ],
+        [
+          1.0059,
+          0.0001
+        ],
+        [
+          1.0075,
+          -1.0072
+        ],
+        [
+          0.5024,
+          -0.5023
+        ],
+        [
+          0.5038,
+          -1.5106
+        ]
+      ],
+      "max_mismatch": 0.011267689945294758,
+      "max_disagreement": 0.0012966066761508725,
+      "reason": "stable texture disappeared"
+    },
+    "alternating_two": {
+      "usable": 0,
+      "rejected_tiles": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "total": 9,
+      "threshold_px": 0.2,
+      "eligible": false,
+      "unstable": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "reason": "no stable tile"
+    },
+    "second_texture": {
+      "usable": 9,
+      "rejected_tiles": [],
+      "total": 9,
+      "threshold_px": 0.2,
+      "eligible": true,
+      "unstable": [],
+      "dx": 1,
+      "xy": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          -0.0,
+          -1.0056
+        ],
+        [
+          1.0059,
+          0.0002
+        ],
+        [
+          1.0076,
+          -1.0072
+        ],
+        [
+          0.5026,
+          -0.5022
+        ],
+        [
+          0.5039,
+          -1.5106
+        ]
+      ],
+      "max_mismatch": 0.011304577538365166,
+      "max_disagreement": 0.000979814055532384,
+      "reason": "nominal geometry only"
+    }
+  }
+}

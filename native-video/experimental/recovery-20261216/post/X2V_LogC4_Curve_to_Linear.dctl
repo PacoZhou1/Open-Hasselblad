@@ -1,0 +1,15 @@
+// Inverse of X2V_Linear_to_LogC4_Curve. Same primaries in and out.
+// ARRI LogC4 Specification section 4.1.2.
+__DEVICE__ float x2v_decode(float x) {
+    const float a = 262128.0f/117.45f;
+    const float b = 928.0f/1023.0f;
+    const float c = 95.0f/1023.0f;
+    if (x<0.0f) {
+        const float z = _exp2f(6.0f - 14.0f*c/b);
+        return (z-64.0f + x*(14.0f*0.6931471805599453f*z/b))/a;
+    }
+    return (_exp2f(14.0f*(x-c)/b+6.0f)-64.0f)/a;
+}
+__DEVICE__ float3 transform(int w,int h,int x,int y,float r,float g,float b) {
+    return make_float3(x2v_decode(r),x2v_decode(g),x2v_decode(b));
+}

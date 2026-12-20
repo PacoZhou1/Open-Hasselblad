@@ -1,0 +1,2012 @@
+{
+  "before": {
+    "ui_ms": 23677,
+    "origin": "body",
+    "known_stage_ms": {
+      "launch": 3220,
+      "focus": 5210,
+      "to_exit": 11650
+    },
+    "recordings": [
+      {
+        "first_id": 1049,
+        "recorded": 137,
+        "expected": 137,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 29.9993
+      }
+    ]
+  },
+  "a30": {
+    "ui_ms": 18605,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 31,
+    "color_advance": 31,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 30,
+    "known_stage_ms": {
+      "launch": 2010,
+      "focus": 1030,
+      "graph": 2000
+    },
+    "recordings": [
+      {
+        "first_id": 1071,
+        "recorded": 183,
+        "expected": 183,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 29.9993
+      }
+    ]
+  },
+  "b30": {
+    "ui_ms": 17357,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 28,
+    "color_advance": 28,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 30,
+    "known_stage_ms": {
+      "launch": 1710,
+      "focus": 1320,
+      "graph": 2000,
+      "preview": 1490
+    },
+    "recordings": [
+      {
+        "first_id": 1275,
+        "recorded": 197,
+        "expected": 198,
+        "missing": 1,
+        "continuous": false,
+        "events": [
+          {
+            "kind": "source",
+            "index": 3,
+            "n": 1,
+            "at_s": 0.1333,
+            "gap_us": 66667
+          }
+        ],
+        "error": 0
+      },
+      {
+        "first_id": 1993,
+        "recorded": 334,
+        "expected": 334,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 29.9993
+      }
+    ]
+  },
+  "c30": {
+    "ui_ms": 15058,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 27,
+    "color_advance": 27,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 30,
+    "known_stage_ms": {
+      "launch": 1200,
+      "focus": 1210,
+      "graph": 1800,
+      "preview": 640
+    },
+    "recordings": [
+      {
+        "first_id": 573,
+        "recorded": 219,
+        "expected": 219,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 29.9993
+      }
+    ]
+  },
+  "d30": {
+    "ui_ms": 12847,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 32,
+    "color_advance": 32,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 30,
+    "known_stage_ms": {
+      "launch": 1470,
+      "focus": 810,
+      "graph": 1250,
+      "preview": 690
+    },
+    "recordings": [
+      {
+        "first_id": 531,
+        "recorded": 187,
+        "expected": 187,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 29.9994
+      }
+    ]
+  },
+  "d30r": {
+    "ui_ms": 12626,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 25,
+    "color_advance": 25,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 30,
+    "known_stage_ms": {
+      "launch": 1370,
+      "focus": 840,
+      "graph": 1360,
+      "preview": 500
+    },
+    "recordings": []
+  },
+  "d25": {
+    "ui_ms": 32340,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 23,
+    "color_advance": 23,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 25,
+    "known_stage_ms": {
+      "launch": 1320,
+      "focus": 1010,
+      "graph": 1430,
+      "preview": 790
+    },
+    "recordings": [
+      {
+        "first_id": 486,
+        "recorded": 179,
+        "expected": 179,
+        "missing": 0,
+        "continuous": true,
+        "error": 0,
+        "rate_measured": 24.9995
+      }
+    ]
+  },
+  "d24": {
+    "ui_ms": 12165,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 23,
+    "color_advance": 23,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 24,
+    "known_stage_ms": {
+      "launch": 1230,
+      "focus": 860,
+      "graph": 1240,
+      "preview": 530
+    },
+    "recordings": [
+      {
+        "first_id": 391,
+        "recorded": 153,
+        "expected": 153,
+        "missing": 0,
+        "continuous": true,
+        "error": 0,
+        "rate_measured": 23.9996
+      }
+    ]
+  },
+  "e25": {
+    "ui_ms": 13482,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 21,
+    "color_advance": 21,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 25,
+    "known_stage_ms": {
+      "launch": 1370,
+      "focus": 990,
+      "graph": 1450,
+      "preview": 460
+    },
+    "recordings": [
+      {
+        "first_id": 430,
+        "recorded": 176,
+        "expected": 176,
+        "missing": 0,
+        "continuous": true,
+        "error": 0,
+        "rate_measured": 24.9995
+      }
+    ]
+  },
+  "e24": {
+    "ui_ms": 12700,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 22,
+    "color_advance": 22,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 24,
+    "known_stage_ms": {
+      "launch": 1370,
+      "focus": 780,
+      "graph": 1250,
+      "preview": 630
+    },
+    "recordings": [
+      {
+        "first_id": 399,
+        "recorded": 160,
+        "expected": 160,
+        "missing": 0,
+        "continuous": true,
+        "error": 0,
+        "rate_measured": 23.9995
+      }
+    ]
+  },
+  "e25r": {
+    "ui_ms": 12923,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 21,
+    "color_advance": 21,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 25,
+    "known_stage_ms": {
+      "launch": 1380,
+      "focus": 860,
+      "graph": 1110,
+      "preview": 730
+    },
+    "recordings": []
+  },
+  "f25": {
+    "ui_ms": 13202,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 20,
+    "color_advance": 20,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 25,
+    "known_stage_ms": {
+      "launch": 1370,
+      "focus": 900,
+      "graph": 1360,
+      "preview": 710
+    },
+    "recordings": [
+      {
+        "first_id": 480,
+        "recorded": 146,
+        "expected": 146,
+        "missing": 0,
+        "continuous": true,
+        "error": 0,
+        "rate_measured": 24.9995
+      }
+    ]
+  },
+  "f25repeat": {
+    "ui_ms": 12338,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 24,
+    "color_advance": 24,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 25,
+    "known_stage_ms": {
+      "launch": 1330,
+      "focus": 730,
+      "graph": 1060,
+      "preview": 730
+    },
+    "recordings": []
+  },
+  "g25": {
+    "ui_ms": 13337,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 21,
+    "color_advance": 21,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 25,
+    "known_stage_ms": {
+      "launch": 1600,
+      "focus": 1050,
+      "graph": 1560,
+      "preview": 790
+    },
+    "recordings": [
+      {
+        "first_id": 479,
+        "recorded": 161,
+        "expected": 161,
+        "missing": 0,
+        "continuous": true,
+        "error": 0,
+        "rate_measured": 24.9995
+      }
+    ]
+  },
+  "h24": {
+    "ui_ms": 12360,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 20,
+    "color_advance": 21,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 24,
+    "known_stage_ms": {
+      "launch": 1220,
+      "focus": 730,
+      "graph": 1350,
+      "preview": 700
+    },
+    "recordings": [
+      {
+        "first_id": 404,
+        "recorded": 155,
+        "expected": 155,
+        "missing": 0,
+        "continuous": true,
+        "error": 0,
+        "rate_measured": 23.9995,
+        "clock": "source aggregate",
+        "response_ms": {
+          "to_post": 640,
+          "to_positive_count": 1470,
+          "to_ui": 2098,
+          "stop_to_ui": 2619
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 4.27,
+        "peak_write_ms": 25,
+        "nr": {
+          "seen": 155,
+          "filtered": 155,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 1340,
+          "isoMax": 1990
+        },
+        "prewarmed": false
+      }
+    ],
+    "trial": "turnh",
+    "exposure": "A",
+    "stock_live_at_request": true,
+    "entry_guard": null,
+    "dpc_sample": {
+      "mapped": 5133,
+      "repaired": 11,
+      "at_start": true
+    }
+  },
+  "h25": {
+    "ui_ms": 13086,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 23,
+    "color_advance": 23,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 25,
+    "known_stage_ms": {
+      "launch": 1570,
+      "focus": 890,
+      "graph": 1380,
+      "preview": 630
+    },
+    "recordings": [
+      {
+        "first_id": 441,
+        "recorded": 184,
+        "expected": 184,
+        "missing": 0,
+        "continuous": true,
+        "error": 0,
+        "rate_measured": 24.9995,
+        "clock": "source aggregate",
+        "response_ms": {
+          "to_post": 780,
+          "to_positive_count": 1620,
+          "to_ui": 1986,
+          "stop_to_ui": 3093
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 3.63,
+        "peak_write_ms": 21,
+        "nr": {
+          "seen": 184,
+          "filtered": 184,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 800,
+          "isoMax": 1600
+        },
+        "prewarmed": false
+      }
+    ],
+    "trial": "turnh",
+    "exposure": "A",
+    "stock_live_at_request": true,
+    "entry_guard": true,
+    "dpc_sample": {
+      "mapped": 5133,
+      "repaired": 8,
+      "at_start": true
+    }
+  },
+  "h30": {
+    "ui_ms": 9955,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 26,
+    "color_advance": 26,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 30,
+    "known_stage_ms": {
+      "launch": 1480,
+      "focus": 740,
+      "graph": 1200,
+      "preview": 570
+    },
+    "recordings": [
+      {
+        "first_id": 517,
+        "recorded": 293,
+        "expected": 293,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 29.9993,
+        "clock": "per-frame",
+        "response_ms": {
+          "to_post": 740,
+          "to_positive_count": 1270,
+          "to_ui": 1877,
+          "stop_to_ui": 2178
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 6.13,
+        "peak_write_ms": 49,
+        "nr": {
+          "seen": 293,
+          "filtered": 293,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 12672,
+          "isoMax": 12672
+        },
+        "prewarmed": false
+      }
+    ],
+    "trial": "turnh",
+    "exposure": "A",
+    "stock_live_at_request": false,
+    "entry_guard": true,
+    "dpc_sample": {
+      "mapped": 5133,
+      "repaired": 19,
+      "at_start": true
+    }
+  },
+  "h24m": {
+    "ui_ms": 11555,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 20,
+    "color_advance": 20,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 24,
+    "known_stage_ms": {
+      "launch": 1320,
+      "focus": 810,
+      "graph": 1120,
+      "preview": 570
+    },
+    "recordings": [
+      {
+        "first_id": 424,
+        "recorded": 164,
+        "expected": 164,
+        "missing": 0,
+        "continuous": true,
+        "error": 0,
+        "rate_measured": 23.9995,
+        "clock": "source aggregate",
+        "response_ms": {
+          "to_post": 490,
+          "to_positive_count": 1460,
+          "to_ui": 1856,
+          "stop_to_ui": 2449
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 5.22,
+        "peak_write_ms": 25,
+        "nr": {
+          "seen": 164,
+          "filtered": 164,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 12672,
+          "isoMax": 12672
+        },
+        "prewarmed": false
+      }
+    ],
+    "trial": "turnh",
+    "exposure": "M",
+    "stock_live_at_request": true,
+    "entry_guard": true,
+    "dpc_sample": {
+      "mapped": 5133,
+      "repaired": 42,
+      "at_start": true
+    }
+  },
+  "h25m": {
+    "ui_ms": 11522,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 18,
+    "color_advance": 18,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 25,
+    "known_stage_ms": {
+      "launch": 1280,
+      "focus": 760,
+      "graph": 1070,
+      "preview": 620
+    },
+    "recordings": [
+      {
+        "first_id": 432,
+        "recorded": 174,
+        "expected": 174,
+        "missing": 0,
+        "continuous": true,
+        "error": 0,
+        "rate_measured": 24.9995,
+        "clock": "source aggregate",
+        "response_ms": {
+          "to_post": 710,
+          "to_positive_count": 1680,
+          "to_ui": 1883,
+          "stop_to_ui": 2390
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 12.11,
+        "peak_write_ms": 31,
+        "nr": {
+          "seen": 174,
+          "filtered": 174,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 12672,
+          "isoMax": 12672
+        },
+        "prewarmed": false
+      }
+    ],
+    "trial": "turnh",
+    "exposure": "M",
+    "stock_live_at_request": true,
+    "entry_guard": true,
+    "dpc_sample": {
+      "mapped": 5133,
+      "repaired": 39,
+      "at_start": true
+    }
+  },
+  "h30m": {
+    "ui_ms": 11437,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 28,
+    "color_advance": 28,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 30,
+    "known_stage_ms": {
+      "launch": 1330,
+      "focus": 820,
+      "graph": 1290,
+      "preview": 550
+    },
+    "recordings": [
+      {
+        "first_id": 472,
+        "recorded": 238,
+        "expected": 238,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 29.9993,
+        "clock": "per-frame",
+        "response_ms": {
+          "to_post": 770,
+          "to_positive_count": 1530,
+          "to_ui": 2057,
+          "stop_to_ui": 2980
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 5.07,
+        "peak_write_ms": 32,
+        "nr": {
+          "seen": 238,
+          "filtered": 238,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 12672,
+          "isoMax": 12672
+        },
+        "prewarmed": false
+      }
+    ],
+    "trial": "turnh",
+    "exposure": "M",
+    "stock_live_at_request": true,
+    "entry_guard": true,
+    "dpc_sample": {
+      "mapped": 5133,
+      "repaired": 40,
+      "at_start": true
+    }
+  },
+  "h30long": {
+    "ui_ms": 12335,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 24,
+    "color_advance": 24,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 30,
+    "known_stage_ms": {
+      "launch": 1280,
+      "focus": 860,
+      "graph": 1350,
+      "preview": 750
+    },
+    "recordings": [
+      {
+        "first_id": 509,
+        "recorded": 831,
+        "expected": 831,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 29.9993,
+        "clock": "per-frame",
+        "response_ms": {
+          "to_post": 600,
+          "to_positive_count": 1140,
+          "to_ui": 1553,
+          "stop_to_ui": 3073
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 10.11,
+        "peak_write_ms": 44,
+        "nr": {
+          "seen": 831,
+          "filtered": 831,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 12672,
+          "isoMax": 12672
+        },
+        "prewarmed": false
+      }
+    ],
+    "trial": "turnh",
+    "exposure": "A",
+    "stock_live_at_request": true,
+    "entry_guard": true,
+    "dpc_sample": {
+      "mapped": 5133,
+      "repaired": 42,
+      "at_start": true
+    }
+  },
+  "i30": {
+    "ui_ms": 12267,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 28,
+    "color_advance": 27,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 30,
+    "known_stage_ms": {
+      "launch": 1350,
+      "focus": 780,
+      "graph": 1120,
+      "preview": 630
+    },
+    "recordings": [
+      {
+        "first_id": 467,
+        "recorded": 238,
+        "expected": 238,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 29.9994,
+        "clock": "per-frame",
+        "response_ms": {
+          "to_post": 790,
+          "to_positive_count": 1500,
+          "to_ui": 2331,
+          "stop_to_ui": 2156
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 5.07,
+        "peak_write_ms": 25,
+        "nr": {
+          "seen": 238,
+          "filtered": 238,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 12672,
+          "isoMax": 12672
+        },
+        "prewarmed": false
+      }
+    ],
+    "trial": "turni",
+    "exposure": "A",
+    "stock_live_at_request": true,
+    "entry_guard": true,
+    "dpc_sample": {
+      "mapped": 5133,
+      "repaired": 54,
+      "at_start": true
+    }
+  },
+  "player30": {
+    "ui_ms": 24648,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 25,
+    "color_advance": 25,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 30,
+    "known_stage_ms": {
+      "launch": 2780,
+      "focus": 3650
+    },
+    "recordings": [],
+    "trial": "usbn",
+    "exposure": "A",
+    "stock_live_at_request": true,
+    "entry_guard": null
+  },
+  "j30e": {
+    "ui_ms": 12558,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 25,
+    "color_advance": 25,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 30,
+    "known_stage_ms": {
+      "launch": 1480,
+      "focus": 720,
+      "graph": 1240,
+      "preview": 620
+    },
+    "recordings": [
+      {
+        "first_id": 1505,
+        "recorded": 306,
+        "expected": 306,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 29.9993,
+        "clock": "per-frame",
+        "response_ms": {
+          "to_post": 710,
+          "to_positive_count": 1620,
+          "to_ui": 1994,
+          "stop_to_ui": 2678
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 10.11,
+        "peak_write_ms": 36,
+        "nr": {
+          "seen": 306,
+          "filtered": 306,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 12672,
+          "isoMax": 12672
+        },
+        "prewarmed": true
+      },
+      {
+        "first_id": 2353,
+        "recorded": 181,
+        "expected": 181,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 29.9993,
+        "clock": "per-frame",
+        "response_ms": {
+          "to_post": 540,
+          "to_positive_count": 1250,
+          "to_ui": 1884,
+          "stop_to_ui": 2089
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 10.12,
+        "peak_write_ms": 34,
+        "nr": {
+          "seen": 181,
+          "filtered": 181,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 12672,
+          "isoMax": 12672
+        },
+        "prewarmed": true
+      }
+    ],
+    "trial": "turnj",
+    "exposure": "A",
+    "stock_live_at_request": true,
+    "entry_guard": null
+  },
+  "k30": {
+    "ui_ms": 12334,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 25,
+    "color_advance": 25,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 30,
+    "known_stage_ms": {
+      "launch": 1350,
+      "focus": 790,
+      "graph": 1250,
+      "preview": 640
+    },
+    "recordings": [
+      {
+        "first_id": 667,
+        "recorded": 252,
+        "expected": 252,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 29.9993,
+        "clock": "per-frame",
+        "response_ms": {
+          "to_post": 690,
+          "to_positive_count": 1380,
+          "to_ui": 2159,
+          "stop_to_ui": 2947
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 10.1,
+        "peak_write_ms": 29,
+        "nr": {
+          "seen": 252,
+          "filtered": 252,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 12672,
+          "isoMax": 12672
+        },
+        "prewarmed": false
+      },
+      {
+        "first_id": 1202,
+        "recorded": 245,
+        "expected": 245,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 29.9993,
+        "clock": "per-frame",
+        "response_ms": {
+          "to_post": 680,
+          "to_positive_count": 1280,
+          "to_ui": 1893,
+          "stop_to_ui": 2661
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 5.08,
+        "peak_write_ms": 28,
+        "nr": {
+          "seen": 245,
+          "filtered": 245,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 12672,
+          "isoMax": 12672
+        },
+        "prewarmed": true
+      }
+    ],
+    "trial": "turnk",
+    "exposure": "A",
+    "stock_live_at_request": true,
+    "entry_guard": true,
+    "dpc_sample": {
+      "mapped": 5133,
+      "repaired": 86,
+      "at_start": false
+    }
+  },
+  "l30": {
+    "ui_ms": 12624,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 25,
+    "color_advance": 25,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 30,
+    "known_stage_ms": {
+      "launch": 1260,
+      "focus": 750,
+      "graph": 1170,
+      "preview": 580
+    },
+    "recordings": [
+      {
+        "first_id": 707,
+        "recorded": 225,
+        "expected": 225,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 29.9993,
+        "clock": "per-frame",
+        "response_ms": {
+          "to_post": 390,
+          "to_positive_count": 1420,
+          "to_ui": 1921,
+          "stop_to_ui": 2709
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 10.12,
+        "peak_write_ms": 34,
+        "nr": {
+          "seen": 225,
+          "filtered": 225,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 12672,
+          "isoMax": 12672
+        },
+        "prewarmed": false
+      },
+      {
+        "first_id": 1239,
+        "recorded": 235,
+        "expected": 235,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 29.9993,
+        "clock": "per-frame",
+        "response_ms": {
+          "to_post": 350,
+          "to_positive_count": 1210,
+          "to_ui": 1609,
+          "stop_to_ui": 2538
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 5.07,
+        "peak_write_ms": 27,
+        "nr": {
+          "seen": 235,
+          "filtered": 235,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 12672,
+          "isoMax": 12672
+        },
+        "prewarmed": true
+      }
+    ],
+    "trial": "turnl",
+    "exposure": "A",
+    "stock_live_at_request": true,
+    "entry_guard": null
+  },
+  "p24": {
+    "ui_ms": 12425,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 20,
+    "color_advance": 20,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 24,
+    "known_stage_ms": {
+      "launch": 1320,
+      "focus": 640,
+      "graph": 1190,
+      "preview": 790
+    },
+    "recordings": [
+      {
+        "first_id": 376,
+        "recorded": 205,
+        "expected": 206,
+        "missing": 1,
+        "continuous": false,
+        "error": 0,
+        "rate_measured": 23.8825,
+        "clock": "source aggregate",
+        "response_ms": {
+          "to_post": 390,
+          "to_positive_count": 1180,
+          "to_ui": 992,
+          "stop_to_ui": 2380,
+          "positive_receipt": 991,
+          "red_swap": 1003,
+          "regular_state": 1891
+        },
+        "first_text": "REC  00:00",
+        "first_gap_seconds": 6.0,
+        "first_gap_ids": [
+          519,
+          521
+        ],
+        "peak_queue_MiB": 5.01,
+        "peak_write_ms": 32,
+        "nr": {
+          "seen": 205,
+          "filtered": 205,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 12672,
+          "isoMax": 12672
+        },
+        "prewarmed": false,
+        "first_native_count": 2
+      }
+    ],
+    "trial": "usbp",
+    "exposure": "A",
+    "stock_live_at_request": true,
+    "entry_guard": true,
+    "dpc_sample": {
+      "mapped": 5133,
+      "repaired": 126,
+      "at_start": true
+    }
+  },
+  "p25": {
+    "ui_ms": 12387,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 18,
+    "color_advance": 18,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 25,
+    "known_stage_ms": {
+      "launch": 1270,
+      "focus": 720,
+      "graph": 1110,
+      "preview": 600
+    },
+    "recordings": [
+      {
+        "first_id": 434,
+        "recorded": 184,
+        "expected": 184,
+        "missing": 0,
+        "continuous": true,
+        "error": 0,
+        "rate_measured": 24.9994,
+        "clock": "source aggregate",
+        "response_ms": {
+          "to_post": 340,
+          "to_positive_count": 1420,
+          "to_ui": 828,
+          "stop_to_ui": 2466,
+          "positive_receipt": 827,
+          "red_swap": 840,
+          "regular_state": 1991
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 5.03,
+        "peak_write_ms": 28,
+        "nr": {
+          "seen": 184,
+          "filtered": 184,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 12672,
+          "isoMax": 12672
+        },
+        "prewarmed": false,
+        "first_native_count": 2
+      }
+    ],
+    "trial": "usbp",
+    "exposure": "A",
+    "stock_live_at_request": true,
+    "entry_guard": true,
+    "dpc_sample": {
+      "mapped": 5133,
+      "repaired": 123,
+      "at_start": true
+    }
+  },
+  "p30": {
+    "ui_ms": 12562,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 25,
+    "color_advance": 25,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 30,
+    "known_stage_ms": {
+      "launch": 1230,
+      "focus": 790,
+      "graph": 1160,
+      "preview": 740
+    },
+    "recordings": [
+      {
+        "first_id": 1353,
+        "recorded": 233,
+        "expected": 233,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 29.9994,
+        "clock": "per-frame",
+        "response_ms": {
+          "to_post": 440,
+          "to_positive_count": 1180,
+          "to_ui": 906,
+          "stop_to_ui": 2181,
+          "positive_receipt": 905,
+          "red_swap": 932,
+          "regular_state": 1635
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 10.1,
+        "peak_write_ms": 30,
+        "nr": {
+          "seen": 233,
+          "filtered": 233,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 12672,
+          "isoMax": 12672
+        },
+        "prewarmed": false,
+        "first_native_count": 1
+      },
+      {
+        "first_id": 2239,
+        "recorded": 247,
+        "expected": 247,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 29.9993,
+        "clock": "per-frame",
+        "response_ms": {
+          "to_post": 460,
+          "to_positive_count": 840,
+          "to_ui": 995,
+          "stop_to_ui": 1964,
+          "positive_receipt": 994,
+          "red_swap": 1006,
+          "regular_state": 1439
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 10.11,
+        "peak_write_ms": 35,
+        "nr": {
+          "seen": 247,
+          "filtered": 247,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 12672,
+          "isoMax": 12672
+        },
+        "prewarmed": true,
+        "first_native_count": 6
+      }
+    ],
+    "trial": "usbp",
+    "exposure": "A",
+    "stock_live_at_request": true,
+    "entry_guard": true,
+    "dpc_sample": {
+      "mapped": 5133,
+      "repaired": 102,
+      "at_start": false
+    }
+  },
+  "n24": {
+    "ui_ms": 12243,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 23,
+    "color_advance": 23,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 24,
+    "known_stage_ms": {
+      "launch": 1300,
+      "focus": 780,
+      "graph": 1090,
+      "preview": 850
+    },
+    "recordings": [
+      {
+        "first_id": 556,
+        "recorded": 496,
+        "expected": 496,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 23.9995,
+        "clock": "per-frame",
+        "response_ms": {
+          "to_post": 550,
+          "to_positive_count": 1170,
+          "to_ui": 1327,
+          "stop_to_ui": 2417,
+          "positive_receipt": 1325,
+          "red_swap": 1346,
+          "regular_state": 1837
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 9.99,
+        "peak_write_ms": 35,
+        "nr": {
+          "seen": 496,
+          "filtered": 496,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 12672,
+          "isoMax": 12672
+        },
+        "prewarmed": false,
+        "first_native_count": 3,
+        "timing": {
+          "fps": 24,
+          "samples": 496,
+          "recorded": 496,
+          "expected": 496,
+          "boost": 0,
+          "priority_pairs": 0,
+          "prepare_ms": [
+            27.03,
+            44.55,
+            50.93
+          ],
+          "over_period": 5,
+          "owner_wait_ms": [
+            0.33,
+            13.29,
+            18.66
+          ],
+          "slowest_lane_ms": [
+            21.16,
+            33.47,
+            44.02
+          ],
+          "gaps": [],
+          "continuous": true
+        }
+      }
+    ],
+    "trial": "turnn",
+    "exposure": "A",
+    "stock_live_at_request": true,
+    "entry_guard": true,
+    "dpc_sample": {
+      "mapped": 5133,
+      "repaired": 131,
+      "at_start": true
+    }
+  },
+  "n25": {
+    "ui_ms": 12098,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 21,
+    "color_advance": 21,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 25,
+    "known_stage_ms": {
+      "launch": 1390,
+      "focus": 780,
+      "graph": 1290,
+      "preview": 730
+    },
+    "recordings": [
+      {
+        "first_id": 414,
+        "recorded": 507,
+        "expected": 507,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 24.9995,
+        "clock": "per-frame",
+        "response_ms": {
+          "to_post": 350,
+          "to_positive_count": 1310,
+          "to_ui": 887,
+          "stop_to_ui": 2236,
+          "positive_receipt": 885,
+          "red_swap": 899,
+          "regular_state": 1716
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 10.04,
+        "peak_write_ms": 41,
+        "nr": {
+          "seen": 507,
+          "filtered": 507,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 12672,
+          "isoMax": 12672
+        },
+        "prewarmed": false,
+        "first_native_count": 3,
+        "timing": {
+          "fps": 25,
+          "samples": 507,
+          "recorded": 507,
+          "expected": 507,
+          "boost": 0,
+          "priority_pairs": 0,
+          "prepare_ms": [
+            28.35,
+            41.24,
+            54.84
+          ],
+          "over_period": 10,
+          "owner_wait_ms": [
+            0.29,
+            6.81,
+            22.56
+          ],
+          "slowest_lane_ms": [
+            21.95,
+            33.37,
+            45.98
+          ],
+          "gaps": [],
+          "continuous": true
+        }
+      }
+    ],
+    "trial": "turnn",
+    "exposure": "A",
+    "stock_live_at_request": true,
+    "entry_guard": true,
+    "dpc_sample": {
+      "mapped": 5133,
+      "repaired": 137,
+      "at_start": true
+    }
+  },
+  "o24": {
+    "ui_ms": 12087,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 23,
+    "color_advance": 22,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 24,
+    "known_stage_ms": {
+      "launch": 1310,
+      "focus": 790,
+      "graph": 1120,
+      "preview": 890
+    },
+    "recordings": [
+      {
+        "first_id": 424,
+        "recorded": 497,
+        "expected": 497,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 23.9995,
+        "clock": "per-frame",
+        "response_ms": {
+          "to_post": 400,
+          "to_positive_count": 1290,
+          "to_ui": 1159,
+          "stop_to_ui": 2925,
+          "positive_receipt": 1158,
+          "red_swap": 1169,
+          "regular_state": 1910
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 9.98,
+        "peak_write_ms": 36,
+        "nr": {
+          "seen": 497,
+          "filtered": 497,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 12672,
+          "isoMax": 12672
+        },
+        "prewarmed": false,
+        "first_native_count": 3,
+        "timing": {
+          "fps": 24,
+          "samples": 497,
+          "recorded": 497,
+          "expected": 497,
+          "boost": 1,
+          "priority_pairs": 497,
+          "prepare_ms": [
+            27.4,
+            42.18,
+            50.4
+          ],
+          "over_period": 6,
+          "owner_wait_ms": [
+            0.4,
+            6.78,
+            18.2
+          ],
+          "slowest_lane_ms": [
+            21.25,
+            32.12,
+            42.05
+          ],
+          "gaps": [],
+          "continuous": true
+        }
+      }
+    ],
+    "trial": "turno",
+    "exposure": "A",
+    "stock_live_at_request": true,
+    "entry_guard": true,
+    "dpc_sample": {
+      "mapped": 5133,
+      "repaired": 133,
+      "at_start": true
+    }
+  },
+  "o25": {
+    "ui_ms": 12347,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 21,
+    "color_advance": 21,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 25,
+    "known_stage_ms": {
+      "launch": 1230,
+      "focus": 760,
+      "graph": 1350,
+      "preview": 690
+    },
+    "recordings": [
+      {
+        "first_id": 439,
+        "recorded": 507,
+        "expected": 507,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 24.9995,
+        "clock": "per-frame",
+        "response_ms": {
+          "to_post": 540,
+          "to_positive_count": 1300,
+          "to_ui": 1215,
+          "stop_to_ui": 2789,
+          "positive_receipt": 1214,
+          "red_swap": 1231,
+          "regular_state": 1846
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 10.02,
+        "peak_write_ms": 34,
+        "nr": {
+          "seen": 507,
+          "filtered": 507,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 12672,
+          "isoMax": 12672
+        },
+        "prewarmed": false,
+        "first_native_count": 2,
+        "timing": {
+          "fps": 25,
+          "samples": 507,
+          "recorded": 507,
+          "expected": 507,
+          "boost": 1,
+          "priority_pairs": 507,
+          "prepare_ms": [
+            26.41,
+            38.85,
+            44.46
+          ],
+          "over_period": 3,
+          "owner_wait_ms": [
+            0.29,
+            5.68,
+            15.71
+          ],
+          "slowest_lane_ms": [
+            20.08,
+            30.19,
+            31.48
+          ],
+          "gaps": [],
+          "continuous": true
+        }
+      }
+    ],
+    "trial": "turno",
+    "exposure": "A",
+    "stock_live_at_request": true,
+    "entry_guard": true,
+    "dpc_sample": {
+      "mapped": 5133,
+      "repaired": 123,
+      "at_start": true
+    }
+  },
+  "q24": {
+    "ui_ms": 12242,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 22,
+    "color_advance": 23,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 24,
+    "known_stage_ms": {
+      "launch": 1350,
+      "focus": 640,
+      "graph": 1310,
+      "preview": 790
+    },
+    "recordings": [
+      {
+        "first_id": 411,
+        "recorded": 549,
+        "expected": 549,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 23.9995,
+        "clock": "per-frame",
+        "response_ms": {
+          "to_post": 420,
+          "to_positive_count": 1070,
+          "to_ui": 1160,
+          "stop_to_ui": 2545,
+          "positive_receipt": 1159,
+          "red_swap": 1171,
+          "regular_state": 1635
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 9.99,
+        "peak_write_ms": 49,
+        "nr": {
+          "seen": 549,
+          "filtered": 549,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 12672,
+          "isoMax": 12672
+        },
+        "prewarmed": false,
+        "first_native_count": 4,
+        "timing": {
+          "fps": 24,
+          "samples": 549,
+          "recorded": 549,
+          "expected": 549,
+          "boost": 1,
+          "priority_pairs": 549,
+          "prepare_ms": [
+            26.85,
+            38.33,
+            45.76
+          ],
+          "over_period": 3,
+          "owner_wait_ms": [
+            0.41,
+            5.97,
+            15.97
+          ],
+          "slowest_lane_ms": [
+            22.64,
+            32.75,
+            41.88
+          ],
+          "gaps": [],
+          "continuous": true
+        }
+      }
+    ],
+    "trial": "turnq",
+    "exposure": "A",
+    "stock_live_at_request": true,
+    "entry_guard": true,
+    "dpc_sample": {
+      "mapped": 5133,
+      "repaired": 140,
+      "at_start": true
+    }
+  },
+  "q24r": {
+    "ui_ms": 12389,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 20,
+    "color_advance": 19,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 24,
+    "known_stage_ms": {
+      "launch": 1280,
+      "focus": 760,
+      "graph": 1150,
+      "preview": 700
+    },
+    "recordings": [
+      {
+        "first_id": 373,
+        "recorded": 655,
+        "expected": 655,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 23.9995,
+        "clock": "per-frame",
+        "response_ms": {
+          "to_post": 410,
+          "to_positive_count": 1170,
+          "to_ui": 938,
+          "stop_to_ui": 2119,
+          "positive_receipt": 938,
+          "red_swap": 946,
+          "regular_state": 1638
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 9.99,
+        "peak_write_ms": 37,
+        "nr": {
+          "seen": 655,
+          "filtered": 655,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 12672,
+          "isoMax": 12672
+        },
+        "prewarmed": false,
+        "first_native_count": 3,
+        "timing": {
+          "fps": 24,
+          "samples": 655,
+          "recorded": 655,
+          "expected": 655,
+          "boost": 1,
+          "priority_pairs": 655,
+          "prepare_ms": [
+            26.11,
+            40.26,
+            49.39
+          ],
+          "over_period": 4,
+          "owner_wait_ms": [
+            0.35,
+            8.38,
+            19.21
+          ],
+          "slowest_lane_ms": [
+            21.96,
+            33.56,
+            39.61
+          ],
+          "gaps": [],
+          "continuous": true
+        }
+      }
+    ],
+    "trial": "turnq",
+    "exposure": "A",
+    "stock_live_at_request": true,
+    "entry_guard": true,
+    "dpc_sample": {
+      "mapped": 5133,
+      "repaired": 136,
+      "at_start": true
+    }
+  },
+  "q25": {
+    "ui_ms": 11751,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 21,
+    "color_advance": 21,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 25,
+    "known_stage_ms": {
+      "launch": 1480,
+      "focus": 650,
+      "graph": 1170,
+      "preview": 740
+    },
+    "recordings": [
+      {
+        "first_id": 442,
+        "recorded": 578,
+        "expected": 578,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 24.9995,
+        "clock": "per-frame",
+        "response_ms": {
+          "to_post": 500,
+          "to_positive_count": 1710,
+          "to_ui": 1407,
+          "stop_to_ui": 3015,
+          "positive_receipt": 1405,
+          "red_swap": 1415,
+          "regular_state": 2337
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 30.08,
+        "peak_write_ms": 337,
+        "nr": {
+          "seen": 578,
+          "filtered": 578,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 12672,
+          "isoMax": 12672
+        },
+        "prewarmed": false,
+        "first_native_count": 10,
+        "timing": {
+          "fps": 25,
+          "samples": 578,
+          "recorded": 578,
+          "expected": 578,
+          "boost": 1,
+          "priority_pairs": 578,
+          "prepare_ms": [
+            26.13,
+            43.14,
+            53.52
+          ],
+          "over_period": 7,
+          "owner_wait_ms": [
+            0.37,
+            7.07,
+            23.16
+          ],
+          "slowest_lane_ms": [
+            21.82,
+            37.81,
+            48.78
+          ],
+          "gaps": [],
+          "continuous": true
+        }
+      }
+    ],
+    "trial": "turnq",
+    "exposure": "A",
+    "stock_live_at_request": true,
+    "entry_guard": true,
+    "dpc_sample": {
+      "mapped": 5133,
+      "repaired": 137,
+      "at_start": true
+    }
+  },
+  "q30": {
+    "ui_ms": 11711,
+    "origin": "same UI mode action via test command",
+    "raw_advance": 29,
+    "color_advance": 29,
+    "source_valid": true,
+    "keys": true,
+    "af_running": true,
+    "preview": true,
+    "rate": 30,
+    "known_stage_ms": {
+      "launch": 1250,
+      "focus": 780,
+      "graph": 1130,
+      "preview": 570
+    },
+    "recordings": [
+      {
+        "first_id": 500,
+        "recorded": 766,
+        "expected": 766,
+        "missing": 0,
+        "continuous": true,
+        "events": [],
+        "error": 0,
+        "rate_measured": 29.9993,
+        "clock": "per-frame",
+        "response_ms": {
+          "to_post": 400,
+          "to_positive_count": 1520,
+          "to_ui": 1163,
+          "stop_to_ui": 3165,
+          "positive_receipt": 1162,
+          "red_swap": 1173,
+          "regular_state": 2247
+        },
+        "first_text": "REC  00:00",
+        "peak_queue_MiB": 30.36,
+        "peak_write_ms": 286,
+        "nr": {
+          "seen": 766,
+          "filtered": 766,
+          "bypass": 0,
+          "unknown": 0,
+          "isoMin": 12672,
+          "isoMax": 12672
+        },
+        "prewarmed": false,
+        "first_native_count": 9,
+        "timing": {
+          "fps": 30,
+          "samples": 766,
+          "recorded": 766,
+          "expected": 766,
+          "boost": 1,
+          "priority_pairs": 766,
+          "prepare_ms": [
+            21.5,
+            36.61,
+            39.99
+          ],
+          "over_period": 21,
+          "owner_wait_ms": [
+            0.41,
+            7.42,
+            13.54
+          ],
+          "slowest_lane_ms": [
+            18.08,
+            31.46,
+            35.17
+          ],
+          "gaps": [],
+          "continuous": true
+        }
+      }
+    ],
+    "trial": "turnq",
+    "exposure": "A",
+    "stock_live_at_request": true,
+    "entry_guard": true,
+    "dpc_sample": {
+      "mapped": 5133,
+      "repaired": 130,
+      "at_start": true
+    }
+  }
+}

@@ -1,0 +1,1398 @@
+{
+  "installed": "20261215z6",
+  "temporary": {
+    "version": "20261215z8",
+    "sha256": "c0235379d92e661807b1d5154c1b3561908a8569d2b516bfabd7b4b5bccb72b6",
+    "package": "7e74d877830b348c29b9596f9fa0c9f289fba866fb2ee4d12b4593ce15394bd8",
+    "members": 66
+  },
+  "released": true,
+  "continuity": {
+    "50/first": {
+      "status": "DROP",
+      "rate": 50,
+      "span": 442,
+      "received": 387,
+      "written": 387,
+      "coverage": 387,
+      "all_ids": true,
+      "missing_before_receive": 55,
+      "events": 54,
+      "interior_missing": 40,
+      "lost_after_receive": 0,
+      "first_discontinuity": [
+        1825,
+        1827
+      ]
+    },
+    "50/low": {
+      "status": "DROP",
+      "rate": 50,
+      "span": 436,
+      "received": 394,
+      "written": 394,
+      "coverage": 394,
+      "all_ids": true,
+      "missing_before_receive": 42,
+      "events": 42,
+      "interior_missing": 35,
+      "lost_after_receive": 0,
+      "first_discontinuity": [
+        5241,
+        5243
+      ]
+    },
+    "z7/24": {
+      "status": "CONTINUOUS",
+      "rate": 24,
+      "span": 228,
+      "received": 228,
+      "written": 228,
+      "coverage": 228,
+      "all_ids": true,
+      "missing_before_receive": 0,
+      "events": 0,
+      "interior_missing": 0,
+      "lost_after_receive": 0,
+      "first_discontinuity": null
+    },
+    "z7/25": {
+      "status": "CONTINUOUS",
+      "rate": 25,
+      "span": 210,
+      "received": 210,
+      "written": 210,
+      "coverage": 210,
+      "all_ids": true,
+      "missing_before_receive": 0,
+      "events": 0,
+      "interior_missing": 0,
+      "lost_after_receive": 0,
+      "first_discontinuity": null
+    },
+    "z7/30": {
+      "status": "CONTINUOUS",
+      "rate": 30,
+      "span": 611,
+      "received": 611,
+      "written": 611,
+      "coverage": 611,
+      "all_ids": true,
+      "missing_before_receive": 0,
+      "events": 0,
+      "interior_missing": 0,
+      "lost_after_receive": 0,
+      "first_discontinuity": null
+    },
+    "z7/manual": {
+      "status": "CONTINUOUS",
+      "rate": 30,
+      "span": 148,
+      "received": 148,
+      "written": 148,
+      "coverage": 148,
+      "all_ids": true,
+      "missing_before_receive": 0,
+      "events": 0,
+      "interior_missing": 0,
+      "lost_after_receive": 0,
+      "first_discontinuity": null
+    },
+    "z8/24": {
+      "status": "CONTINUOUS",
+      "rate": 24,
+      "span": 202,
+      "received": 202,
+      "written": 202,
+      "coverage": 202,
+      "all_ids": true,
+      "missing_before_receive": 0,
+      "events": 0,
+      "interior_missing": 0,
+      "lost_after_receive": 0,
+      "first_discontinuity": null
+    },
+    "z8/25": {
+      "status": "CONTINUOUS",
+      "rate": 25,
+      "span": 233,
+      "received": 233,
+      "written": 233,
+      "coverage": 233,
+      "all_ids": true,
+      "missing_before_receive": 0,
+      "events": 0,
+      "interior_missing": 0,
+      "lost_after_receive": 0,
+      "first_discontinuity": null
+    },
+    "z8/30": {
+      "status": "CONTINUOUS",
+      "rate": 30,
+      "span": 642,
+      "received": 642,
+      "written": 642,
+      "coverage": 642,
+      "all_ids": true,
+      "missing_before_receive": 0,
+      "events": 0,
+      "interior_missing": 0,
+      "lost_after_receive": 0,
+      "first_discontinuity": null
+    }
+  },
+  "diagnostic50": {
+    "first": {
+      "take": "first",
+      "quality": "X2V_QUALITY v14 hf=still2 seen=387 active=387 bypass=0 missing=0 video_iso=12672:12672 repaired=2356 deps=1598",
+      "span": 442,
+      "written": 387,
+      "missing_after_first_before_last_second": 40,
+      "input_timeouts": 0,
+      "missing_at_callback": 55,
+      "owner_ms": 22.1826,
+      "pool_ms": 19.9506,
+      "sync_ms": 1.561,
+      "analyze_ms": 0.533,
+      "all_wait_ms": 1.2559,
+      "optimistic_owner_without_wait_ms": 20.9267,
+      "empty_wait_ms": 0.0274,
+      "optimistic_without_empty_ms": 22.1552,
+      "measured": {
+        "50": {
+          "worst_owner_ms": 23.936,
+          "pool_at_worst_owner_ms": 21.691,
+          "pool_work_reduction_pct_by_extra_ms": {
+            "0": 18.15,
+            "1": 22.76,
+            "2": 27.37
+          }
+        },
+        "250": {
+          "worst_owner_ms": 22.187,
+          "pool_at_worst_owner_ms": 19.934,
+          "pool_work_reduction_pct_by_extra_ms": {
+            "0": 10.97,
+            "1": 15.99,
+            "2": 21.0
+          }
+        }
+      }
+    },
+    "low": {
+      "take": "low",
+      "quality": "X2V_QUALITY v14 hf=still2 seen=394 active=394 bypass=0 missing=0 video_iso=12672:12672 repaired=3167 deps=1768",
+      "span": 436,
+      "written": 394,
+      "missing_after_first_before_last_second": 35,
+      "input_timeouts": 0,
+      "missing_at_callback": 42,
+      "owner_ms": 21.4782,
+      "pool_ms": 19.2785,
+      "sync_ms": 1.5305,
+      "analyze_ms": 0.5529,
+      "all_wait_ms": 1.1399,
+      "optimistic_owner_without_wait_ms": 20.3383,
+      "empty_wait_ms": 0.0228,
+      "optimistic_without_empty_ms": 21.4554,
+      "measured": {
+        "50": {
+          "worst_owner_ms": 22.516,
+          "pool_at_worst_owner_ms": 20.288,
+          "pool_work_reduction_pct_by_extra_ms": {
+            "0": 12.4,
+            "1": 17.33,
+            "2": 22.26
+          }
+        },
+        "250": {
+          "worst_owner_ms": 21.521,
+          "pool_at_worst_owner_ms": 19.324,
+          "pool_work_reduction_pct_by_extra_ms": {
+            "0": 7.87,
+            "1": 13.05,
+            "2": 18.22
+          }
+        }
+      }
+    }
+  },
+  "auto6": {
+    "actual_captures": 2,
+    "real_dng": 0,
+    "simulated_device_seconds": 66,
+    "pixel_sha256": "0eca09155e36c16a6e94053caf4fc5620335ac66ec9e00e84455d237693d09f2"
+  },
+  "host_only": {
+    "sensor_sites": {
+      "z724": {
+        "n": 4,
+        "iso": 12672,
+        "sites": 4989,
+        "before": {
+          "fixed": {
+            "512": 41,
+            "1024": 21,
+            "1536": 4
+          },
+          "hits_gt512": 404,
+          "flicker_p99": 1614.380000000001
+        },
+        "after": {
+          "fixed": {
+            "512": 16,
+            "1024": 1,
+            "1536": 0
+          },
+          "hits_gt512": 322,
+          "flicker_p99": 1551.0600000000013
+        },
+        "candidate_only": 277,
+        "controls": [
+          {
+            "n": 4,
+            "iso": 12672,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 137,
+              "flicker_p99": 1529.3999999999978
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 135,
+              "flicker_p99": 1529.3999999999978
+            },
+            "candidate_only": 45
+          },
+          {
+            "n": 4,
+            "iso": 12672,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 114,
+              "flicker_p99": 1577.5999999999985
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 110,
+              "flicker_p99": 1575.3999999999996
+            },
+            "candidate_only": 43
+          }
+        ]
+      },
+      "z824": {
+        "n": 4,
+        "iso": 12672,
+        "sites": 4989,
+        "before": {
+          "fixed": {
+            "512": 126,
+            "1024": 47,
+            "1536": 6
+          },
+          "hits_gt512": 917,
+          "flicker_p99": 1626.3600000000006
+        },
+        "after": {
+          "fixed": {
+            "512": 65,
+            "1024": 11,
+            "1536": 2
+          },
+          "hits_gt512": 715,
+          "flicker_p99": 1505.0200000000004
+        },
+        "candidate_only": 628,
+        "controls": [
+          {
+            "n": 4,
+            "iso": 12672,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 98,
+              "flicker_p99": 1491.5999999999967
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 98,
+              "flicker_p99": 1486.199999999999
+            },
+            "candidate_only": 32
+          },
+          {
+            "n": 4,
+            "iso": 12672,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 112,
+              "flicker_p99": 1450.0
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 110,
+              "flicker_p99": 1444.3999999999996
+            },
+            "candidate_only": 41
+          }
+        ]
+      },
+      "dark24": {
+        "n": 10,
+        "iso": 12672,
+        "sites": 4989,
+        "before": {
+          "fixed": {
+            "512": 81,
+            "1024": 26,
+            "1536": 1
+          },
+          "hits_gt512": 1326,
+          "flicker_p99": 858.0
+        },
+        "after": {
+          "fixed": {
+            "512": 0,
+            "1024": 0,
+            "1536": 0
+          },
+          "hits_gt512": 595,
+          "flicker_p99": 653.0
+        },
+        "candidate_only": 1326,
+        "controls": [
+          {
+            "n": 10,
+            "iso": 12672,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 34,
+              "flicker_p99": 632.1800000000003
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 30,
+              "flicker_p99": 616.1800000000003
+            },
+            "candidate_only": 34
+          },
+          {
+            "n": 10,
+            "iso": 12672,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 34,
+              "flicker_p99": 642.0
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 25,
+              "flicker_p99": 619.1800000000003
+            },
+            "candidate_only": 34
+          }
+        ]
+      },
+      "z725": {
+        "n": 4,
+        "iso": 12672,
+        "sites": 4989,
+        "before": {
+          "fixed": {
+            "512": 36,
+            "1024": 22,
+            "1536": 4
+          },
+          "hits_gt512": 392,
+          "flicker_p99": 1662.3400000000001
+        },
+        "after": {
+          "fixed": {
+            "512": 13,
+            "1024": 2,
+            "1536": 0
+          },
+          "hits_gt512": 304,
+          "flicker_p99": 1621.3400000000001
+        },
+        "candidate_only": 255,
+        "controls": [
+          {
+            "n": 4,
+            "iso": 12672,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 135,
+              "flicker_p99": 1545.7999999999993
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 134,
+              "flicker_p99": 1545.0
+            },
+            "candidate_only": 45
+          },
+          {
+            "n": 4,
+            "iso": 12672,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 123,
+              "flicker_p99": 1618.7999999999975
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 119,
+              "flicker_p99": 1615.3999999999996
+            },
+            "candidate_only": 50
+          }
+        ]
+      },
+      "z825": {
+        "n": 4,
+        "iso": 12672,
+        "sites": 4989,
+        "before": {
+          "fixed": {
+            "512": 120,
+            "1024": 54,
+            "1536": 7
+          },
+          "hits_gt512": 881,
+          "flicker_p99": 1557.3400000000001
+        },
+        "after": {
+          "fixed": {
+            "512": 64,
+            "1024": 15,
+            "1536": 3
+          },
+          "hits_gt512": 687,
+          "flicker_p99": 1450.0
+        },
+        "candidate_only": 613,
+        "controls": [
+          {
+            "n": 4,
+            "iso": 12672,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 147,
+              "flicker_p99": 1466.199999999999
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 144,
+              "flicker_p99": 1466.199999999999
+            },
+            "candidate_only": 53
+          },
+          {
+            "n": 4,
+            "iso": 12672,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 118,
+              "flicker_p99": 1448.0
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 116,
+              "flicker_p99": 1448.0
+            },
+            "candidate_only": 44
+          }
+        ]
+      },
+      "dark25": {
+        "n": 10,
+        "iso": 12672,
+        "sites": 4989,
+        "before": {
+          "fixed": {
+            "512": 80,
+            "1024": 26,
+            "1536": 2
+          },
+          "hits_gt512": 1263,
+          "flicker_p99": 863.0
+        },
+        "after": {
+          "fixed": {
+            "512": 1,
+            "1024": 0,
+            "1536": 0
+          },
+          "hits_gt512": 572,
+          "flicker_p99": 676.0
+        },
+        "candidate_only": 1263,
+        "controls": [
+          {
+            "n": 10,
+            "iso": 12672,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 41,
+              "flicker_p99": 666.0
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 36,
+              "flicker_p99": 648.0
+            },
+            "candidate_only": 41
+          },
+          {
+            "n": 10,
+            "iso": 12672,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 43,
+              "flicker_p99": 702.0
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 33,
+              "flicker_p99": 667.1800000000003
+            },
+            "candidate_only": 43
+          }
+        ]
+      },
+      "z730": {
+        "n": 4,
+        "iso": 12672,
+        "sites": 4989,
+        "before": {
+          "fixed": {
+            "512": 43,
+            "1024": 21,
+            "1536": 5
+          },
+          "hits_gt512": 399,
+          "flicker_p99": 1593.0200000000004
+        },
+        "after": {
+          "fixed": {
+            "512": 20,
+            "1024": 3,
+            "1536": 1
+          },
+          "hits_gt512": 324,
+          "flicker_p99": 1556.6800000000003
+        },
+        "candidate_only": 279,
+        "controls": [
+          {
+            "n": 4,
+            "iso": 12672,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 117,
+              "flicker_p99": 1485.199999999999
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 117,
+              "flicker_p99": 1477.0
+            },
+            "candidate_only": 46
+          },
+          {
+            "n": 4,
+            "iso": 12672,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 112,
+              "flicker_p99": 1497.399999999996
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 108,
+              "flicker_p99": 1487.3999999999996
+            },
+            "candidate_only": 34
+          }
+        ]
+      },
+      "z830": {
+        "n": 4,
+        "iso": 12672,
+        "sites": 4989,
+        "before": {
+          "fixed": {
+            "512": 115,
+            "1024": 39,
+            "1536": 5
+          },
+          "hits_gt512": 828,
+          "flicker_p99": 1336.0400000000009
+        },
+        "after": {
+          "fixed": {
+            "512": 65,
+            "1024": 5,
+            "1536": 0
+          },
+          "hits_gt512": 663,
+          "flicker_p99": 1250.3600000000006
+        },
+        "candidate_only": 590,
+        "controls": [
+          {
+            "n": 4,
+            "iso": 12672,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 94,
+              "flicker_p99": 1246.0
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 94,
+              "flicker_p99": 1243.5999999999985
+            },
+            "candidate_only": 37
+          },
+          {
+            "n": 4,
+            "iso": 12672,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 112,
+              "flicker_p99": 1253.3999999999996
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 110,
+              "flicker_p99": 1253.0
+            },
+            "candidate_only": 56
+          }
+        ]
+      },
+      "dark30": {
+        "n": 10,
+        "iso": 12672,
+        "sites": 4989,
+        "before": {
+          "fixed": {
+            "512": 75,
+            "1024": 20,
+            "1536": 2
+          },
+          "hits_gt512": 1190,
+          "flicker_p99": 824.0
+        },
+        "after": {
+          "fixed": {
+            "512": 1,
+            "1024": 0,
+            "1536": 0
+          },
+          "hits_gt512": 549,
+          "flicker_p99": 647.0
+        },
+        "candidate_only": 1186,
+        "controls": [
+          {
+            "n": 10,
+            "iso": 12672,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 36,
+              "flicker_p99": 634.1800000000003
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 30,
+              "flicker_p99": 615.3600000000006
+            },
+            "candidate_only": 36
+          },
+          {
+            "n": 10,
+            "iso": 12672,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 44,
+              "flicker_p99": 675.0
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 37,
+              "flicker_p99": 651.0
+            },
+            "candidate_only": 44
+          }
+        ]
+      },
+      "g3afplain": {
+        "n": 11,
+        "iso": 340,
+        "sites": 4989,
+        "before": {
+          "fixed": {
+            "512": 5,
+            "1024": 2,
+            "1536": 0
+          },
+          "hits_gt512": 92,
+          "flicker_p99": 554.0
+        },
+        "after": {
+          "fixed": {
+            "512": 5,
+            "1024": 2,
+            "1536": 0
+          },
+          "hits_gt512": 92,
+          "flicker_p99": 554.0
+        },
+        "candidate_only": 0,
+        "controls": [
+          {
+            "n": 11,
+            "iso": 340,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 2,
+              "flicker_p99": 556.6199999999953
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 2,
+              "flicker_p99": 556.6199999999953
+            },
+            "candidate_only": 0
+          },
+          {
+            "n": 11,
+            "iso": 340,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 9,
+              "flicker_p99": 550.0
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 9,
+              "flicker_p99": 550.0
+            },
+            "candidate_only": 0
+          }
+        ]
+      },
+      "g3afplain-forced": {
+        "n": 11,
+        "iso": 12672,
+        "sites": 4989,
+        "before": {
+          "fixed": {
+            "512": 5,
+            "1024": 2,
+            "1536": 0
+          },
+          "hits_gt512": 92,
+          "flicker_p99": 554.0
+        },
+        "after": {
+          "fixed": {
+            "512": 4,
+            "1024": 0,
+            "1536": 0
+          },
+          "hits_gt512": 73,
+          "flicker_p99": 554.0
+        },
+        "candidate_only": 84,
+        "controls": [
+          {
+            "n": 11,
+            "iso": 12672,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 2,
+              "flicker_p99": 556.6199999999953
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 2,
+              "flicker_p99": 556.6199999999953
+            },
+            "candidate_only": 0
+          },
+          {
+            "n": 11,
+            "iso": 12672,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 9,
+              "flicker_p99": 550.0
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 9,
+              "flicker_p99": 550.0
+            },
+            "candidate_only": 3
+          }
+        ]
+      },
+      "g3mf2": {
+        "n": 11,
+        "iso": 350,
+        "sites": 4989,
+        "before": {
+          "fixed": {
+            "512": 5,
+            "1024": 0,
+            "1536": 0
+          },
+          "hits_gt512": 71,
+          "flicker_p99": 594.0
+        },
+        "after": {
+          "fixed": {
+            "512": 5,
+            "1024": 0,
+            "1536": 0
+          },
+          "hits_gt512": 71,
+          "flicker_p99": 594.0
+        },
+        "candidate_only": 0,
+        "controls": [
+          {
+            "n": 11,
+            "iso": 350,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 6,
+              "flicker_p99": 596.0
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 6,
+              "flicker_p99": 596.0
+            },
+            "candidate_only": 0
+          },
+          {
+            "n": 11,
+            "iso": 350,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 1,
+              "flicker_p99": 580.0
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 1,
+              "flicker_p99": 580.0
+            },
+            "candidate_only": 0
+          }
+        ]
+      },
+      "g3mf2-forced": {
+        "n": 11,
+        "iso": 12672,
+        "sites": 4989,
+        "before": {
+          "fixed": {
+            "512": 5,
+            "1024": 0,
+            "1536": 0
+          },
+          "hits_gt512": 71,
+          "flicker_p99": 594.0
+        },
+        "after": {
+          "fixed": {
+            "512": 4,
+            "1024": 0,
+            "1536": 0
+          },
+          "hits_gt512": 62,
+          "flicker_p99": 594.0
+        },
+        "candidate_only": 53,
+        "controls": [
+          {
+            "n": 11,
+            "iso": 12672,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 6,
+              "flicker_p99": 596.0
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 6,
+              "flicker_p99": 596.0
+            },
+            "candidate_only": 0
+          },
+          {
+            "n": 11,
+            "iso": 12672,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 1,
+              "flicker_p99": 580.0
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 1,
+              "flicker_p99": 580.0
+            },
+            "candidate_only": 0
+          }
+        ]
+      },
+      "g3stretch": {
+        "n": 11,
+        "iso": 280,
+        "sites": 4989,
+        "before": {
+          "fixed": {
+            "512": 5,
+            "1024": 2,
+            "1536": 0
+          },
+          "hits_gt512": 61,
+          "flicker_p99": 582.0
+        },
+        "after": {
+          "fixed": {
+            "512": 5,
+            "1024": 2,
+            "1536": 0
+          },
+          "hits_gt512": 61,
+          "flicker_p99": 582.0
+        },
+        "candidate_only": 0,
+        "controls": [
+          {
+            "n": 11,
+            "iso": 280,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 4,
+              "flicker_p99": 565.3099999999977
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 4,
+              "flicker_p99": 565.3099999999977
+            },
+            "candidate_only": 0
+          },
+          {
+            "n": 11,
+            "iso": 280,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 6,
+              "flicker_p99": 604.6199999999953
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 6,
+              "flicker_p99": 604.6199999999953
+            },
+            "candidate_only": 0
+          }
+        ]
+      },
+      "g3stretch-forced": {
+        "n": 11,
+        "iso": 12672,
+        "sites": 4989,
+        "before": {
+          "fixed": {
+            "512": 5,
+            "1024": 2,
+            "1536": 0
+          },
+          "hits_gt512": 61,
+          "flicker_p99": 582.0
+        },
+        "after": {
+          "fixed": {
+            "512": 4,
+            "1024": 0,
+            "1536": 0
+          },
+          "hits_gt512": 49,
+          "flicker_p99": 582.0
+        },
+        "candidate_only": 60,
+        "controls": [
+          {
+            "n": 11,
+            "iso": 12672,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 4,
+              "flicker_p99": 565.3099999999977
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 4,
+              "flicker_p99": 565.3099999999977
+            },
+            "candidate_only": 0
+          },
+          {
+            "n": 11,
+            "iso": 12672,
+            "sites": 4987,
+            "before": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 6,
+              "flicker_p99": 604.6199999999953
+            },
+            "after": {
+              "fixed": {
+                "512": 0,
+                "1024": 0,
+                "1536": 0
+              },
+              "hits_gt512": 6,
+              "flicker_p99": 604.6199999999953
+            },
+            "candidate_only": 0
+          }
+        ]
+      }
+    },
+    "stream": {
+      "real_layout": true,
+      "pixels": "simulated",
+      "checks": {
+        "edge-start": [
+          0.4158,
+          0.0355
+        ],
+        "middle-seam": [
+          0.6062,
+          0.4069
+        ],
+        "blue-seam": [
+          0.5096,
+          0.7835
+        ],
+        "last-stripe": [
+          0.2278,
+          1.3614
+        ],
+        "two-sites": [
+          0.6281,
+          1.2559
+        ]
+      },
+      "times": {
+        "z8": [
+          1.3319,
+          1.3151,
+          1.3152,
+          1.3225
+        ],
+        "stream": [
+          1.2486,
+          1.2676,
+          1.2444,
+          1.2674
+        ]
+      },
+      "match": "0eca09155e36c16a6e94053caf4fc5620335ac66ec9e00e84455d237693d09f2"
+    },
+    "shell": {
+      "offlineMock": true,
+      "tests": {
+        "ok": 0,
+        "lost": 33,
+        "motion": 31,
+        "short": 26,
+        "unrelated": 28,
+        "exists": 32,
+        "full": 32,
+        "timeout": 26,
+        "video": 10,
+        "host": 10,
+        "storage": 10,
+        "stale": 30
+      }
+    }
+  }
+}

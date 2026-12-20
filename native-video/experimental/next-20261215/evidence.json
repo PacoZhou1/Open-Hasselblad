@@ -1,0 +1,2278 @@
+{
+  "scope": "Host-only follow-up to installed Z6. Camera results below are retained historical data only.",
+  "boot": {
+    "version": "20261215z7",
+    "parent": "20261215z6",
+    "sha256": "7a54dcc029cd6faa32d6561e2aa62a914901ba002754201d722497aedbadf2b2",
+    "files_checked": 53,
+    "delta": [
+      "main.qml",
+      "session.sh",
+      "supervisor.sh",
+      "x2v_product_boot_20261215z7.sh",
+      "x2v_video_supervisor_20261215z7.sh"
+    ],
+    "verified_session_delta": "entry timing only",
+    "installed": false,
+    "handoff_scenarios": 69,
+    "power_thermal_scenarios": 12,
+    "isolated_bt": {
+      "attempts": 114,
+      "oneLiveViewRequest": 6,
+      "noAction": 108,
+      "parent": "7a54dcc029cd6faa32d6561e2aa62a914901ba002754201d722497aedbadf2b2",
+      "trial": "cc3a6a80c1d9cd92b6b6a30ef3535fa39819ba0020554146d53440e6613184ef",
+      "stock_delay_ms": 18465,
+      "scope": "Simulated against extracted Z7 only. Not included in Z7."
+    },
+    "retained_previous_device_data": {
+      "scope": "Retained rate sessions, not a new device run; no timestamped linkage between helper exits and a given handoff.",
+      "batches": {
+        "20261215z1": {
+          "exits": 3,
+          "all_owned_receivers_distinct_from_helpers": true,
+          "entry_24_25_30": [
+            9.62,
+            9.69,
+            9.69
+          ]
+        },
+        "20261215z2": {
+          "exits": 3,
+          "all_owned_receivers_distinct_from_helpers": true,
+          "entry_24_25_30": [
+            9.65,
+            9.97,
+            10.2
+          ]
+        },
+        "20261215z4": {
+          "exits": 4,
+          "all_owned_receivers_distinct_from_helpers": true,
+          "entry_24_25_30": [
+            10.72,
+            10.02,
+            9.91
+          ]
+        },
+        "20261215z5": {
+          "exits": 1,
+          "all_owned_receivers_distinct_from_helpers": true,
+          "entry_24_25_30": [
+            9.67,
+            9.47,
+            9.95
+          ]
+        },
+        "20261215z6": {
+          "exits": 2,
+          "all_owned_receivers_distinct_from_helpers": true,
+          "entry_24_25_30": [
+            9.94,
+            10.63,
+            9.8
+          ]
+        }
+      },
+      "stages_median_s": {
+        "stock_stopped": 2.65,
+        "owned_ready": 1.56,
+        "s9_still_finished": 2.56,
+        "video_keys_guard_armed": 0.86,
+        "s9_colour": 1.49,
+        "enter_ok": 0.67
+      },
+      "z6_video_boot": {
+        "extension_s": 1.6,
+        "loader_ready_s": 4.98,
+        "start_gui_s": 8.74,
+        "gui_hello_s": 11.8,
+        "usb_probe_s": 14.67,
+        "preference_s": 11.01,
+        "restore_s": 17.33,
+        "graph_start_s": 17.83,
+        "graph_done_s": 26.9,
+        "reason": "fresh_video_frame",
+        "duration_ms": 16486,
+        "first_paint_ms": 174,
+        "usb_auto": true,
+        "boot_gui": "video",
+        "stock": "liveview",
+        "active": false,
+        "native_enter_s": 9.07
+      }
+    }
+  },
+  "recording": {
+    "accepted_on_camera": false,
+    "rate": 50,
+    "frame_size": [
+      3888,
+      2912
+    ],
+    "monitor_hz": 25,
+    "timing_scope": "Mac without camera DMA, AF, encoder, SSD or heat. ISO injected.",
+    "routes": {
+      "source": "7a54dcc029cd6faa32d6561e2aa62a914901ba002754201d722497aedbadf2b2",
+      "title": "Selector and receiver host mock. Not a camera session.",
+      "cases": {
+        "clock": {
+          "selectors": 7,
+          "replays": 36,
+          "sha256": "1ab0df50f5129d1c54ab354e78e34134467d04185f3d799dff4be035ede85d6e"
+        },
+        "clock-map": {
+          "selectors": 7,
+          "replays": 36,
+          "sha256": "2e0a207105ff073195cfc4b2cc72ab469daf65015f4ddbae59a2f7bd32968ef4"
+        },
+        "quality5": {
+          "selectors": 7,
+          "replays": 36,
+          "sha256": "71a4457585d7f3a5fc1ddb930a5a03b82ce9ea8e20a6babfdef782763a6be202"
+        },
+        "quality5-map": {
+          "selectors": 7,
+          "replays": 36,
+          "sha256": "e4d0aa551ab2b7e83db3a8365da2a273ad435bbdc1e7057910cd2edab240bb09"
+        },
+        "quality5-source-map": {
+          "selectors": 7,
+          "replays": 36,
+          "sha256": "bf08c307e30e618cbef53b1c367fe6c5d2cfdcd9bcde39863f4de90809aa64d1"
+        },
+        "quality5-shadow-map": {
+          "selectors": 7,
+          "replays": 36,
+          "sha256": "7dcce8150e60a023a00c688e806b92db15d56620d1d1086af31fb8dd90923344"
+        },
+        "quality5-progressive-map": {
+          "selectors": 7,
+          "replays": 36,
+          "sha256": "83856c40ab86176c974d9f2d755cc219cbd42f9e61e081cb803faa5b64d8f4e4"
+        }
+      }
+    },
+    "checks": {
+      "clock-map": {
+        "source_frames": 4,
+        "fixed_test_defects": 5133,
+        "scope": "Four Mac workers, same real per-body site list on both sides, archival RAW and forced ISO, not a camera timing.",
+        "address,undefined": {
+          "exact_pairs_including_warmup": 32
+        },
+        "thread": {
+          "exact_pairs_including_warmup": 32
+        },
+        "taps": 3,
+        "pairs": 192,
+        "workload": {
+          "400_hist_both": {
+            "pairs": 96,
+            "median_ms": [
+              0.435,
+              0.378
+            ],
+            "paired_ratio_q25_q50_q75": [
+              0.8406,
+              0.8749,
+              0.8968
+            ],
+            "faster": 94,
+            "by_source": [
+              0.8625,
+              0.8845,
+              0.8644,
+              0.8784
+            ],
+            "by_order": [
+              0.8864,
+              0.8572
+            ]
+          },
+          "400_hist_0": {
+            "pairs": 48,
+            "median_ms": [
+              0.433,
+              0.3775
+            ],
+            "paired_ratio_q25_q50_q75": [
+              0.8439,
+              0.8734,
+              0.8959
+            ],
+            "faster": 47,
+            "by_source": [
+              0.8597,
+              0.8719,
+              0.8794,
+              0.889
+            ],
+            "by_order": [
+              0.8954,
+              0.8494
+            ]
+          },
+          "400_hist_1": {
+            "pairs": 48,
+            "median_ms": [
+              0.4405,
+              0.378
+            ],
+            "paired_ratio_q25_q50_q75": [
+              0.8367,
+              0.8749,
+              0.9
+            ],
+            "faster": 47,
+            "by_source": [
+              0.8694,
+              0.887,
+              0.8583,
+              0.8761
+            ],
+            "by_order": [
+              0.8756,
+              0.8748
+            ]
+          },
+          "6400_hist_both": {
+            "pairs": 96,
+            "median_ms": [
+              0.5095,
+              0.442
+            ],
+            "paired_ratio_q25_q50_q75": [
+              0.847,
+              0.8741,
+              0.8906
+            ],
+            "faster": 88,
+            "by_source": [
+              0.8573,
+              0.8731,
+              0.8818,
+              0.8738
+            ],
+            "by_order": [
+              0.8658,
+              0.8792
+            ]
+          },
+          "6400_hist_0": {
+            "pairs": 48,
+            "median_ms": [
+              0.5135,
+              0.4425
+            ],
+            "paired_ratio_q25_q50_q75": [
+              0.847,
+              0.8785,
+              0.8923
+            ],
+            "faster": 41,
+            "by_source": [
+              0.8569,
+              0.8884,
+              0.883,
+              0.8762
+            ],
+            "by_order": [
+              0.8769,
+              0.8833
+            ]
+          },
+          "6400_hist_1": {
+            "pairs": 48,
+            "median_ms": [
+              0.5065,
+              0.442
+            ],
+            "paired_ratio_q25_q50_q75": [
+              0.8465,
+              0.8689,
+              0.8887
+            ],
+            "faster": 47,
+            "by_source": [
+              0.8624,
+              0.8614,
+              0.8818,
+              0.8738
+            ],
+            "by_order": [
+              0.8641,
+              0.8791
+            ]
+          }
+        },
+        "input": "8f9bd6c457eae737ac9e3d6194263a0631583b596dcf8f217fbc642a8c49a61e",
+        "receiver": "2e0a207105ff073195cfc4b2cc72ab469daf65015f4ddbae59a2f7bd32968ef4"
+      },
+      "quality5-map": {
+        "source_frames": 4,
+        "fixed_test_defects": 5133,
+        "scope": "Four Mac workers, same real per-body site list on both sides, archival RAW and forced ISO, not a camera timing.",
+        "address,undefined": {
+          "exact_pairs_including_warmup": 32
+        },
+        "thread": {
+          "exact_pairs_including_warmup": 32
+        },
+        "taps": 5,
+        "pairs": 192,
+        "workload": {
+          "400_hist_both": {
+            "pairs": 96,
+            "median_ms": [
+              0.4395,
+              0.391
+            ],
+            "paired_ratio_q25_q50_q75": [
+              0.8675,
+              0.8945,
+              0.917
+            ],
+            "faster": 91,
+            "by_source": [
+              0.8815,
+              0.8775,
+              0.9012,
+              0.9028
+            ],
+            "by_order": [
+              0.8989,
+              0.8788
+            ]
+          },
+          "400_hist_0": {
+            "pairs": 48,
+            "median_ms": [
+              0.4365,
+              0.3895
+            ],
+            "paired_ratio_q25_q50_q75": [
+              0.8397,
+              0.8973,
+              0.9171
+            ],
+            "faster": 45,
+            "by_source": [
+              0.8819,
+              0.8547,
+              0.8936,
+              0.9043
+            ],
+            "by_order": [
+              0.9023,
+              0.8672
+            ]
+          },
+          "400_hist_1": {
+            "pairs": 48,
+            "median_ms": [
+              0.443,
+              0.3925
+            ],
+            "paired_ratio_q25_q50_q75": [
+              0.8758,
+              0.8923,
+              0.917
+            ],
+            "faster": 46,
+            "by_source": [
+              0.8815,
+              0.8849,
+              0.9124,
+              0.8985
+            ],
+            "by_order": [
+              0.8922,
+              0.8923
+            ]
+          },
+          "6400_hist_both": {
+            "pairs": 96,
+            "median_ms": [
+              0.586,
+              0.52
+            ],
+            "paired_ratio_q25_q50_q75": [
+              0.8699,
+              0.8893,
+              0.9177
+            ],
+            "faster": 85,
+            "by_source": [
+              0.8935,
+              0.8893,
+              0.8832,
+              0.8877
+            ],
+            "by_order": [
+              0.8811,
+              0.9058
+            ]
+          },
+          "6400_hist_0": {
+            "pairs": 48,
+            "median_ms": [
+              0.583,
+              0.5165
+            ],
+            "paired_ratio_q25_q50_q75": [
+              0.8668,
+              0.888,
+              0.9088
+            ],
+            "faster": 42,
+            "by_source": [
+              0.8929,
+              0.8708,
+              0.8978,
+              0.8861
+            ],
+            "by_order": [
+              0.8846,
+              0.894
+            ]
+          },
+          "6400_hist_1": {
+            "pairs": 48,
+            "median_ms": [
+              0.587,
+              0.5215
+            ],
+            "paired_ratio_q25_q50_q75": [
+              0.8748,
+              0.8902,
+              0.9212
+            ],
+            "faster": 43,
+            "by_source": [
+              0.8993,
+              0.9062,
+              0.8787,
+              0.8894
+            ],
+            "by_order": [
+              0.8801,
+              0.9144
+            ]
+          }
+        },
+        "input": "8b5c09ad0e81eadd86b60f631d355ecb8f0bda3cb800c365676a24c06d3610ba",
+        "receiver": "e4d0aa551ab2b7e83db3a8365da2a273ad435bbdc1e7057910cd2edab240bb09"
+      }
+    },
+    "clock": {
+      "simulated": true,
+      "receiver": "1ab0df50f5129d1c54ab354e78e34134467d04185f3d799dff4be035ede85d6e",
+      "negative": {
+        "pid": "stale clock",
+        "clip": "stale clock",
+        "last source ID": "repeated or reordered source",
+        "late clock": "source cadence",
+        "missing sample": "callback gaps=1, rejected=0",
+        "start timestamp": "stale clock",
+        "short receipt": "wrong clock length"
+      },
+      "seconds": 1800.0,
+      "id_count": 90000,
+      "detailed": 4096,
+      "tail_bytes": 1030912
+    },
+    "stored_map_test": {
+      "frames_skipped": 2,
+      "frames": 546,
+      "iso": 2510,
+      "base": 5091,
+      "extra": 42,
+      "scope": "Prior 50p MOV after codec and OEM compensation; three consecutive blocks; 48 same-colour offset controls. No coordinate data.",
+      "strata": 3,
+      "levels": {
+        "512": {
+          "sites": 23,
+          "best_shifted_control": 0,
+          "thresholds_per_third": [
+            23,
+            23,
+            23
+          ]
+        },
+        "1024": {
+          "sites": 10,
+          "best_shifted_control": 0,
+          "thresholds_per_third": [
+            10,
+            12,
+            12
+          ]
+        },
+        "1400": {
+          "sites": 7,
+          "best_shifted_control": 0,
+          "thresholds_per_third": [
+            7,
+            9,
+            8
+          ]
+        },
+        "2048": {
+          "sites": 3,
+          "best_shifted_control": 0,
+          "thresholds_per_third": [
+            3,
+            4,
+            4
+          ]
+        }
+      }
+    },
+    "past_clips": {
+      "pass_receipts": {
+        "24": {
+          "frames": 178,
+          "rate": 24,
+          "first": 246,
+          "last": 423,
+          "prefix": 178,
+          "not_detailed": 0,
+          "aggregate_continuous": true,
+          "full_detail": true,
+          "native_covered": 178,
+          "all_ids": true,
+          "moov_bytes": 3477,
+          "peak_us": 41684,
+          "iso": [
+            980,
+            1020
+          ],
+          "active": 178,
+          "high_iso_all": true,
+          "afc_human_bookends": true,
+          "seconds": 7.417
+        },
+        "25": {
+          "frames": 243,
+          "rate": 25,
+          "first": 303,
+          "last": 545,
+          "prefix": 243,
+          "not_detailed": 0,
+          "aggregate_continuous": true,
+          "full_detail": true,
+          "native_covered": 243,
+          "all_ids": true,
+          "moov_bytes": 4256,
+          "peak_us": 40017,
+          "iso": [
+            950,
+            2790
+          ],
+          "active": 243,
+          "high_iso_all": true,
+          "afc_human_bookends": true,
+          "seconds": 9.72
+        },
+        "30": {
+          "frames": 660,
+          "rate": 30,
+          "first": 303,
+          "last": 962,
+          "prefix": 660,
+          "not_detailed": 0,
+          "aggregate_continuous": true,
+          "full_detail": true,
+          "native_covered": 660,
+          "all_ids": true,
+          "moov_bytes": 9261,
+          "peak_us": 33350,
+          "iso": [
+            1890,
+            2020
+          ],
+          "active": 660,
+          "high_iso_all": true,
+          "afc_human_bookends": true,
+          "seconds": 22.0
+        },
+        "r-human": {
+          "frames": 1046,
+          "rate": 30,
+          "first": 418,
+          "last": 1463,
+          "prefix": 1024,
+          "not_detailed": 22,
+          "aggregate_continuous": true,
+          "full_detail": false,
+          "native_covered": 1024,
+          "all_ids": false,
+          "moov_bytes": 13894,
+          "peak_us": 33350,
+          "iso": [
+            1190,
+            1250
+          ],
+          "active": 1046,
+          "high_iso_all": true,
+          "afc_human_bookends": true,
+          "seconds": 34.867
+        },
+        "g3mf2": {
+          "frames": 654,
+          "rate": 50,
+          "first": 14092,
+          "last": 14745,
+          "prefix": 654,
+          "not_detailed": 0,
+          "aggregate_continuous": true,
+          "full_detail": true,
+          "native_covered": 654,
+          "all_ids": true,
+          "moov_bytes": 9189,
+          "peak_us": 20017,
+          "iso": [
+            320,
+            350
+          ],
+          "active": 0,
+          "high_iso_all": false,
+          "afc_human_bookends": false,
+          "seconds": 13.08
+        },
+        "g3stretch": {
+          "frames": 2309,
+          "rate": 50,
+          "first": 17815,
+          "last": 20123,
+          "prefix": 2309,
+          "not_detailed": 0,
+          "aggregate_continuous": true,
+          "full_detail": true,
+          "native_covered": 2309,
+          "all_ids": true,
+          "moov_bytes": 29049,
+          "peak_us": 20017,
+          "iso": [
+            280,
+            340
+          ],
+          "active": 0,
+          "high_iso_all": false,
+          "afc_human_bookends": false,
+          "seconds": 46.18
+        },
+        "g3afplain": {
+          "frames": 1157,
+          "rate": 50,
+          "first": 23901,
+          "last": 25057,
+          "prefix": 1157,
+          "not_detailed": 0,
+          "aggregate_continuous": true,
+          "full_detail": true,
+          "native_covered": 1157,
+          "all_ids": true,
+          "moov_bytes": 15225,
+          "peak_us": 20017,
+          "iso": [
+            330,
+            400
+          ],
+          "active": 0,
+          "high_iso_all": false,
+          "afc_human_bookends": false,
+          "seconds": 23.14
+        }
+      },
+      "refused": {
+        "g3aflong": "callback gaps=7, rejected=1",
+        "g3day": "callback gaps=34, rejected=1"
+      },
+      "negative": {
+        "short tail": "incomplete moov: recapture a longer tail",
+        "mdhd": "duration mismatch",
+        "mvhd": "movie cadence",
+        "stsc": "wrong chunk mapping",
+        "stsd": "wrong codec or raster",
+        "stsz": "sample holes",
+        "co64": "sample holes",
+        "stts": "time runs",
+        "minf": "bad atom size",
+        "trace order": "trace order",
+        "source cadence": "source cadence",
+        "callback gaps": "callback gaps=89691, rejected=0",
+        "wrong clip": "wrong clip receipt",
+        "incomplete filter": "incomplete filter",
+        "single matched": "need a single matched quality report",
+        "discontinuous aggregate": "discontinuous aggregate"
+      },
+      "synthetic_30min_50p_moov": 1080244
+    }
+  },
+  "auto6": {
+    "accepted_on_camera": false,
+    "scene": {
+      "source": "Two still scenes with applied shifts; diagnostic only",
+      "results": {
+        "0_stationary": {
+          "rc": 0,
+          "estimate": [
+            "pose 1 -0.00099 -1.02205 tiles=9",
+            "pose 2 1.02560 -0.00040 tiles=9",
+            "pose 3 1.03123 -1.02857 tiles=9",
+            "pose 4 0.50625 -0.50542 tiles=9",
+            "pose 5 0.51379 -1.55994 tiles=9",
+            "PASS optical check"
+          ],
+          "error": "",
+          "max_error_px": 0.06151
+        },
+        "0_red": {
+          "rc": 1,
+          "estimate": [
+            "pose 1 -0.00099 -1.02205 tiles=9",
+            "pose 2 1.02560 -0.00040 tiles=9",
+            "pose 3 1.03123 -1.02857 tiles=9",
+            "pose 4 0.50625 -0.50542 tiles=9",
+            "pose 5 0.51379 -1.55994 tiles=9"
+          ],
+          "error": "conversion rejected: insufficient exposure, colour consistency or local stability"
+        },
+        "0_blue": {
+          "rc": 1,
+          "estimate": [
+            "pose 1 -0.00099 -1.02205 tiles=9",
+            "pose 2 1.02560 -0.00040 tiles=9",
+            "pose 3 1.03123 -1.02857 tiles=9",
+            "pose 4 0.50625 -0.50542 tiles=9",
+            "pose 5 0.51379 -1.55994 tiles=9"
+          ],
+          "error": "conversion rejected: insufficient exposure, colour consistency or local stability"
+        },
+        "0_all": {
+          "rc": 1,
+          "estimate": [
+            "pose 1 -0.00099 -1.02205 tiles=9",
+            "pose 2 1.02560 -0.00040 tiles=9",
+            "pose 3 1.03123 -1.02857 tiles=9",
+            "pose 4 0.50625 -0.50542 tiles=9",
+            "pose 5 0.51379 -1.55994 tiles=9"
+          ],
+          "error": "conversion rejected: insufficient exposure, colour consistency or local stability"
+        },
+        "0_small": {
+          "rc": 1,
+          "estimate": [
+            "pose 1 -0.00099 -1.02205 tiles=9",
+            "pose 2 1.02560 -0.00040 tiles=9",
+            "pose 3 1.03123 -1.02857 tiles=9",
+            "pose 4 0.50625 -0.50542 tiles=9",
+            "pose 5 0.51379 -1.55994 tiles=9"
+          ],
+          "error": "conversion rejected: insufficient exposure, colour consistency or local stability"
+        },
+        "0_speck": {
+          "rc": 0,
+          "estimate": [
+            "pose 1 -0.00099 -1.02205 tiles=9",
+            "pose 2 1.02560 -0.00040 tiles=9",
+            "pose 3 1.03123 -1.02857 tiles=9",
+            "pose 4 0.50625 -0.50542 tiles=9",
+            "pose 5 0.51379 -1.55994 tiles=9",
+            "PASS optical check"
+          ],
+          "error": "",
+          "max_error_px": 0.06151
+        },
+        "1_stationary": {
+          "rc": 0,
+          "estimate": [
+            "pose 1 -0.00114 -1.01934 tiles=9",
+            "pose 2 -1.02506 0.00076 tiles=9",
+            "pose 3 -1.03291 -1.02758 tiles=9",
+            "pose 4 -0.50628 -0.50287 tiles=9",
+            "pose 5 -0.51473 -1.56041 tiles=9",
+            "PASS optical check"
+          ],
+          "error": "",
+          "max_error_px": 0.06218
+        }
+      },
+      "binary": "29fee9ca468050c942f66093c2ac32ebb53cd3b2730bde0fd4a8c7648f3d8cb3"
+    },
+    "build": {
+      "reader": "f36cd8996e79d07b2cd222f5d67b6720e98d68040b1febfc42ed23c513d93a3d",
+      "camera_tested": false,
+      "versions": {
+        "host": {
+          "size": 56472,
+          "sha256": "29fee9ca468050c942f66093c2ac32ebb53cd3b2730bde0fd4a8c7648f3d8cb3"
+        },
+        "aarch64": {
+          "size": 59696,
+          "sha256": "7566978175baa4e3c56a444ec4089b18662f1e48e3dabe9321e506d0667e761d"
+        }
+      }
+    },
+    "zip_sha256": "71cb4ec9402a4ff3428bdb2741fd0740cac63bc5705bbc0195bb448dc7429a3d",
+    "verified": {
+      "rawpy": "0.27.1",
+      "geometry": [
+        23310,
+        17482
+      ],
+      "decoded": 407505420,
+      "green_vs_truth": 203752710,
+      "rule": "Synthetic known shifts, matched CFA sites. Not real optical resolution.",
+      "metrics": {
+        "R": {
+          "split_cfa_cubic_rmse": 1940.223,
+          "six_rmse": 678.712
+        },
+        "G": {
+          "split_cfa_cubic_rmse": 1626.628,
+          "six_rmse": 0.0
+        },
+        "B": {
+          "split_cfa_cubic_rmse": 1939.903,
+          "six_rmse": 888.09
+        },
+        "G_half": {
+          "split_cfa_cubic_rmse": 1638.288,
+          "six_rmse": 0.0
+        }
+      }
+    },
+    "native": {
+      "scope": "Host executable only, synthetic data with the source TIFF layout. Not a mechanical shift test.",
+      "checks": {
+        "real duplicate": {
+          "rc": 1,
+          "elapsed_s": 1.7754,
+          "message": "conversion rejected: reused input"
+        },
+        "swapped": {
+          "rc": 1,
+          "elapsed_s": 0.0313,
+          "message": "conversion rejected: ambiguous, moving or off-grid"
+        },
+        "forward full": {
+          "rc": 0,
+          "elapsed_s": 1.376,
+          "message": [
+            "pose 1 0.00073 -1.00425 tiles=9",
+            "pose 2 1.00542 0.00029 tiles=9",
+            "pose 3 1.00747 -1.00815 tiles=9",
+            "pose 4 0.50131 -0.50082 tiles=9",
+            "pose 5 0.50708 -1.51399 tiles=9",
+            "PASS 23310x17482 GRBG"
+          ]
+        },
+        "existing": {
+          "rc": 1,
+          "elapsed_s": 0.006,
+          "message": "conversion rejected: output already exists or inaccessible"
+        },
+        "local motion": {
+          "rc": 1,
+          "elapsed_s": 0.5265,
+          "message": "conversion rejected: insufficient exposure, colour consistency or local stability"
+        },
+        "short write": {
+          "rc": 1,
+          "elapsed_s": 0.0039,
+          "message": "conversion rejected: invalid payload bounds"
+        },
+        "negative X check": {
+          "rc": 0,
+          "elapsed_s": 0.621,
+          "message": [
+            "pose 1 0.00073 -1.00425 tiles=9",
+            "pose 2 -1.00522 -0.00010 tiles=9",
+            "pose 3 -1.01119 -1.00975 tiles=9",
+            "pose 4 -0.50157 -0.50136 tiles=9",
+            "pose 5 -0.50420 -1.51547 tiles=9",
+            "PASS optical check"
+          ]
+        },
+        "source replaced during merge": {
+          "rc": 1
+        },
+        "reverse full": {
+          "rc": 0,
+          "elapsed_s": 1.361,
+          "message": [
+            "pose 1 0.00073 -1.00425 tiles=9",
+            "pose 2 -1.00522 -0.00010 tiles=9",
+            "pose 3 -1.01119 -1.00975 tiles=9",
+            "pose 4 -0.50157 -0.50136 tiles=9",
+            "pose 5 -0.50420 -1.51547 tiles=9",
+            "PASS 23310x17482 GRBG"
+          ]
+        }
+      },
+      "binary": "29fee9ca468050c942f66093c2ac32ebb53cd3b2730bde0fd4a8c7648f3d8cb3",
+      "pixels_identical": 407505420,
+      "negative_green": 203752710
+    },
+    "group": {
+      "arrival_disorder": "sorted then optical check",
+      "only five": "need exactly six new camera RAWs",
+      "partial scan": "unsettled or changed media",
+      "unrelated": "numbering gap",
+      "hard link": "missing data or duplicate input",
+      "7th file at publication": "capture group changed before publication",
+      "full_output": 815011528,
+      "altered old file": "existing images changed",
+      "changed directory": "unsettled or changed media"
+    }
+  },
+  "playback": {
+    "scope": "On-disk MOV samples, mock decoder, real C scheduling. Not camera display performance.",
+    "original": "prefetched 6 after_seek 6",
+    "overlap": {
+      "hash": "1423f84e1d3169a9bdf25db11a0af2c00dfa7a03a167ecf46d73c0162c801fa0",
+      "seek": "prefetched 6 after_seek 1",
+      "address,undefined": "address,undefined PASS byte comparisons=622 incl. EOF, pause/resume, allocation/map fallback, decode/sync failures",
+      "thread": "thread PASS byte comparisons=622 incl. EOF, pause/resume, allocation/map fallback, decode/sync failures"
+    },
+    "overlap-guard": {
+      "hash": "33cc142b0c94c31f83b044732d738b51ac38b18eafaf97257425ba64b46cf5f3",
+      "seek": "prefetched 6 after_seek 1",
+      "address,undefined": "address,undefined PASS byte comparisons=622 incl. EOF, pause/resume, allocation/map fallback, decode/sync failures"
+    }
+  },
+  "sites": {
+    "scope": "Postcodec residual estimates and injected spikes. No live measurements.",
+    "prior_study": {
+      "dark": {
+        "n": 546,
+        "iso": 2510,
+        "affected": 14,
+        "affected_bright": 8,
+        "above_2048": [
+          339,
+          1797
+        ],
+        "above_1024": [
+          1921,
+          4349
+        ],
+        "original_events": 2048,
+        "shadow_independent": 8419,
+        "changes": 6371
+      },
+      "g3mf2": {
+        "n": 60,
+        "iso": 350,
+        "affected": 14,
+        "affected_bright": 0,
+        "above_2048": [
+          0,
+          0
+        ],
+        "above_1024": [
+          0,
+          0
+        ],
+        "original_events": 0,
+        "shadow_independent": 0,
+        "changes": 0
+      },
+      "g3stretch": {
+        "n": 60,
+        "iso": 280,
+        "affected": 14,
+        "affected_bright": 0,
+        "above_2048": [
+          0,
+          0
+        ],
+        "above_1024": [
+          0,
+          0
+        ],
+        "original_events": 0,
+        "shadow_independent": 0,
+        "changes": 0
+      },
+      "g3afplain": {
+        "n": 60,
+        "iso": 340,
+        "affected": 14,
+        "affected_bright": 0,
+        "above_2048": [
+          0,
+          0
+        ],
+        "above_1024": [
+          0,
+          0
+        ],
+        "original_events": 0,
+        "shadow_independent": 0,
+        "changes": 0
+      }
+    },
+    "g50_test": {
+      "simulated_impulses": 88,
+      "progressive": "83856c40ab86176c974d9f2d755cc219cbd42f9e61e081cb803faa5b64d8f4e4",
+      "replayed_frames": 546,
+      "receiver": "7dcce8150e60a023a00c688e806b92db15d56620d1d1086af31fb8dd90923344",
+      "assumption": "Direct site gap vs original neighbours after decoding; not pre-encode proof. Isolated lights may be indistinguishable from a spike.",
+      "before": {
+        "512": 23,
+        "1024": 10,
+        "2048": 3
+      },
+      "original": {
+        "512": 19,
+        "1024": 6,
+        "2048": 0
+      },
+      "independent": {
+        "512": 17,
+        "1024": 3,
+        "2048": 0
+      },
+      "plus_shadow": {
+        "512": 7,
+        "1024": 0,
+        "2048": 0
+      }
+    },
+    "stability": {
+      "j24map": {
+        "no_new_pass": {
+          "bright_p95": 2694.5,
+          "t_p95": 1109.3,
+          "t_p99": 1690.3,
+          "jumps_over_1024": 26,
+          "changes": 0
+        },
+        "strong": {
+          "bright_p95": 1862.1,
+          "t_p95": 1708.3,
+          "t_p99": 2044.4,
+          "jumps_over_1024": 45,
+          "changes": 48
+        },
+        "hard": {
+          "bright_p95": 994.1,
+          "t_p95": 1075.4,
+          "t_p99": 1217.2,
+          "jumps_over_1024": 24,
+          "changes": 180
+        },
+        "soft": {
+          "bright_p95": 698.7,
+          "t_p95": 608.3,
+          "t_p99": 749.4,
+          "jumps_over_1024": 0,
+          "changes": 263
+        }
+      },
+      "j25map": {
+        "no_new_pass": {
+          "bright_p95": 2277.1,
+          "t_p95": 1160.9,
+          "t_p99": 3883.3,
+          "jumps_over_1024": 27,
+          "changes": 0
+        },
+        "strong": {
+          "bright_p95": 1791.4,
+          "t_p95": 1289.6,
+          "t_p99": 1992.7,
+          "jumps_over_1024": 30,
+          "changes": 27
+        },
+        "hard": {
+          "bright_p95": 1018.1,
+          "t_p95": 1022.1,
+          "t_p99": 1141.1,
+          "jumps_over_1024": 18,
+          "changes": 163
+        },
+        "soft": {
+          "bright_p95": 677.1,
+          "t_p95": 649.6,
+          "t_p99": 743.1,
+          "jumps_over_1024": 1,
+          "changes": 238
+        }
+      },
+      "j30map": {
+        "no_new_pass": {
+          "bright_p95": 2166.2,
+          "t_p95": 1033.4,
+          "t_p99": 3609.7,
+          "jumps_over_1024": 20,
+          "changes": 0
+        },
+        "strong": {
+          "bright_p95": 1864.6,
+          "t_p95": 973.4,
+          "t_p99": 1704.0,
+          "jumps_over_1024": 15,
+          "changes": 22
+        },
+        "hard": {
+          "bright_p95": 1054.0,
+          "t_p95": 1057.2,
+          "t_p99": 1417.2,
+          "jumps_over_1024": 29,
+          "changes": 150
+        },
+        "soft": {
+          "bright_p95": 721.1,
+          "t_p95": 692.4,
+          "t_p99": 896.0,
+          "jumps_over_1024": 2,
+          "changes": 248
+        }
+      },
+      "j30oem": {
+        "no_new_pass": {
+          "bright_p95": 5429.7,
+          "t_p95": 1084.3,
+          "t_p99": 1415.5,
+          "jumps_over_1024": 26,
+          "changes": 0
+        },
+        "strong": {
+          "bright_p95": 1792.0,
+          "t_p95": 1236.3,
+          "t_p99": 1943.7,
+          "jumps_over_1024": 26,
+          "changes": 104
+        },
+        "hard": {
+          "bright_p95": 1005.1,
+          "t_p95": 1048.0,
+          "t_p99": 1244.2,
+          "jumps_over_1024": 21,
+          "changes": 240
+        },
+        "soft": {
+          "bright_p95": 726.2,
+          "t_p95": 659.6,
+          "t_p99": 773.2,
+          "jumps_over_1024": 0,
+          "changes": 316
+        }
+      },
+      "g3afplain": {
+        "no_new_pass": {
+          "bright_p95": 425.4,
+          "t_p95": 234.2,
+          "t_p99": 429.0,
+          "jumps_over_1024": 0,
+          "changes": 0
+        },
+        "strong": {
+          "bright_p95": 425.4,
+          "t_p95": 234.2,
+          "t_p99": 429.0,
+          "jumps_over_1024": 0,
+          "changes": 0
+        },
+        "hard": {
+          "bright_p95": 425.4,
+          "t_p95": 234.2,
+          "t_p99": 429.0,
+          "jumps_over_1024": 0,
+          "changes": 0
+        },
+        "soft": {
+          "bright_p95": 425.4,
+          "t_p95": 234.2,
+          "t_p99": 429.0,
+          "jumps_over_1024": 0,
+          "changes": 0
+        }
+      },
+      "dark": {
+        "no_new_pass": {
+          "bright_p95": 3465.9,
+          "t_p95": 284.0,
+          "t_p99": 436.2,
+          "jumps_over_1024": 2,
+          "changes": 0
+        },
+        "strong": {
+          "bright_p95": 1850.0,
+          "t_p95": 285.0,
+          "t_p99": 2063.2,
+          "jumps_over_1024": 774,
+          "changes": 3506
+        },
+        "hard": {
+          "bright_p95": 978.0,
+          "t_p95": 272.0,
+          "t_p99": 1047.0,
+          "jumps_over_1024": 337,
+          "changes": 8419
+        },
+        "soft": {
+          "bright_p95": 631.0,
+          "t_p95": 167.0,
+          "t_p99": 246.0,
+          "jumps_over_1024": 0,
+          "changes": 15761
+        }
+      }
+    },
+    "tests": {
+      "24/source/address,undefined": "6 entire rasters / 29080 mapped sites each / 28483 repairs: bit-exact before and after dependent refresh",
+      "24/source/thread": "6 entire rasters / 29080 mapped sites each / 28483 repairs: bit-exact before and after dependent refresh",
+      "24/plus-shadow/address,undefined": "6 entire rasters / 29080 mapped sites each / 28483 repairs: bit-exact before and after dependent refresh",
+      "24/plus-shadow/thread": "6 entire rasters / 29080 mapped sites each / 28483 repairs: bit-exact before and after dependent refresh",
+      "25/source/address,undefined": "6 entire rasters / 29080 mapped sites each / 28483 repairs: bit-exact before and after dependent refresh",
+      "25/source/thread": "6 entire rasters / 29080 mapped sites each / 28483 repairs: bit-exact before and after dependent refresh",
+      "25/plus-shadow/address,undefined": "6 entire rasters / 29080 mapped sites each / 28483 repairs: bit-exact before and after dependent refresh",
+      "25/plus-shadow/thread": "6 entire rasters / 29080 mapped sites each / 28483 repairs: bit-exact before and after dependent refresh",
+      "30/source/address,undefined": "22 impulse checks",
+      "30/plus-shadow/address,undefined": "22 impulse checks"
+    },
+    "progressive": {
+      "24/progressive/address,undefined": "6 entire rasters / 29080 mapped sites each / 28483 repairs: bit-exact before and after dependent refresh",
+      "24/progressive/thread": "6 entire rasters / 29080 mapped sites each / 28483 repairs: bit-exact before and after dependent refresh",
+      "25/progressive/address,undefined": "6 entire rasters / 29080 mapped sites each / 28483 repairs: bit-exact before and after dependent refresh",
+      "25/progressive/thread": "6 entire rasters / 29080 mapped sites each / 28483 repairs: bit-exact before and after dependent refresh",
+      "30/progressive/address,undefined": "22 impulse checks"
+    },
+    "builds": [
+      {
+        "parent": "649fcb9153d9c2ef19926a83014ae6f3e59d0cc86797e42818506070646df4de",
+        "source": "f92273fa172836d2b4ee25cb74f25ecf01cf7614651cbd452b9c38b8ae55699f",
+        "product": "902edc806d3d24a1fcc7095c980caaf75a89a7dcd4c708a656238289c1f4cfae",
+        "imports": [
+          "unsetenv"
+        ],
+        "parent_z6": "2ff38f680b629547134b24be780e80564300e47b2c248f6bf6937aab033dc92e",
+        "installed": false,
+        "rate": 24,
+        "lower_shadow_only": false
+      },
+      {
+        "parent": "649fcb9153d9c2ef19926a83014ae6f3e59d0cc86797e42818506070646df4de",
+        "source": "039bcb754e689ec8148b98a75f09a390b9ccbed3f000a2b87d5c408bf5c0be75",
+        "product": "2be38005d2151e7094a6edf53fdbaa470b32b0f00944cf7d72f7278e6f6a9bdd",
+        "imports": [
+          "ferror",
+          "unsetenv"
+        ],
+        "parent_z6": "2ff38f680b629547134b24be780e80564300e47b2c248f6bf6937aab033dc92e",
+        "installed": false,
+        "rate": 24,
+        "lower_shadow_only": true
+      },
+      {
+        "parent": "c3dd6e22e2a5f49036cdbf1c442fff3bddd38fa2d72bc2e836e35a66a2694587",
+        "source": "ba53bdcaffd74535d4dfc17df4355b665b3f7762a299c4f18abf7b802e1ad5fa",
+        "product": "45e128f9e633c5f7af647054acb050e5b96cc979d4bc9e4ed0d6e76182b98722",
+        "imports": [
+          "unsetenv"
+        ],
+        "parent_z6": "d77675c4e1b1ed0e061e87320b1fcac63640b2569e63c97d232c45dd49d3fc7f",
+        "installed": false,
+        "rate": 25,
+        "lower_shadow_only": false
+      },
+      {
+        "parent": "c3dd6e22e2a5f49036cdbf1c442fff3bddd38fa2d72bc2e836e35a66a2694587",
+        "source": "f08add486b9e6ef5f2eff7119ed929a187530e55bb2ea32311a056078373a1ab",
+        "product": "9fe85bbb866b0d40302321d87a1d45b0a5f0b98f45b96efac9796784d7544500",
+        "imports": [
+          "ferror",
+          "unsetenv"
+        ],
+        "parent_z6": "d77675c4e1b1ed0e061e87320b1fcac63640b2569e63c97d232c45dd49d3fc7f",
+        "installed": false,
+        "rate": 25,
+        "lower_shadow_only": true
+      },
+      {
+        "parent": "819c934869b9ab7a8fc707499963f8d546eed09de0afe4ac06be1393625a2821",
+        "source": "f6dc74536d14d16d1df18652fd291b44b556cccfadee5f8b2461f3811887a1ae",
+        "product": "944cad4a6072efc1ac271c5b4c0e5bcfa1f3d3467562eb5f3a77c39f62313c25",
+        "imports": [
+          "ferror",
+          "unsetenv"
+        ],
+        "parent_z6": "7e2e601ede5f8da6c1d4eeb3bd6cdc120203c454691cb04d203cc60b2e33294f",
+        "installed": false,
+        "rate": 30,
+        "lower_shadow_only": false
+      },
+      {
+        "parent": "819c934869b9ab7a8fc707499963f8d546eed09de0afe4ac06be1393625a2821",
+        "source": "24ed739761c4f701ad1d70dbe502563a5bc8d0f5124023a87d38ccd49e004e67",
+        "product": "8ca522dec1ccdcb876f8ebe7feefb952aa1bbfd4c15eef6e3c4724401cd5628e",
+        "imports": [
+          "ferror",
+          "unsetenv"
+        ],
+        "parent_z6": "7e2e601ede5f8da6c1d4eeb3bd6cdc120203c454691cb04d203cc60b2e33294f",
+        "installed": false,
+        "rate": 30,
+        "lower_shadow_only": true
+      },
+      {
+        "parent": "649fcb9153d9c2ef19926a83014ae6f3e59d0cc86797e42818506070646df4de",
+        "source": "039bcb754e689ec8148b98a75f09a390b9ccbed3f000a2b87d5c408bf5c0be75",
+        "product": "21b94fc0935e96fdd7e194ceb4f55fbaa28e7b01af1a19d5e6fec9757c46ef81",
+        "imports": [
+          "ferror",
+          "unsetenv"
+        ],
+        "parent_z6": "2ff38f680b629547134b24be780e80564300e47b2c248f6bf6937aab033dc92e",
+        "installed": false,
+        "rate": 24,
+        "lower_shadow_only": true,
+        "progressive": true
+      },
+      {
+        "parent": "c3dd6e22e2a5f49036cdbf1c442fff3bddd38fa2d72bc2e836e35a66a2694587",
+        "source": "f08add486b9e6ef5f2eff7119ed929a187530e55bb2ea32311a056078373a1ab",
+        "product": "525d9abca8285a2e81965a2498755f591ae479c5755c8eee6ad4ad3c02e2cae4",
+        "imports": [
+          "ferror",
+          "unsetenv"
+        ],
+        "parent_z6": "d77675c4e1b1ed0e061e87320b1fcac63640b2569e63c97d232c45dd49d3fc7f",
+        "installed": false,
+        "rate": 25,
+        "lower_shadow_only": true,
+        "progressive": true
+      },
+      {
+        "parent": "819c934869b9ab7a8fc707499963f8d546eed09de0afe4ac06be1393625a2821",
+        "source": "24ed739761c4f701ad1d70dbe502563a5bc8d0f5124023a87d38ccd49e004e67",
+        "product": "230825cb9b92dcd02ee89d6d45acf2d9b584d7e75f03d3bc901ac7be3a09920c",
+        "imports": [
+          "ferror",
+          "unsetenv"
+        ],
+        "parent_z6": "7e2e601ede5f8da6c1d4eeb3bd6cdc120203c454691cb04d203cc60b2e33294f",
+        "installed": false,
+        "rate": 30,
+        "lower_shadow_only": true,
+        "progressive": true
+      }
+    ],
+    "residuals": {
+      "scope": "10 post-encode frames per take. Eligibility estimates only; no thermal or highlight inference.",
+      "clips": {
+        "j24map": {
+          "fps": 24,
+          "iso": 12672,
+          "frames": 10,
+          "extra": {
+            "sites": 42,
+            "unknown_or_weak": 22,
+            "gate2048": 0,
+            "independent2048": 48,
+            "guarded1024": 180,
+            "still_independent": 3,
+            "still_plus_shadow": 16,
+            "stable_512_remaining": 0
+          },
+          "oem": {
+            "sites": 5091,
+            "unknown_or_weak": 94,
+            "gate2048": 8,
+            "independent2048": 92,
+            "guarded1024": 92,
+            "still_independent": 6,
+            "still_plus_shadow": 6,
+            "stable_512_remaining": 80
+          },
+          "affected_blue": {
+            "sites": 14,
+            "unknown_or_weak": 12,
+            "gate2048": 0,
+            "independent2048": 48,
+            "guarded1024": 108,
+            "still_independent": 3,
+            "still_plus_shadow": 11,
+            "stable_512_remaining": 0
+          }
+        },
+        "j25map": {
+          "fps": 25,
+          "iso": 12672,
+          "frames": 10,
+          "extra": {
+            "sites": 42,
+            "unknown_or_weak": 17,
+            "gate2048": 2,
+            "independent2048": 27,
+            "guarded1024": 163,
+            "still_independent": 0,
+            "still_plus_shadow": 14,
+            "stable_512_remaining": 0
+          },
+          "oem": {
+            "sites": 5091,
+            "unknown_or_weak": 89,
+            "gate2048": 5,
+            "independent2048": 96,
+            "guarded1024": 96,
+            "still_independent": 7,
+            "still_plus_shadow": 7,
+            "stable_512_remaining": 80
+          },
+          "affected_blue": {
+            "sites": 14,
+            "unknown_or_weak": 10,
+            "gate2048": 1,
+            "independent2048": 26,
+            "guarded1024": 101,
+            "still_independent": 0,
+            "still_plus_shadow": 9,
+            "stable_512_remaining": 0
+          }
+        },
+        "j30map": {
+          "fps": 30,
+          "iso": 12672,
+          "frames": 10,
+          "extra": {
+            "sites": 42,
+            "unknown_or_weak": 20,
+            "gate2048": 2,
+            "independent2048": 22,
+            "guarded1024": 150,
+            "still_independent": 2,
+            "still_plus_shadow": 11,
+            "stable_512_remaining": 0
+          },
+          "oem": {
+            "sites": 5091,
+            "unknown_or_weak": 84,
+            "gate2048": 1,
+            "independent2048": 80,
+            "guarded1024": 80,
+            "still_independent": 5,
+            "still_plus_shadow": 5,
+            "stable_512_remaining": 75
+          },
+          "affected_blue": {
+            "sites": 14,
+            "unknown_or_weak": 12,
+            "gate2048": 1,
+            "independent2048": 21,
+            "guarded1024": 99,
+            "still_independent": 2,
+            "still_plus_shadow": 10,
+            "stable_512_remaining": 0
+          }
+        },
+        "j30oem": {
+          "fps": 30,
+          "iso": 12672,
+          "frames": 10,
+          "extra": {
+            "sites": 42,
+            "unknown_or_weak": 26,
+            "gate2048": 86,
+            "independent2048": 104,
+            "guarded1024": 240,
+            "still_independent": 9,
+            "still_plus_shadow": 20,
+            "stable_512_remaining": 0
+          },
+          "oem": {
+            "sites": 5091,
+            "unknown_or_weak": 84,
+            "gate2048": 3,
+            "independent2048": 84,
+            "guarded1024": 84,
+            "still_independent": 7,
+            "still_plus_shadow": 7,
+            "stable_512_remaining": 75
+          },
+          "affected_blue": {
+            "sites": 14,
+            "unknown_or_weak": 13,
+            "gate2048": 20,
+            "independent2048": 38,
+            "guarded1024": 120,
+            "still_independent": 3,
+            "still_plus_shadow": 11,
+            "stable_512_remaining": 0
+          }
+        },
+        "g3afplain": {
+          "fps": 50,
+          "iso": 340,
+          "frames": 10,
+          "extra": {
+            "sites": 42,
+            "unknown_or_weak": 1,
+            "gate2048": 0,
+            "independent2048": 0,
+            "guarded1024": 0,
+            "still_independent": 0,
+            "still_plus_shadow": 0,
+            "stable_512_remaining": 1
+          },
+          "oem": {
+            "sites": 5091,
+            "unknown_or_weak": 5,
+            "gate2048": 0,
+            "independent2048": 0,
+            "guarded1024": 0,
+            "still_independent": 0,
+            "still_plus_shadow": 0,
+            "stable_512_remaining": 5
+          },
+          "affected_blue": {
+            "sites": 14,
+            "unknown_or_weak": 0,
+            "gate2048": 0,
+            "independent2048": 0,
+            "guarded1024": 0,
+            "still_independent": 0,
+            "still_plus_shadow": 0,
+            "stable_512_remaining": 0
+          }
+        }
+      }
+    }
+  },
+  "false_colour": {
+    "pairs": {
+      "vertical": {
+        "samples_changed": 0,
+        "edge": {
+          "Chf": 118.139,
+          "Yhf": 62.571,
+          "Cjump": 228.222,
+          "Yjump": 107.863,
+          "tileChf": [
+            92.991,
+            138.552,
+            112.608,
+            107.848,
+            164.538,
+            128.525,
+            97.789,
+            120.39,
+            76.203
+          ]
+        },
+        "linear": {
+          "Chf": 111.882,
+          "Yhf": 56.341,
+          "Cjump": 220.532,
+          "Yjump": 99.367,
+          "tileChf": [
+            88.139,
+            129.933,
+            106.662,
+            102.356,
+            155.844,
+            121.914,
+            92.875,
+            114.416,
+            72.707
+          ]
+        }
+      },
+      "original_G": {
+        "samples_changed": 61395,
+        "edge": {
+          "Chf": 121.162,
+          "Yhf": 65.479,
+          "Cjump": 230.771,
+          "Yjump": 110.673,
+          "tileChf": [
+            95.414,
+            142.446,
+            115.49,
+            110.291,
+            169.056,
+            131.458,
+            100.235,
+            123.403,
+            78.038
+          ]
+        },
+        "linear": {
+          "Chf": 114.84,
+          "Yhf": 59.335,
+          "Cjump": 222.97,
+          "Yjump": 102.131,
+          "tileChf": [
+            90.478,
+            133.759,
+            109.519,
+            104.787,
+            160.198,
+            124.856,
+            95.26,
+            117.32,
+            74.503
+          ]
+        }
+      },
+      "guarded_G": {
+        "samples_changed": 23941,
+        "edge": {
+          "Chf": 116.547,
+          "Yhf": 61.056,
+          "Cjump": 226.108,
+          "Yjump": 105.587,
+          "tileChf": [
+            91.811,
+            136.388,
+            111.146,
+            106.424,
+            162.245,
+            126.822,
+            96.504,
+            118.836,
+            75.479
+          ]
+        },
+        "linear": {
+          "Chf": 111.06,
+          "Yhf": 55.534,
+          "Cjump": 219.607,
+          "Yjump": 98.326,
+          "tileChf": [
+            87.524,
+            128.85,
+            105.912,
+            101.578,
+            154.664,
+            121.041,
+            92.204,
+            113.601,
+            72.33
+          ]
+        }
+      },
+      "paired_GB": {
+        "samples_changed": 59166,
+        "edge": {
+          "Chf": 116.378,
+          "Yhf": 61.132,
+          "Cjump": 226.15,
+          "Yjump": 105.719,
+          "tileChf": [
+            91.7,
+            136.154,
+            110.969,
+            106.278,
+            161.991,
+            126.651,
+            96.361,
+            118.675,
+            75.419
+          ]
+        },
+        "linear": {
+          "Chf": 110.855,
+          "Yhf": 55.622,
+          "Cjump": 219.637,
+          "Yjump": 98.47,
+          "tileChf": [
+            87.383,
+            128.571,
+            105.694,
+            101.4,
+            154.366,
+            120.837,
+            92.032,
+            113.403,
+            72.252
+          ]
+        }
+      },
+      "coherent_GB": {
+        "samples_changed": 0,
+        "edge": {
+          "Chf": 118.139,
+          "Yhf": 62.571,
+          "Cjump": 228.222,
+          "Yjump": 107.863,
+          "tileChf": [
+            92.991,
+            138.552,
+            112.608,
+            107.848,
+            164.538,
+            128.525,
+            97.789,
+            120.39,
+            76.203
+          ]
+        },
+        "linear": {
+          "Chf": 111.882,
+          "Yhf": 56.341,
+          "Cjump": 220.532,
+          "Yjump": 99.367,
+          "tileChf": [
+            88.139,
+            129.933,
+            106.662,
+            102.356,
+            155.844,
+            121.914,
+            92.875,
+            114.416,
+            72.707
+          ]
+        }
+      }
+    },
+    "synthetic": {
+      "original_G": {
+        "grey": {
+          "C": {
+            "n": 80,
+            "min_med_max": [
+              0.9154,
+              1.072,
+              1.2535
+            ],
+            "worse": 54,
+            "better": 8
+          },
+          "Y": {
+            "n": 80,
+            "min_med_max": [
+              0.1996,
+              0.6602,
+              1.1307
+            ],
+            "worse": 2,
+            "better": 62
+          },
+          "temporal": {
+            "n": 80,
+            "min_med_max": [
+              0.9153,
+              1.0347,
+              1.2501
+            ],
+            "worse": 49,
+            "better": 10
+          }
+        },
+        "colour": {
+          "C": {
+            "n": 80,
+            "min_med_max": [
+              0.7061,
+              0.9112,
+              1.0338
+            ],
+            "worse": 2,
+            "better": 61
+          },
+          "Y": {
+            "n": 80,
+            "min_med_max": [
+              0.651,
+              0.9666,
+              1.2521
+            ],
+            "worse": 15,
+            "better": 48
+          },
+          "temporal": {
+            "n": 80,
+            "min_med_max": [
+              0.6865,
+              0.9079,
+              1.024
+            ],
+            "worse": 2,
+            "better": 61
+          }
+        }
+      },
+      "guarded_G": {
+        "grey": {
+          "C": {
+            "n": 80,
+            "min_med_max": [
+              0.9998,
+              1.0,
+              1.2434
+            ],
+            "worse": 20,
+            "better": 0
+          },
+          "Y": {
+            "n": 80,
+            "min_med_max": [
+              0.2052,
+              1.0,
+              1.0
+            ],
+            "worse": 0,
+            "better": 20
+          },
+          "temporal": {
+            "n": 80,
+            "min_med_max": [
+              0.9279,
+              1.0,
+              1.2432
+            ],
+            "worse": 17,
+            "better": 1
+          }
+        },
+        "colour": {
+          "C": {
+            "n": 80,
+            "min_med_max": [
+              0.7097,
+              1.0,
+              1.0
+            ],
+            "worse": 0,
+            "better": 20
+          },
+          "Y": {
+            "n": 80,
+            "min_med_max": [
+              0.5004,
+              1.0,
+              1.0
+            ],
+            "worse": 0,
+            "better": 20
+          },
+          "temporal": {
+            "n": 80,
+            "min_med_max": [
+              0.6909,
+              1.0,
+              1.0001
+            ],
+            "worse": 0,
+            "better": 20
+          }
+        }
+      },
+      "paired_GB": {
+        "grey": {
+          "C": {
+            "n": 80,
+            "min_med_max": [
+              0.4709,
+              1.0,
+              1.0
+            ],
+            "worse": 0,
+            "better": 20
+          },
+          "Y": {
+            "n": 80,
+            "min_med_max": [
+              0.1261,
+              1.0,
+              1.0
+            ],
+            "worse": 0,
+            "better": 20
+          },
+          "temporal": {
+            "n": 80,
+            "min_med_max": [
+              0.4374,
+              1.0,
+              1.0
+            ],
+            "worse": 0,
+            "better": 20
+          }
+        },
+        "colour": {
+          "C": {
+            "n": 80,
+            "min_med_max": [
+              0.8987,
+              1.0,
+              1.0454
+            ],
+            "worse": 6,
+            "better": 9
+          },
+          "Y": {
+            "n": 80,
+            "min_med_max": [
+              0.5131,
+              1.0,
+              1.086
+            ],
+            "worse": 3,
+            "better": 15
+          },
+          "temporal": {
+            "n": 80,
+            "min_med_max": [
+              0.8958,
+              1.0,
+              1.0475
+            ],
+            "worse": 7,
+            "better": 8
+          }
+        }
+      },
+      "coherent_GB": {
+        "grey": {
+          "C": {
+            "n": 80,
+            "min_med_max": [
+              0.4709,
+              1.0,
+              1.0
+            ],
+            "worse": 0,
+            "better": 20
+          },
+          "Y": {
+            "n": 80,
+            "min_med_max": [
+              0.1261,
+              1.0,
+              1.0
+            ],
+            "worse": 0,
+            "better": 20
+          },
+          "temporal": {
+            "n": 80,
+            "min_med_max": [
+              0.4374,
+              1.0,
+              1.0359
+            ],
+            "worse": 2,
+            "better": 18
+          }
+        },
+        "colour": {
+          "C": {
+            "n": 80,
+            "min_med_max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "worse": 0,
+            "better": 0
+          },
+          "Y": {
+            "n": 80,
+            "min_med_max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "worse": 0,
+            "better": 0
+          },
+          "temporal": {
+            "n": 80,
+            "min_med_max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "worse": 0,
+            "better": 0
+          }
+        }
+      }
+    },
+    "chair_proxy": {
+      "colour": {
+        "vertical": {
+          "Y": 7.919,
+          "C": 14.512,
+          "C_change": 10.661,
+          "samples": 1658880,
+          "different_from_clear_mosaic": 259080
+        },
+        "original_G": {
+          "Y": 3.058,
+          "C": 16.739,
+          "C_change": 10.249,
+          "samples": 1658880,
+          "different_from_clear_mosaic": 130522
+        },
+        "guarded_G": {
+          "Y": 5.299,
+          "C": 15.444,
+          "C_change": 10.811,
+          "samples": 1658880,
+          "different_from_clear_mosaic": 199409
+        },
+        "paired_GB": {
+          "Y": 5.124,
+          "C": 10.934,
+          "C_change": 9.007,
+          "samples": 1658880,
+          "different_from_clear_mosaic": 199268
+        },
+        "coherent_GB": {
+          "Y": 5.157,
+          "C": 10.953,
+          "C_change": 9.011,
+          "samples": 1658880,
+          "different_from_clear_mosaic": 209601
+        }
+      },
+      "grey": {
+        "vertical": {
+          "Y": 7.702,
+          "C": 15.807,
+          "C_change": 11.021,
+          "samples": 1658880,
+          "different_from_clear_mosaic": 259081
+        },
+        "original_G": {
+          "Y": 3.896,
+          "C": 17.909,
+          "C_change": 10.434,
+          "samples": 1658880,
+          "different_from_clear_mosaic": 130337
+        },
+        "guarded_G": {
+          "Y": 5.641,
+          "C": 16.532,
+          "C_change": 10.893,
+          "samples": 1658880,
+          "different_from_clear_mosaic": 198629
+        },
+        "paired_GB": {
+          "Y": 5.247,
+          "C": 11.632,
+          "C_change": 9.237,
+          "samples": 1658880,
+          "different_from_clear_mosaic": 198493
+        },
+        "coherent_GB": {
+          "Y": 5.254,
+          "C": 11.637,
+          "C_change": 9.237,
+          "samples": 1658880,
+          "different_from_clear_mosaic": 204156
+        }
+      }
+    },
+    "still_simulation": {
+      "scope": "Still-based 3x monochrome-phase footprint simulation, B erased; not a live video.",
+      "source_frames": [
+        {
+          "vertical": {
+            "green": {
+              "changed": 0,
+              "samples": 196560,
+              "before": 437.172,
+              "after": 437.172
+            },
+            "blue": {
+              "changed": 0,
+              "samples": 196560,
+              "before": 333.049,
+              "after": 333.049
+            },
+            "chroma": 252.771,
+            "y": 129.334,
+            "tiles": 182,
+            "worse": 0,
+            "better": 0
+          },
+          "original_G": {
+            "green": {
+              "changed": 189524,
+              "samples": 196560,
+              "before": 437.172,
+              "after": 54.334
+            },
+            "blue": {
+              "changed": 0,
+              "samples": 196560,
+              "before": 333.049,
+              "after": 333.049
+            },
+            "chroma": 200.028,
+            "y": 25.133,
+            "tiles": 182,
+            "worse": 0,
+            "better": 182
+          },
+          "guarded_G": {
+            "green": {
+              "changed": 77722,
+              "samples": 196560,
+              "before": 437.172,
+              "after": 367.317
+            },
+            "blue": {
+              "changed": 0,
+              "samples": 196560,
+              "before": 333.049,
+              "after": 333.049
+            },
+            "chroma": 231.7,
+            "y": 104.435,
+            "tiles": 182,
+            "worse": 0,
+            "better": 182
+          },
+          "paired_GB": {
+            "green": {
+              "changed": 77722,
+              "samples": 196560,
+              "before": 437.172,
+              "after": 367.317
+            },
+            "blue": {
+              "changed": 109295,
+              "samples": 196560,
+              "before": 333.049,
+              "after": 337.776
+            },
+            "chroma": 234.765,
+            "y": 104.423,
+            "tiles": 182,
+            "worse": 0,
+            "better": 178
+          },
+          "coherent_GB": {
+            "green": {
+              "changed": 24,
+              "samples": 196560,
+              "before": 437.172,
+              "after": 437.163
+            },
+            "blue": {
+              "changed": 67,
+              "samples": 196560,
+              "before": 333.049,
+              "after": 333.043
+            },
+            "chroma": 252.763,
+            "y": 129.329,
+            "tiles": 182,
+            "worse": 0,
+            "better": 0
+          }
+        },
+        {
+          "vertical": {
+            "green": {
+              "changed": 0,
+              "samples": 196560,
+              "before": 438.804,
+              "after": 438.804
+            },
+            "blue": {
+              "changed": 0,
+              "samples": 196560,
+              "before": 334.539,
+              "after": 334.539
+            },
+            "chroma": 253.763,
+            "y": 129.65,
+            "tiles": 182,
+            "worse": 0,
+            "better": 0
+          },
+          "original_G": {
+            "green": {
+              "changed": 189536,
+              "samples": 196560,
+              "before": 438.804,
+              "after": 57.857
+            },
+            "blue": {
+              "changed": 0,
+              "samples": 196560,
+              "before": 334.539,
+              "after": 334.539
+            },
+            "chroma": 201.062,
+            "y": 25.59,
+            "tiles": 182,
+            "worse": 0,
+            "better": 182
+          },
+          "guarded_G": {
+            "green": {
+              "changed": 77510,
+              "samples": 196560,
+              "before": 438.804,
+              "after": 368.957
+            },
+            "blue": {
+              "changed": 0,
+              "samples": 196560,
+              "before": 334.539,
+              "after": 334.539
+            },
+            "chroma": 232.866,
+            "y": 104.65,
+            "tiles": 182,
+            "worse": 0,
+            "better": 182
+          },
+          "paired_GB": {
+            "green": {
+              "changed": 77510,
+              "samples": 196560,
+              "before": 438.804,
+              "after": 368.957
+            },
+            "blue": {
+              "changed": 109003,
+              "samples": 196560,
+              "before": 334.539,
+              "after": 338.549
+            },
+            "chroma": 235.431,
+            "y": 104.614,
+            "tiles": 182,
+            "worse": 0,
+            "better": 180
+          },
+          "coherent_GB": {
+            "green": {
+              "changed": 35,
+              "samples": 196560,
+              "before": 438.804,
+              "after": 438.789
+            },
+            "blue": {
+              "changed": 95,
+              "samples": 196560,
+              "before": 334.539,
+              "after": 334.541
+            },
+            "chroma": 253.763,
+            "y": 129.646,
+            "tiles": 182,
+            "worse": 0,
+            "better": 0
+          }
+        }
+      ]
+    }
+  }
+}

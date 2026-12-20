@@ -1,0 +1,57 @@
+{
+  "scope": "Estimated seconds, stable RTC assumed within one boot; receipt counter records the first accepted RAW callback, not sensor exposure, display scanout or durable disk write.",
+  "upper_suspend_ms": 27.0,
+  "samples": {
+    "14h": {
+      "fps": 30,
+      "file_frames": 341,
+      "first_callback_after_accepted_s": [
+        1.161,
+        1.333
+      ],
+      "REC_badge_after_accepted_s": 5.041,
+      "callbacks_before_badge": [
+        112,
+        117
+      ],
+      "end_of_capture_after_stop_press_s": [
+        3.228,
+        3.4
+      ]
+    },
+    "T": {
+      "fps": 30,
+      "file_frames": 412,
+      "first_callback_after_accepted_s": [
+        0.801,
+        0.973
+      ],
+      "REC_badge_after_accepted_s": 1.185,
+      "callbacks_before_badge": [
+        6,
+        11
+      ],
+      "end_of_capture_after_stop_press_s": [
+        2.317,
+        2.489
+      ]
+    },
+    "Z": {
+      "fps": 30,
+      "file_frames": 278,
+      "first_callback_after_accepted_s": [
+        0.589,
+        0.761
+      ],
+      "REC_badge_after_accepted_s": 0.837,
+      "callbacks_before_badge": [
+        3,
+        8
+      ],
+      "end_of_capture_after_stop_press_s": [
+        0.596,
+        0.768
+      ]
+    }
+  }
+}

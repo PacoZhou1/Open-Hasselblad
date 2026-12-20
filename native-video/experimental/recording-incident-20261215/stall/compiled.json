@@ -1,0 +1,24 @@
+{
+  "stage": "host-side cross-compile only; no live deployment",
+  "tracer": "25e2ec84426d00fc583c7237ca59d85bee7a652ab42b4eff40fb2af97f2ba9b3",
+  "variants": {
+    "30": {
+      "parent": "819c934869b9ab7a8fc707499963f8d546eed09de0afe4ac06be1393625a2821",
+      "source": "a92944fcbe737e8bf416ebccac736136a9267ec72ac3a71f6040a2c082e1f091",
+      "product": "1c0d1e3cb397a92a718dadaa54bdf9f74ad962673478c12cb882d3ca5eda951b",
+      "imports": []
+    },
+    "24": {
+      "parent": "649fcb9153d9c2ef19926a83014ae6f3e59d0cc86797e42818506070646df4de",
+      "source": "8c7dc463133f60acf9188c5f21c2ca93af947e24d0a9c371f686e3867ee3ad6c",
+      "product": "2943c6ea42409299fd915f8374e0da8225595e0b4bbda2b97d932b83fd0f7d36",
+      "imports": []
+    },
+    "25": {
+      "parent": "c3dd6e22e2a5f49036cdbf1c442fff3bddd38fa2d72bc2e836e35a66a2694587",
+      "source": "f2acad2196bd51757974f781c379ab11c5e8fd936ab6954aae0b73d6ef7fd0dc",
+      "product": "ffb6fc62a5663112df1fe63eff0f1d09d6c0d9e6ea98f4805c94c6f16bf2fa68",
+      "imports": []
+    }
+  }
+}
