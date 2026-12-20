@@ -1,0 +1,41 @@
+{
+  "version": "20261220a2",
+  "fallback": "20261219a1",
+  "firmware": "1.3.16.2",
+  "package": "4d759bae4e36287aa1ffe26289ebc58feedd8da4f708bbcd10df093b62adc6c4",
+  "installed": true,
+  "confirmed": "2026-12-20T17:03:08+08:00",
+  "boot_approved": true,
+  "boot_id_changed": true,
+  "actual_loader": "/system/lib64/libx2v_gui_motion_20261220a2.so",
+  "supervisor": "/blackbox/x2v-shutter-20261220a2/supervisor.sh",
+  "selected_boot": "/system/etc/x2v/x2v_product_boot_20261220a2.sh",
+  "runtime_verified": 65,
+  "rollback_files_verified": true,
+  "system_read_only": true,
+  "usb_restored": true,
+  "mode": "photo",
+  "page": "control_screen",
+  "profile": "raw_3920_2946_30",
+  "active_error": false,
+  "settings": {
+    "guide": "open",
+    "guideShown": false,
+    "guideBand": 0,
+    "autoManual": false,
+    "autoPhocus": true,
+    "expMode": 1,
+    "svSelected": 32766
+  },
+  "recording_test": false,
+  "pending": [
+    "No new instrumented recording, uncropped MOV comparison, exhaustive physical AF or per-rate test in this installation."
+  ],
+  "owner_acceptance": {
+    "date": "2026-12-20",
+    "framing": true,
+    "manual_exposure_iso_entry": true,
+    "restore_photo": true,
+    "scope": "Owner tested the two new features and confirmed normal return to photo. No separate frame-rate or lens matrix was reported."
+  }
+}

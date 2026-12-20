@@ -115,6 +115,16 @@ def check_field_chain(root, base):
     qa = load(root/base["installed_verification"])
     require(qa["installed"] and qa["boot_approved"] and qa["version"] == v and qa["package"] == prev_sha
             and qa["actual_loader"] == m["loader"] and qa["supervisor"] == m["supervisor"], "installed receipt")
+    if "owner_checks" in base:
+        require(root/base["installed_verification"] == path/"verification.json"
+                and qa["firmware"] == m["firmware"] and qa["fallback"] == m["fallback"]
+                and qa["selected_boot"] == m["boot"] and qa["boot_id_changed"]
+                and qa["runtime_verified"] == len(m["runtime"]) and qa["rollback_files_verified"]
+                and qa["system_read_only"] and qa["usb_restored"] and qa["active_error"] is False,
+                "device handback "+v)
+        accepted = qa.get("owner_acceptance", {})
+        require(base["owner_checks"] and all(accepted.get(key) is True for key in base["owner_checks"]),
+                "missing owner acceptance "+v)
     print(f"PASS: {v}, {len(folders)} archives, {len(m['runtime'])} runtime files, boot, fallback and installed receipt")
     return runtime
 

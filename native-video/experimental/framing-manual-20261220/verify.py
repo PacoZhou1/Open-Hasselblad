@@ -1,4 +1,4 @@
-"""Verify exactly the trial tar and its inherited runtime without opening USB."""
+"""Verify a local rebuild or its published archive and the pinned parent, offline."""
 from pathlib import Path
 import json
 import subprocess
@@ -10,12 +10,12 @@ from build import BASE, VERSION, WORK, ROOT, PREVIOUS, PARENT_SHA, OUT, parent, 
 from wire import TRANSFORMS, EXTRA
 
 
-def validate():
+def validate(folder=OUT):
     old, original = parent()
-    m = json.loads((OUT/'manifest.json').read_text())
+    m = json.loads((folder/'manifest.json').read_text())
     assert m['version'] == VERSION and m['requires'] == m['fallback'] == BASE
     assert m['parent_sha'] == PARENT_SHA and m['firmware'] == old['firmware']
-    archive = OUT/m['package']
+    archive = folder/m['package']
     assert sha(archive.read_bytes()) == m['sha256']
     assert not m['private_map_included']
     with tarfile.open(archive) as tar:
@@ -26,16 +26,16 @@ def validate():
             assert k not in parts
             parts[k] = tar.extractfile(p).read()
     assert {k:sha(b) for k,b in parts.items()} == m['files']
-    assert sums({'payload'+k:h for k,h in m['files'].items()}) == (OUT/'payload.sha').read_text()
-    for line in (OUT/'tools.sha').read_text().splitlines():
+    assert sums({'payload'+k:h for k,h in m['files'].items()}) == (folder/'payload.sha').read_text()
+    for line in (folder/'tools.sha').read_text().splitlines():
         h,name=line.split('  ',1)
-        assert sha((OUT/name).read_bytes()) == h, name
+        assert sha((folder/name).read_bytes()) == h, name
     # Resolve all loaded files from the actual incremental chain.
     sys.path.insert(0,str(ROOT/'native-video/product'))
     import check_baseline
-    base = json.loads((ROOT/'BASELINE.json').read_text())
+    base = json.loads((PREVIOUS/'archive.json').read_text())
     assert base['sha256'] == PARENT_SHA and ROOT/base['release'] == PREVIOUS
-    active = check_baseline.check()
+    active = check_baseline.check(ROOT, base)
     assert all(p not in active for p in parts), 'candidate overwrites fallback'
     active.update(parts)
     for layer in (old,m):
@@ -47,12 +47,12 @@ def validate():
     assert m['stub'] in boot and m['supervisor'] in stub and old['boot'] in boot and old['boot'] in stub
     assert m['loader'] in sup and m['session'] in sup and m['files'][m['loader']] in sup
     assert "<<'X2V_FILES'\n"+sums(m['runtime'])+"X2V_FILES\n" in stub
-    assert sums(m['runtime']) == (OUT/'runtime.sha').read_text()
+    assert sums(m['runtime']) == (folder/'runtime.sha').read_text()
     changed = {Path(k).name for k in m['files'] if '/gui-startup-' in k and
                parts[k] != original.get(k.replace(VERSION,BASE))}
     assert changed == set(TRANSFORMS) | set(EXTRA)
     for p in ('activate.sh','revert.sh'):
-        script = (OUT/p).read_text()
+        script = (folder/p).read_text()
         assert old['boot'] in script and m['boot'] in script
     print('PASS: parent, boot, fallback, %d checked runtime files; %d UI changes' %
           (len(m['runtime']),len(changed)))
@@ -60,7 +60,15 @@ def validate():
 
 
 if __name__ == '__main__':
-    m,parts,changed=validate()
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--archive',action='store_true',help='use the published package, without a local rebuild')
+    published = ROOT/'releases'/('x2v-'+VERSION+'-field')
+    folder = published if parser.parse_args().archive else OUT
+    m,parts,changed=validate(folder)
+    if folder != published and published.is_dir():
+        for name in ('manifest.json','tools.sha',m['package']):
+            assert (folder/name).read_bytes() == (published/name).read_bytes(), 'not reproducible: '+name
     with tempfile.TemporaryDirectory(dir=WORK) as td:
         d=Path(td)
         for k,b in parts.items():

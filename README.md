@@ -4,11 +4,13 @@
 
 这是已有 X2V 依赖的机身升级包，不是哈苏官方固件或裸机安装包。原厂升级后应重新核对兼容性。
 
-**机身常驻 [20261219a1](releases/x2v-20261219a1-field/verification.json)，回退 A7。** 录制时跟踪状态恢复候选。实机已确认 A1 冷启动、控制页和文件；录制中能再次提交点选，原目标跨开录保持仍须明场复测。使用 AF-C＋单点扩展、识别关闭。[本轮边界](native-video/experimental/vot-rec-20261219/README.md)。
+**稳定基线 [20261220a2](releases/x2v-20261220a2-field/verification.json)，回退 20261219a1。** 录像构图安全区和自动 M / 手动 ISO 联动，已重启核对首次加载与常驻标记，机主已确认两项功能以及切回拍照的恢复。[操作与验证说明](native-video/experimental/framing-manual-20261220/README.md)。
 
-**上版 [20261217a7](releases/x2v-20261217a7-field/verification.json)，回退到 [D2](releases/x2v-20261216d2-field/verification.json)**。已在拍照、视频两种状态下分别正常重启并读回。30p 四段共 1,599 个原生帧号连续，含重启后首段；AF-C、人物识别和高感降噪同时工作。4 亿像素从 Drive Mode 选择，单独使用 16 位拍照路径，已验选中与双向切换，真实六张和 DNG 成像待机主测试。视频回放仍是 SDR，独立 HDR 试验不随此包发布。[A7 操作与边界](native-video/experimental/drive-hdr-20261217/README.md) · [D2 历史实测](native-video/experimental/recovery-20261216/README.md)。
+**历史 [20261219a1](releases/x2v-20261219a1-field/verification.json)，回退 A7。** 录制时跟踪状态恢复候选。实机已确认 A1 冷启动、控制页和文件；录制中能再次提交点选，原目标跨开录保持仍须明场复测。使用 AF-C＋单点扩展、识别关闭。[本轮边界](native-video/experimental/vot-rec-20261219/README.md)。
 
-当前本地归档标签为 **`x2v-20261219a1`**。按 `BASELINE.json` 中的顺序保留安装依赖；A1 校验失败回退 A7。历史标签 **`x2v-20261213b`**，与[实机重启核验](releases/x2v-20261213b-drive/verification.json)一致。**13b 是增量包，不能单独安装。** 本次归档包含 12b 的图像处理与播放器、13a 的会话和快门保护、13b 的界面。校验失败时 13b 启动脚本回退到 13a；不要清除旧依赖。新降噪和额外坏点名单不在本版内。
+**历史 [20261217a7](releases/x2v-20261217a7-field/verification.json)，回退到 [D2](releases/x2v-20261216d2-field/verification.json)**。已在拍照、视频两种状态下分别正常重启并读回。30p 四段共 1,599 个原生帧号连续，含重启后首段；AF-C、人物识别和高感降噪同时工作。4 亿像素从 Drive Mode 选择，单独使用 16 位拍照路径，已验选中与双向切换，真实六张和 DNG 成像待机主测试。视频回放仍是 SDR，独立 HDR 试验不随此包发布。[A7 操作与边界](native-video/experimental/drive-hdr-20261217/README.md) · [D2 历史实测](native-video/experimental/recovery-20261216/README.md)。
+
+当前稳定标签 **`x2v-20261220a2`**。保留 `BASELINE.json` 列出的全部依赖。A2 → A1 → A7 是回退顺序。历史标签 **`x2v-20261213b`**，与[实机重启核验](releases/x2v-20261213b-drive/verification.json)一致。**13b 是增量包，不能单独安装。** 本次归档包含 12b 的图像处理与播放器、13a 的会话和快门保护、13b 的界面。校验失败时 13b 启动脚本回退到 13a；不要清除旧依赖。新降噪和额外坏点名单不在本版内。
 
 **12 月 14 日对照版 [20261214h](releases/x2v-20261214h-controls/verification.json)**。已核对新启动周期的加载器、监管进程、界面和 30p 画质组件。它用低速连拍保护替换 13b 的自拍定时，沿用原画质和播放器；当时的 Git 回退基线为 13b。机主确认 AF-C 正常，单点扩展、人物／动物识别关闭时双击能锁定和取消。[14i 提示与开录反馈](native-video/experimental/record-response-20261214/README.md)已临时实测，未设置为开机版。历史 30p 的中途漏帧需独立核验；测试结果见 [TODO](TODO.md)。另见[快门与 AF-C](native-video/experimental/af-drive-20261214/README.md)、[三档画质](native-video/experimental/quality-20261214/README.md)和[全高 50p](native-video/experimental/full50-20261214/README.md)。
 
@@ -61,7 +63,7 @@
 | 待机、USB、存储 | 短按不自亮；唤醒有新 RAW 和彩色帧；USB 倒卡期间不写盘；正常关机、重启；历史相册与新片均可回看 |
 | 画质、帧调度 | 保留原始同帧证据。核对分辨率、解码、持续帧号、丢帧时间与写入错误。任何录制中段丢帧都不能算稳定通过 |
 
-这是后续回归清单，不代表本次重测了所有历史功能。实际覆盖见 [验收摘要](releases/x2v-20261212a-input/verification.json)。
+这是后续回归清单，不代表本次重测了所有历史功能。实际覆盖见 [本版验收摘要](releases/x2v-20261220a2-field/verification.json)。
 
 ## 联机防休眠
 
