@@ -106,8 +106,17 @@ def test(d):
     assert prefs.property('ready') and not prefs.property('manualOnEntry')
     assert prefs.property('guideIndex') == 0
     reveal()
+    grab('default')
     tap_row(6)
     assert prefs.property('manualOnEntry') and prefs.property('guideIndex') == 0
+    # Changing only the exposure preference never opts the user into a mask.
+    assert pref_file.read_text().strip() == 'v1 open 1'
+    root,prefs,menu,scroll,matte = open_ui()
+    root.setProperty('menus',False)
+    assert prefs.property('manualOnEntry') and prefs.property('guideIndex') == 0
+    assert matte.property('band') == 0 and not matte.property('visible')
+    root.setProperty('menus',True)
+    reveal()
     for i,(name,size) in enumerate([('open',0),('16x9',96),('2x1',128),('21x9',165)]):
         tap_row(5)
         assert menu.property('page') == 'guide'

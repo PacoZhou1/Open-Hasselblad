@@ -9,7 +9,7 @@ import tarfile
 from wire import HERE, TRANSFORMS, EXTRA, once
 
 ROOT = HERE.parents[2]
-BASE, VERSION = '20261219a1', '20261220a1'
+BASE, VERSION = '20261219a1', '20261220a2'
 PREVIOUS = ROOT/'releases'/('x2v-'+BASE+'-field')
 WORK = ROOT/'local-verification'/HERE.name
 OUT = WORK/'release'
@@ -89,8 +89,8 @@ def build():
     m = dict(old, **paths, version=VERSION, requires=BASE, fallback=BASE, package=package,
              parent_sha=PARENT_SHA, runtime=run, files={p:sha(b)for p,b in new.items()},
              sha256=sha((OUT/package).read_bytes()))
-    m['extra'] = dict(old['extra'], predecessor_sha=PARENT_SHA, change='viewfinder-framing-and-video-entry-exposure',
-                      gui_delta=True, preview_framing=True, manual_on_entry=True)
+    m['extra'] = dict(old['extra'], predecessor_sha=PARENT_SHA, change='viewfinder-framing-and-video-manual-iso',
+                      gui_delta=True, preview_framing=True, manual_on_entry=True, manual_iso_on_entry=True)
     tools.update({'runtime.sha':sums(run).encode(),
                   'payload.sha':sums({'payload'+p:h for p,h in m['files'].items()}).encode(),
                   'manifest.json':(json.dumps(m,indent=2)+'\n').encode()})

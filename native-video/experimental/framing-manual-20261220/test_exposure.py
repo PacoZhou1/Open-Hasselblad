@@ -38,6 +38,8 @@ QtObject {
 }
 ''')
     methods = between(vm,'    property bool videoAfNavigation:','    readonly property bool videoFocusSession:')
+    assert 'readonly property int videoCurrentSv: Camera.sv_current' in methods
+    methods = methods.replace('Camera.sv_current','root.currentSv')
     methods = methods.replace('Camera.exp_mode = value','root.sendMode(value)')
     methods = methods.replace('System.settings_mode = value','root.sendSettings(value)')
     methods = methods.replace('CameraUI.cycleExpMode()','root.sendMode((root.expMode+1)%4)')
@@ -55,6 +57,15 @@ Item {
     property int lastMode: -1
     property int lastSettings: -1
     property int writes: 0
+    // Native codes (12 units per stop), from the archived 013949 stock readback.
+    property list<int> svList: [32766,24,36,48,60,72,84,96,108,120,132]
+    property int svSelected: 48
+    property int currentSv: 48
+    property bool isAutoIso: svSelected === 32766
+    property int lastSv: -1
+    property int isoWrites: 0
+    function setSvSelected(sv) {lastSv=sv; isoWrites++}
+    function setList(values) {svList=JSON.parse(values)}
     function closeSelectorOverlays() {}
     function sendMode(v) { lastMode = v; writes++ }
     function sendSettings(v) { lastSettings = v; writes++ }
@@ -159,7 +170,7 @@ def run(d):
     ready = dict(photo,mode='video',session='up',source_pid=301,backend_ready=True,
                  photo_ready=False,raw_total=30)
     entering = dict(ready,session='entering',job_kind='enter',phase='entering',raw_total=0)
-    def start(mode=1, auto=True, initial=True):
+    def start(mode=1, auto=True, initial=True, sv=48, current=None):
         nonlocal root, vm
         view.setSource(QUrl())
         view.setSource(QUrl.fromLocalFile(str(d/'Test.qml')))
@@ -168,7 +179,7 @@ def run(d):
         vm=root.findChild(QObject,'testVM')
         assert vm
         change(root,manual=auto)
-        change(vm,expMode=mode)
+        change(vm,expMode=mode,svSelected=sv,currentSv=sv if current is None else current)
         if initial: update(photo)
     def change(obj,**kv):
         for k,v in kv.items():assert obj.setProperty(k,v),k
@@ -356,6 +367,140 @@ def run(d):
         finish()
         assert vm.property('writes')==0
     print('PASS: passthrough, manual, cold video, running session reattach, full auto, stale/recording guards')
+    auto_sv=32766
+    # Metering can land between stops. Sample after M is reported, then
+    # freeze the choice even if automatic metering shifts during the write.
+    for mode,rate,metered,target in [(1,24,130,132),(2,25,73,72),(3,30,90,84),(0,50,60,60)]:
+        start(mode,sv=auto_sv,current=132 if mode else metered)
+        change(root,profile='raw_3920_2946_'+str(rate))
+        enter()
+        assert root.requestRecordingStart()
+        finish()
+        assert vm.property('writes')==int(mode!=0)
+        if mode:
+            assert vm.property('isoWrites')==0
+            change(vm,currentSv=metered)
+            ack()
+        assert vm.property('isoWrites')==1 and vm.property('lastSv')==target
+        assert root.property('starts')==0 and root.currentContext()=='navigation'
+        change(vm,currentSv=36)
+        finish()
+        change(vm,svSelected=target)
+        finish()
+        assert vm.property('isoWrites')==1 and not root.property('starts')
+        change(vm,currentSv=target)
+        finish()
+        assert root.property('starts')==1 and root.currentContext()=='viewfinder'
+        assert root.property('status')=='manual_confirmed'
+        update(ready,phase='recording')
+        # Video ISO changes remain manual and do not alter the stored photo selection.
+        change(vm,svSelected=96,currentSv=96)
+        update(ready,phase='saved')
+        assert vm.property('isoWrites')==1
+        update(photo)
+        if mode:
+            assert vm.property('lastMode')==mode and vm.property('isoWrites')==1
+            change(vm,expMode=mode)
+            update(photo)
+        assert vm.property('lastSv')==auto_sv and vm.property('isoWrites')==2
+        change(vm,svSelected=auto_sv,currentSv=55)
+        update(photo)
+        assert root.property('status')=='photo_confirmed'
+    print('PASS: Auto ISO -> nearest manual stop -> Auto; M/A/S/P and four frame rates')
+    # An explicit original ISO wins over the meter; avoid even a redundant write.
+    start(1,sv=72,current=71)
+    enter()
+    finish()
+    change(vm,currentSv=72)
+    ack()
+    assert vm.property('isoWrites')==0
+    change(vm,svSelected=108,currentSv=108)
+    update(ready)
+    update(photo)
+    assert vm.property('lastMode')==1 and not vm.property('isoWrites')
+    change(vm,expMode=1)
+    update(photo)
+    assert vm.property('lastSv')==72 and vm.property('isoWrites')==1
+    change(vm,svSelected=72,currentSv=72)
+    update(photo)
+    assert root.property('status')=='photo_confirmed'
+    # An OEM handback which already restored both choices needs no host write.
+    start(0,sv=60)
+    enter()
+    change(vm,svSelected=84,currentSv=84)
+    update(ready)
+    change(vm,svSelected=60,currentSv=60)
+    update(photo)
+    assert root.property('status')=='photo_unchanged' and vm.property('isoWrites')==0
+    # A mode change can also alter the selection. Restore the exact manual value.
+    start(2,sv=60)
+    enter()
+    finish()
+    change(vm,svSelected=auto_sv,currentSv=84)
+    ack()
+    assert vm.property('lastSv')==60
+    change(vm,svSelected=60,currentSv=60)
+    finish()
+    assert root.property('status')=='manual_confirmed'
+    update(photo)
+    change(vm,expMode=2)
+    update(photo)
+    assert vm.property('isoWrites')==1 and root.property('status')=='photo_confirmed'
+    # If the switch is off there is no ISO ownership, even when already in M.
+    start(0,auto=False,sv=auto_sv,current=48)
+    enter()
+    finish()
+    update(photo)
+    assert not vm.property('isoWrites') and not vm.property('writes')
+    print('PASS: preserve manual Sv and restore edited video ISO; no writes when disabled')
+    # No valid metering sample or no manual list must not accidentally select
+    # Auto itself or jump to minimum/maximum ISO.
+    start(0,sv=auto_sv,current=auto_sv)
+    enter()
+    assert root.requestRecordingStart()
+    finish()
+    assert not vm.property('isoWrites') and not root.property('starts')
+    vm.setList(json.dumps([32766,32767]))
+    change(vm,currentSv=66)
+    finish()
+    assert not vm.property('isoWrites')
+    vm.setList(json.dumps([auto_sv,72,60,36]))
+    finish()
+    assert vm.property('lastSv')==60 and vm.property('isoWrites')==1
+    change(vm,svSelected=60,currentSv=60,isAutoIso=True)
+    finish()
+    assert not root.property('starts')
+    change(vm,isAutoIso=False)
+    finish()
+    assert root.property('starts')==1
+    # M has acknowledged, but the asynchronous ISO write never comes back.
+    # A late readback must not resurrect the failed shutter action.
+    start(1,sv=auto_sv,current=59)
+    enter()
+    assert root.requestRecordingStart()
+    finish()
+    ack()
+    assert vm.property('lastSv')==60 and not root.property('starts')
+    QTest.qWait(2580)
+    assert root.property('timeoutHint')
+    change(vm,svSelected=60,currentSv=60)
+    finish()
+    assert not root.property('starts') and vm.property('isoWrites')==1
+    update(photo)
+    change(vm,expMode=1)
+    update(photo)
+    assert vm.property('lastSv')==auto_sv
+    # Returning through the mode selector cannot overwrite a new choice.
+    start(1,sv=72)
+    enter()
+    finish()
+    ack()
+    change(vm,currentSv=96,svSelected=96)
+    update(photo)
+    change(vm,expMode=1,currentSv=60,svSelected=60)
+    update(photo)
+    assert root.property('status')=='photo_iso_changed' and not vm.property('isoWrites')
+    print('PASS: incomplete Sv / unordered list, delayed Auto flag, missing ISO ack, photographer override')
     view.setSource(QUrl())
 
 

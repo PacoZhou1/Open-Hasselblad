@@ -33,7 +33,7 @@ def settings(q):
     keys = ['size','fps','raw','format','duration','histogram','ibis','gyro','phocus','six','status']
     assert len(labels) == len(keys) and labels[9] == '4 亿像素合成'
     items = list(zip(keys, labels))
-    items[5:5] = [('guide','构图安全区'), ('manual','进入视频自动切至 M 档')]
+    items[5:5] = [('guide','构图安全区'), ('manual','进入视频自动切至 M 档和手动 ISO')]
     model = ',\n'.join('                {key: "' + k + '", title: "' + title + '"}' for k, title in items)
     rows = once(rows, rows.splitlines()[0], '            model: [\n'+model+'\n            ]')
     rows = once(rows, '''                required property int index
@@ -79,6 +79,9 @@ def ui(q):
 
 
 def exposure(q):
+    q = once(q, '    property bool videoAfNavigation: false',
+             '''    property bool videoAfNavigation: false
+    readonly property int videoCurrentSv: Camera.sv_current''')
     # The readback of shutter ownership can lag the first ready video frame.
     # Queue the existing request immediately; do not use the direct photo setter.
     q = once(q, '        videoExposureCommand = ExposureModeChange.request(', '''        queueVideoExposure(kind, value)
@@ -90,11 +93,11 @@ def exposure(q):
              '''var cmd = root.videoExposureCommand
             var now = Date.now()
             if (cmd && cmd.entryPid && cmd.entryAllowed() && now < cmd.deadline &&
-                    !cmd.applied && !cmd.entryReady()) return
+                    !cmd.entryReady()) return
             var result = cmd && cmd.entryPid && !cmd.entryAllowed()
                 ? {action:"timeout"} : ExposureModeChange.step(cmd, root.exposureSnapshot(), now)
-            if (cmd && cmd.entryPid && result.action === "done" && root.isFullAuto)
-                result = {action:"wait"}''')
+            if (cmd && cmd.entryPid && result.action === "done")
+                result = {action: root.isFullAuto ? "wait" : cmd.entryIsoStep()}''')
     return once(q, 'root.videoExposureChangeFinished(result.action)',
                 '''if (cmd && cmd.entryPid) cmd.entryFinished(result.action)
                 root.videoExposureChangeFinished(result.action)''')
@@ -150,7 +153,7 @@ def main(q):
     q = once(q, 'rec.phase === "exiting" ? "正在返回拍照…" : ""',
              '''rec.phase === "exiting" ? "正在返回拍照…" :
                                             manualEntryHint.running && recorder.videoMode && rec.phase === "idle" ?
-                                            "未确认切至 M 档，请检查曝光模式" : ""''')
+                                            "未确认 M 档或手动 ISO，请检查曝光设置" : ""''')
     # Ids are global inside main.qml but local property names shadow them.
     q = once(q, 'ExperimentalVideoUi {\n', 'ExperimentalVideoUi {\n                videoPrefs: root.framingPreferences\n')
     q = once(q, '    VideoPreferences { id: videoPrefs }',
@@ -163,6 +166,8 @@ def main(q):
             root.observeExposureVisit(v);''')
     q = once(q, '                 expMode: fv ?', '''                 guide: videoPrefs.guide.id, guideShown: frameGuide.visible, guideBand: frameGuide.band,
                  autoManual: videoPrefs.manualOnEntry, exposureVisit: exposureVisit.event,
+                 svSelected: fv ? fv.svSelected : -1, svCurrent: fv ? fv.videoCurrentSv : -1,
+                 autoIso: fv ? fv.isAutoIso : false, entrySv: exposureVisit.entrySv,
                  expMode: fv ?''')
     return q
 
